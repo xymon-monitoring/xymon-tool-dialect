@@ -1,0 +1,9 @@
+freebsd	disk	df	freebsd	15.1-RELEASE-p6	freebsd-14
+freebsd	procs	ps	freebsd	15.1-RELEASE-p6	freebsd-14
+freebsd	memory	sysctl	freebsd	15.1-RELEASE-p6	freebsd-14
+freebsd	ports	netstat	freebsd	15.1-RELEASE-p6	freebsd-14
+freebsd	routes	netstat	freebsd	15.1-RELEASE-p6	freebsd-14
+freebsd	ifstat	netstat	freebsd	15.1-RELEASE-p6	freebsd-14
+freebsd	mount	mount	freebsd	15.1-RELEASE-p6	freebsd-14
+freebsd	uptime	uptime	freebsd	15.1-RELEASE-p6	freebsd-14
+freebsd	ncpu	sysctl	freebsd	15.1-RELEASE-p6	freebsd-14

@@ -1,0 +1,468 @@
+  PID  PPID USER             STARTED STAT PRI  %CPU      TIME %MEM    RSS      VSZ COMMAND
+    1     0 root             10:34PM Ss    37   0.1   0:05.44  0.4  27424 435242608 /sbin/launchd
+   86     1 root             10:34PM Ss    31   0.4   0:01.10  0.5  38240 435384224 /usr/libexec/logd
+   87     1 root             10:34PM Ss     4   0.0   0:00.05  0.1   8656 435263856 /usr/libexec/smd
+   88     1 root             10:34PM Ss    31   0.0   0:00.63  0.4  30528 435310544 /usr/libexec/UserEventAgent (System)
+   89     1 root             10:34PM Ss    37   0.0   0:00.03  0.1   8992 435263712 /usr/libexec/wifiFirmwareLoader
+   90     1 root             10:34PM Ss    50   7.3   0:05.09  0.2  13552 435271552 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+   91     1 root             10:34PM Ss     4   0.0   0:00.49  0.3  24048 435304736 /System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted
+   92     1 root             10:34PM Ss     4   0.0   0:00.02  0.1   7088 435304416 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect
+   93     1 root             10:34PM Us     4   0.0   0:00.13  0.4  25696 435313280 /usr/sbin/systemstats --daemon
+   95     1 _accessoryupdater 10:34PM Us     4   0.3   0:00.18  0.3  20896 435303488 /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd 120
+   96     1 _accessoryupdater 10:34PM Ss     4   0.0   0:00.05  0.1   7824 435263312 /usr/libexec/uarpassetmanagerd
+   97     1 root             10:34PM Ss    37   0.0   0:00.77  0.3  18704 435303488 /usr/libexec/configd
+   98     1 root             10:34PM Ss     4   0.0   0:00.02  0.1   8992 435297952 endpointsecurityd
+   99     1 root             10:34PM Ss    31   0.0   0:00.18  0.2  14448 435300160 /System/Library/CoreServices/powerd.bundle/powerd
+  100     1 root             10:34PM Ss     4   0.0   0:00.02  0.1   7520 435264032 /usr/libexec/IOMFB_bics_daemon
+  102     1 root             10:34PM Ss    49   0.0   0:00.11  0.2  14416 435316368 /usr/libexec/amfid
+  104     1 root             10:34PM Ss    31   0.0   0:00.05  0.2  11808 435298272 /usr/libexec/remoted
+  106     1 root             10:34PM Ss    31   0.0   0:00.02  0.1   7504 435263536 /usr/libexec/keybagd -t 15
+  107     1 _softwareupdate  10:34PM Ss     4   0.0   0:00.13  0.2  15296 435301248 /System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated
+  108     1 _corespeechd     10:34PM Ss    31   0.0   0:00.03  0.1   9760 435293120 /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd_system
+  113     1 root             10:34PM UNs   37   0.0   0:00.06  0.1  10944 435275152 /usr/libexec/warmd
+  114     1 root             10:34PM Ss    50   0.8   0:02.03  0.5  36320 435322144 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  115     1 _iconservices    10:34PM Us    31   0.0   0:00.10  0.2  15312 435323696 /System/Library/CoreServices/iconservicesd
+  116     1 root             10:34PM Us    31   0.0   0:00.71  0.6  40896 435346784 /usr/libexec/kernelmanagerd
+  117     1 root             10:34PM Ss    37   0.0   0:00.45  0.2  11264 435298912 /usr/libexec/diskarbitrationd
+  120     1 root             10:34PM Ss     4   0.0   0:00.26  0.4  31792 435311584 /usr/libexec/coreduetd
+  121     1 root             10:34PM Ss     4   0.0   0:00.08  0.0   2560 435265824 /usr/sbin/syslogd
+  123     1 root             10:34PM Ss    37   0.0   0:00.07  0.2  12480 435297984 /usr/libexec/thermalmonitord
+  124     1 root             10:34PM Ss     4   0.0   0:00.39  0.4  26304 435307328 /System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored
+  125     1 root             10:34PM Ss    37   0.0   0:00.07  0.2  11232 435336288 /usr/libexec/xprotectd
+  126     1 root             10:34PM Ss    31   2.0   0:04.45  0.5  36768 435307152 /usr/libexec/opendirectoryd
+  127     1 root             10:34PM Ss     4   0.0   0:00.40  0.2  12944 435300656 /System/Library/CoreServices/launchservicesd
+  128     1 _timed           10:34PM Ss    37   0.0   0:00.09  0.1  10976 435299312 /usr/libexec/timed
+  129     1 _usbmuxd         10:34PM Ss    31   0.0   0:00.10  0.2  12832 435308992 /System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/usbmuxd -launchd
+  130     1 root             10:34PM Ss    31   0.0   0:00.18  0.2  16032 435301344 /usr/sbin/securityd -i
+  132     1 _locationd       10:34PM Ss     4   0.0   0:00.52  0.5  37024 435323376 /usr/libexec/locationd
+  133     1 root             10:34PM Ss     4   0.0   0:00.12  0.2  16752 435299696 /usr/libexec/nesessionmanager
+  134     1 root             10:34PM Ss    20   0.0   0:00.03  0.1   6976 435259120 autofsd
+  135     1 root             10:34PM Us    31   0.1   0:01.97  0.5  34560 435308240 /usr/libexec/dasd
+  136     1 root             10:34PM Ss    31   0.0   0:00.04  0.1   9616 435339216 /usr/libexec/corerepaird
+  138     1 _distnote        10:34PM Ss    37   0.0   0:00.11  0.1  10000 435263840 /usr/sbin/distnoted daemon
+  139     1 root             10:34PM Ss    31   0.0   0:00.02  0.1   8192 435298096 /System/Library/PrivateFrameworks/AppleCredentialManager.framework/AppleCredentialManagerDaemon
+  140     1 root             10:34PM Ss     4   0.0   0:00.08  0.0   1808 435259104 /usr/libexec/dirhelper
+  141     1 root             10:34PM Ss    31   0.0   0:00.07  0.1  10416 435263360 /System/Library/CoreServices/logind
+  142     1 root             10:34PM Ss     4   0.0   0:00.07  0.1   7984 435263776 /System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/Support/revisiond
+  143     1 root             10:34PM Ss    31   0.0   0:00.02  0.1   5872 435259424 /usr/sbin/KernelEventAgent
+  145     1 root             10:34PM Ss     4   0.0   0:00.09  0.1  10144 435264000 /usr/libexec/usermanagerd -t 15
+  147     1 root             10:34PM Ss    47   0.0   0:00.45  0.5  34192 435313680 /usr/sbin/bluetoothd
+  148     1 root             10:34PM Ss    31   0.2   0:00.68  0.1   7152 435264912 /usr/sbin/notifyd
+  149     1 root             10:34PM Ss    31   0.0   0:00.05  0.1   9424 435300256 /usr/libexec/sandboxd
+  150     1 root             10:34PM Ss    37   0.0   0:00.19  0.3  24640 435298128 /usr/libexec/corebrightnessd --launchd
+  151     1 root             10:34PM Ss    55   0.0   0:00.16  0.3  19056 435265248 /usr/libexec/AirPlayXPCHelper
+  152     1 root             10:34PM Ss     4   0.0   0:00.15  0.5  39760 435299072 /System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/com.apple.cmio.registerassistantservice
+  154     1 root             10:34PM Ss    31   0.0   0:00.01  0.0   1344 435259568 aslmanager
+  185     1 root             10:34PM Us    31   0.0   0:01.56  0.4  27856 435312736 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd system
+  186     1 root             10:34PM Ss     4   0.0   0:00.93  0.2  12064 435265120 /usr/sbin/cfprefsd daemon
+  187     1 runner           10:34PM Ss    47   0.0   0:00.68  0.6  47632 435381280 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow console
+  188     1 root             10:34PM Ss    31   0.0   0:00.04  0.2  12784 435299680 /usr/libexec/powerexperienced
+  189     1 root             10:34PM Ss    37   0.0   0:00.21  0.2  16336 435282432 /System/Library/CoreServices/coreservicesd
+  190     1 _analyticsd      10:34PM Ss    31   0.0   0:00.65  0.5  34112 435310704 /System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd
+  191     1 _trustd          10:34PM Ss    37   0.0   0:01.53  0.3  24016 435379488 /usr/libexec/trustd
+  192     1 root             10:34PM Ss     4   0.0   0:00.26  0.3  25248 435310528 /usr/libexec/lsd runAsRoot
+  193     1 root             10:34PM Ss     4   0.0   0:00.09  0.2  13328 435299152 /usr/libexec/securityd_system
+  194     1 _windowserver    10:34PM Ss    79   0.0   0:01.88  1.0  75024 435465728 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer -daemon
+  195     1 root             10:34PM Ss    31   0.0   0:00.06  0.3  21552 435309424 /usr/libexec/fskitd
+  196     1 root             10:34PM Ss    37   0.0   0:01.67  0.4  26464 435314016 /usr/libexec/runningboardd
+  198     1 root             10:34PM Ss     4   0.0   0:00.03  0.2  11824 435298400 /usr/libexec/trustdFileHelper
+  201     1 root             10:34PM Ss    37   0.0   0:00.04  0.2  12160 435259520 /usr/libexec/PowerUIAgent
+  202     1 root             10:34PM Us    31   0.1   0:02.17  0.5  37984 435422880 /usr/libexec/mobileassetd
+  203     1 root             10:34PM Ss    46   0.0   0:00.05  0.2  13152 435339856 /System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd
+  205     1 root             10:34PM Ss    20   0.0   0:00.11  0.3  21824 435300064 /System/Library/PrivateFrameworks/Heimdal.framework/Helpers/digest-service
+  206     1 root             10:34PM Ss    37   0.0   0:00.66  0.5  36064 435320784 /usr/libexec/airportd
+  207     1 root             10:34PM Ss    31   0.0   0:00.02  0.1   5648 435259584 /usr/sbin/systemkeychain -d
+  210     1 root             10:34PM Ss    31   0.0   0:00.09  0.2  12736 435339104 /usr/libexec/containermanagerd_system --runmode=privileged --user-container-mode=current --bundle-container-mode=global --bundle-container-owner=_appinstalld --system-container-mode=none
+  211     1 _mdnsresponder   10:34PM Ss    31   0.0   0:00.48  0.4  25792 435390336 /usr/sbin/mDNSResponder
+  212     1 root             10:34PM Ss    37   0.0   0:00.52  0.8  61792 435305568 /usr/libexec/syspolicyd
+  213     1 root             10:34PM Ss     4   0.0   0:00.08  0.2  17872 435300976 /usr/libexec/findmydeviced
+  214     1 _coreaudiod      10:34PM Ss    63   0.0   0:00.94  0.8  57968 435311600 /usr/sbin/coreaudiod
+  215     1 root             10:34PM Ss    37   0.0   0:00.32  0.3  19360 435302496 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
+  216     1 root             10:34PM S     31   0.0   0:00.04  0.1   8688 435263248 /usr/sbin/distnoted agent
+  217     1 root             10:34PM Us     4   0.6   0:00.46  0.5  33168 435390832 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd --system
+  219     1 _coreaudiod      10:34PM S     31   0.0   0:00.03  0.1   8608 435264048 /usr/sbin/distnoted agent
+  220     1 root             10:34PM Us     4   0.0   0:00.56  0.3  20032 435300752 /usr/libexec/eligibilityd
+  221     1 _hidd            10:34PM Ss    37   0.0   0:00.01  0.1   7200 435259552 /usr/libexec/hidd
+  222     1 _driverkit       10:34PM Ss    63   0.0   0:00.03  0.0   3536 435239328 /System/Library/DriverExtensions/com.apple.DriverKit-IOUserDockChannelSerial.dext/com.apple.DriverKit-IOUserDockChannelSerial com.apple.IOUserDockChannelSerial 0x1000002bf com.apple.DriverKit-IOUserDockChannelSerial
+  223     1 _driverkit       10:34PM Ss    63   0.0   0:00.05  0.1   4064 435239904 /System/Library/DriverExtensions/com.apple.AppleUserHIDDrivers.dext/com.apple.AppleUserHIDDrivers com.apple.driverkit.AppleUserHIDDrivers 0x1000002c2 com.apple.AppleUserHIDDrivers
+  224     1 _networkd        10:34PM Ss     4   0.0   0:00.21  0.3  23936 435316032 /usr/libexec/symptomsd
+  227     1 _windowserver    10:34PM S     31   0.0   0:00.03  0.1   8528 435264160 /usr/sbin/distnoted agent
+  229     1 root             10:34PM Ss     4   0.0   0:00.06  0.2  15008 435310416 /usr/libexec/secinitd
+  231     1 root             10:34PM Ss     4   0.0   0:00.84  0.3  23760 435310816 /usr/libexec/nehelper
+  238     1 root             10:34PM Ss    31   0.2   0:00.08  0.3  24304 435301216 /System/Library/PrivateFrameworks/MobileAssetDaemon.framework/Versions/A/XPCServices/com.apple.MobileAsset.DownloadService.Builtin.xpc/Contents/MacOS/com.apple.MobileAsset.DownloadService.Builtin
+  239     1 root             10:34PM Ss     4   0.0   0:00.03  0.1   7824 435262976 /usr/libexec/colorsync.displayservices
+  240     1 root             10:34PM Ss     4   0.0   0:00.02  0.1   6032 435259632 /System/Library/Frameworks/ColorSync.framework/Versions/A/XPCServices/com.apple.ColorSyncXPCAgent.xpc/Contents/MacOS/com.apple.ColorSyncXPCAgent
+  241     1 root             10:34PM Ss     4   0.0   0:00.03  0.1  10064 435263024 /usr/libexec/colorsyncd
+  250     1 _nsurlsessiond   10:34PM Ss    31   0.0   0:00.12  0.3  24032 435312624 /usr/libexec/nsurlsessiond --privileged
+  253     1 root             10:34PM Ss     4   0.0   0:00.11  0.2  11536 435265232 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper
+  255     1 root             10:34PM Us     4   0.1   0:01.35  0.4  28512 435307952 /usr/libexec/storagekitd
+  257     1 _coreaudiod      10:34PM Ss     4   0.0   0:00.12  0.1   8880 435330576 Core Audio Driver (NullAudio.driver)
+  258     1 _coreaudiod      10:34PM Ss     4   0.0   0:00.02  0.1   7008 435329616 /System/Library/Frameworks/CoreAudio.framework/Versions/A/XPCServices/com.apple.audio.DriverHelper.xpc/Contents/MacOS/com.apple.audio.DriverHelper
+  259     1 _appleevents     10:34PM Ss     4   0.0   0:00.09  0.2  12560 435300240 /System/Library/CoreServices/appleeventsd --server
+  261     1 root             10:34PM Ss     4   0.0   0:00.15  0.2  18112 435378944 /usr/libexec/mobileactivationd
+  262     1 root             10:34PM Ss     4   0.0   0:00.07  0.2  12528 435263984 /System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar -daemon
+  264     1 root             10:34PM Ss    31   0.0   0:00.05  0.2  14848 435299024 /usr/sbin/WirelessRadioManagerd
+  265     1 _coreaudiod      10:34PM Ss     4   0.0   0:00.04  0.2  12704 435328800 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  266     1 _coreaudiod      10:34PM Ss     4   0.0   0:00.02  0.1   9744 435331392 Core Audio Driver (ParrotAudioPlugin.driver)
+  267     1 root             10:34PM Ss     4   0.0   0:00.10  0.2  15392 435298496 /usr/libexec/findmybeaconingd
+  268     1 root             10:34PM Ss     4   0.0   0:00.02  0.2  11168 435300304 /System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc/Contents/MacOS/writeconfig
+  269     1 root             10:34PM Ss    37   0.0   0:00.08  0.1  10128 435306560 /usr/libexec/audioclocksyncd
+  270     1 _biome           10:34PM Ss     4   0.0   0:00.31  0.3  21552 435298016 /System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed
+  274     1 root             10:34PM Ss     4   0.0   0:00.01  0.1   6416 435324960 /System/Library/Frameworks/NetFS.framework/Versions/A/XPCServices/PlugInLibraryService.xpc/Contents/MacOS/PlugInLibraryService
+  277     1 root             10:34PM Ss     4   0.0   0:00.04  0.2  12208 435263120 /usr/libexec/bootinstalld
+  278     1 root             10:34PM Ss     4   0.0   0:00.03  0.2  11104 435260240 /System/Library/CoreServices/Software Update.app/Contents/Resources/suhelperd
+  281     1 _cmiodalassistants 10:34PM S     31   0.0   0:00.04  0.1   6688 435264128 /usr/sbin/distnoted agent
+  284     1 _audiomxd        10:34PM Ss    60   0.0   0:00.11  0.3  22112 435299440 /usr/libexec/audiomxd
+  285     1 root             10:34PM Ss     4   0.0   0:00.08  0.2  14064 435301008 /System/Library/Frameworks/SystemExtensions.framework/Versions/A/Helpers/sysextd
+  286     1 root             10:34PM Ss    31   0.0   0:00.05  0.2  12608 435264048 /usr/sbin/mDNSResponderHelper
+  302     1 root             10:34PM Ss     4   0.0   0:00.02  0.1   6224 435263776 /System/Library/CoreServices/liquiddetectiond.app/liquiddetectiond
+  309     1 _cmiodalassistants 10:34PM Ss    37   0.0   0:00.05  0.2  12128 435299536 /usr/libexec/com.apple.cmio.videodriverkithostextension.systemextension/Contents/MacOS/com.apple.cmio.videodriverkithostextension
+  311     1 root             10:34PM Ss     4   0.0   0:00.11  0.3  23664 435311728 /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Resources/backgroundtaskmanagementd -daemon
+  312     1 root             10:34PM Ss     4   0.0   0:00.02  0.1   7296 435263648 /System/Library/CryptoTokenKit/com.apple.ifdreader.slotd/Contents/MacOS/com.apple.ifdreader
+  313     1 _softwareupdate  10:34PM Ss    31   0.0   0:01.01  0.5  35584 439852832 /System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated
+  314     1 root             10:34PM Ss    20   0.0   0:00.06  0.1   9152 435298624 /usr/libexec/apfsd
+  315     1 root             10:34PM Us     4   0.0   0:00.13  0.3  22752 435300416 /usr/libexec/triald_system
+  316     1 root             10:34PM Ss     4   0.0   0:00.08  0.2  15296 435299168 /System/Library/CoreServices/osanalyticshelper server-init
+  320     1 root             10:34PM Ss    20   0.0   0:00.02  0.1   7232 435304048 /Library/Application Support/Veertu/Anka/addons/addonsd -l/var/run/anka
+  323     1 _cmiodalassistants 10:34PM Ss    37   0.0   0:00.08  0.2  14544 435299568 /System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/UVCAssistant.systemextension/Contents/MacOS/UVCAssistant
+  324     1 root             10:34PM Ss    31   0.0   0:00.05  0.1   9088 435263536 /usr/libexec/taskgated-helper
+  325     1 _audiomxd        10:34PM S     31   0.0   0:00.04  0.1   6656 435263776 /usr/sbin/distnoted agent
+  326     1 _softwareupdate  10:34PM S     31   0.0   0:00.04  0.1   5792 435263600 /usr/sbin/distnoted agent
+  327     1 root             10:34PM Ss    20   0.0   0:00.10  0.2  16208 435377568 /usr/libexec/rtcreportingd
+  328     1 root             10:34PM Ss     4   0.0   0:00.06  0.2  14608 435299888 /usr/libexec/countryd
+  332     1 _locationd       10:34PM S     31   0.0   0:00.03  0.1   6464 435263280 /usr/sbin/distnoted agent
+  333     1 _locationd       10:34PM S      4   0.0   0:00.43  0.3  24272 435379280 /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod
+  334     1 _locationd       10:34PM S      4   0.0   0:00.05  0.2  15168 435311472 /usr/libexec/secinitd
+  335     1 root             10:34PM Ss    31   0.0   0:00.10  0.3  19680 435300352 /System/Library/Frameworks/GSS.framework/Helpers/GSSCred
+  336     1 _locationd       10:34PM S      4   0.0   0:00.04  0.1   9216 435264192 /usr/sbin/cfprefsd agent
+  337     1 _locationd       10:34PM S      4   0.0   0:00.22  0.3  21744 435378464 /usr/libexec/trustd --agent
+  338     1 _locationd       10:34PM S      4   0.0   0:00.05  0.1  10352 435297712 /usr/libexec/containermanagerd --runmode=agent --user-container-mode=current --bundle-container-mode=proxy --system-container-mode=none
+  346     1 root             10:34PM Ss     4   0.0   0:00.09  0.2  16992 435298528 /System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd
+  349     1 root             10:34PM Ss     4   0.0   0:00.41  0.1   8672 435263792 /usr/libexec/applekeystored
+  350     1 root             10:34PM Ss    31   0.0   0:00.06  0.2  15120 435299664 /usr/libexec/biometrickitd --launchd
+  351     1 root             10:34PM Ss     4   0.0   0:00.08  0.2  16192 435264192 /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd
+  352     1 runner           10:34PM S     31   0.0   0:00.31  0.1   8400 435263968 /usr/sbin/distnoted agent
+  353     1 runner           10:34PM S      4   0.0   0:01.17  0.2  11536 435265280 /usr/sbin/cfprefsd agent
+  354     1 root             10:34PM Ss     4   0.0   0:00.06  0.2  12720 435264160 /System/Library/CoreServices/TimeMachine/backupd-helper -launchd
+  355     1 runner           10:34PM S     31   0.0   0:00.55  0.4  27888 435305728 /usr/libexec/secd
+  356     1 root             10:34PM Ss     4   0.0   0:00.31  0.4  29872 435326864 /usr/libexec/searchpartyd
+  362     1 root             10:34PM Ss     4   0.0   0:00.03  0.2  12016 435274496 /usr/libexec/ApplicationFirewall/socketfilterfw
+  363     1 runner           10:34PM S     31   0.0   0:00.47  0.5  35696 435302272 /usr/libexec/UserEventAgent (Aqua)
+  364     1 _gamecontrollerd 10:34PM Ss     4   0.0   0:00.09  0.2  16160 435264624 /usr/libexec/gamecontrollerd
+  366     1 _applepay        10:34PM Ss     4   0.0   0:00.08  0.2  16784 435264592 /usr/libexec/seld
+  367     1 _accessoryupdater 10:34PM Ss     4   0.0   0:00.08  0.2  13664 435266640 /usr/libexec/uarpd
+  370     1 _netbios         10:34PM SNs    4   0.0   0:00.09  0.1  10448 435265600 /usr/sbin/netbiosd
+  371     1 runner           10:34PM S     46   0.0   0:00.12  0.6  45824 435528128 /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent
+  372     1 runner           10:34PM S     55   0.0   0:00.23  0.4  30128 435364992 /usr/sbin/universalaccessd launchd -s
+  373     1 runner           10:34PM S     31   0.0   0:00.08  0.2  13664 435265648 /usr/libexec/pboard
+  374     1 runner           10:34PM S     31   0.3   0:00.83  0.2  13856 435297696 /usr/libexec/containermanagerd --runmode=agent --user-container-mode=current --bundle-container-mode=proxy --system-container-mode=none
+  375     1 runner           10:34PM S     48   0.0   0:00.46  0.5  38208 435371456 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager
+  376     1 runner           10:34PM U      4   0.0   0:00.65  0.4  27632 435300736 /System/Library/PrivateFrameworks/BiomeStreams.framework/Support/BiomeAgent
+  377     1 runner           10:34PM S      4   0.0   0:00.30  0.3  20816 435311472 /usr/libexec/lsd
+  378     1 runner           10:34PM S     46   0.0   0:00.17  0.4  31840 435362960 /System/Library/CoreServices/talagentd
+  379     1 runner           10:34PM S     49   0.0   0:00.50  0.6  41520 435367120 /System/Library/CoreServices/Dock.app/Contents/MacOS/Dock
+  380     1 runner           10:34PM S     55   0.0   0:01.31  1.2  85152 435568704 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+  381     1 runner           10:34PM S     47   0.0   0:00.48  0.8  59840 435517360 /System/Library/CoreServices/SystemUIServer.app/Contents/MacOS/SystemUIServer
+  382     1 runner           10:34PM S     47   0.3   0:02.26  1.1  78992 435611376 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+  385     1 runner           10:34PM S      4   0.0   0:00.02  0.1   7712 435263984 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice
+  386     1 runner           10:34PM S      4   0.0   0:00.01  0.1   6624 435263504 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/XPCServices/csnameddatad.xpc/Contents/MacOS/csnameddatad
+  387     1 runner           10:34PM S      4   0.0   0:00.22  0.3  21536 435304112 /usr/libexec/dmd
+  388     1 runner           10:34PM S     31   0.0   0:00.30  0.4  28944 435824528 /System/Library/Frameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent
+  389     1 runner           10:34PM Ss    46   0.0   0:00.11  0.4  31696 435306192 /System/Library/Frameworks/QuickLookUI.framework/Versions/A/XPCServices/QuickLookUIService.xpc/Contents/MacOS/QuickLookUIService
+  390     1 root             10:34PM Ss    31   0.0   0:00.06  0.2  17968 435276560 /usr/sbin/filecoordinationd
+  391     1 runner           10:34PM S     47   0.0   0:00.39  0.7  51696 435401232 /System/Library/CoreServices/WallpaperAgent.app/Contents/MacOS/WallpaperAgent
+  392     1 runner           10:34PM S      4   0.0   0:00.13  0.3  21504 435312464 /System/Library/CoreServices/sharedfilelistd
+  393     1 _appleevents     10:34PM S     31   0.0   0:00.05  0.1   8032 435264096 /usr/sbin/distnoted agent
+  394     1 runner           10:34PM S      4   0.0   0:00.27  0.4  31408 435323008 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
+  395     1 runner           10:34PM U      4   0.3   0:00.56  0.4  27856 435311072 /usr/libexec/pkd
+  396     1 runner           10:34PM U      4   0.0   0:04.57  1.0  71824 435363696 /System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd
+  397     1 runner           10:34PM S      4   0.0   0:00.12  0.2  16784 435311024 /System/Library/PrivateFrameworks/AMPDevices.framework/Versions/A/Support/AMPDeviceDiscoveryAgent --launchd
+  398     1 runner           10:34PM S     31   0.0   0:00.97  0.3  19008 435311168 /usr/libexec/secinitd
+  399     1 runner           10:34PM S     31   0.1   0:01.13  0.3  23952 435379520 /usr/libexec/trustd --agent
+  400     1 runner           10:34PM S     31   0.0   0:00.20  0.3  24384 435309664 /usr/libexec/neagent
+  401     1 runner           10:34PM S     37   0.0   0:00.74  0.5  35056 435389744 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+  402     1 runner           10:34PM S     37   0.0   0:00.16  0.8  55648 435487424 /System/Library/CoreServices/CoreLocationAgent.app/Contents/MacOS/CoreLocationAgent
+  403     1 runner           10:34PM S      4   0.0   0:00.12  0.3  22304 435265424 /System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/Contents/MacOS/sociallayerd
+  404     1 runner           10:34PM S      4   0.0   0:00.81  0.3  21520 435311600 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  405     1 runner           10:34PM S     31   0.0   0:00.64  0.7  48320 435324768 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd
+  406     1 runner           10:34PM S      4   0.0   0:00.34  0.6  40496 435317488 /System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd
+  407     1 runner           10:34PM S     37   0.0   0:00.37  0.5  37920 435309984 /usr/libexec/rapportd
+  408     1 runner           10:34PM S      4   0.0   0:00.21  0.3  22784 435297920 /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
+  409     1 runner           10:34PM U      4   0.0   0:00.27  0.2  16896 435301024 /System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Support/fontd
+  410     1 runner           10:34PM S      4   0.0   0:00.80  0.5  36672 435322160 /usr/libexec/linkd
+  411     1 runner           10:34PM S      4   0.0   0:01.18  0.8  55056 435357872 /System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd
+  412     1 runner           10:34PM S     31   0.0   0:00.63  0.3  19120 435276144 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/fontworker
+  413     1 runner           10:34PM S     31   0.0   0:03.01  0.6  43488 435496848 /System/Library/CoreServices/iconservicesagent
+  414     1 runner           10:34PM S      4   0.0   0:00.15  0.3  23248 435303472 /usr/libexec/intelligentroutingd
+  415     1 runner           10:34PM S      4   0.0   0:00.26  0.6  40704 435303328 /System/Library/CoreServices/audioaccessoryd
+  416     1 runner           10:34PM S     31   0.0   0:00.13  0.3  21328 435302240 /System/Library/PrivateFrameworks/MobileTimer.framework/Executables/mobiletimerd
+  417     1 runner           10:34PM S      4   0.0   0:00.63  0.4  32016 435305264 /usr/libexec/replayd
+  418     1 runner           10:34PM S      4   0.0   0:00.08  0.3  19488 435309984 /System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar
+  419     1 runner           10:34PM S      4   0.0   0:00.26  0.2  15408 435302992 /System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd
+  420     1 runner           10:34PM S     37   0.0   0:02.44  0.8  56560 435325296 /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod
+  421     1 runner           10:34PM S      4   0.0   0:00.22  0.4  25888 435311312 /System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd
+  423     1 runner           10:34PM S      4   0.0   0:00.06  0.3  22160 435299968 /System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/XPCServices/ViewBridgeAuxiliary.xpc/Contents/MacOS/ViewBridgeAuxiliary
+  424     1 runner           10:34PM S      4   0.0   0:00.30  0.4  31472 435305072 /System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd
+  425     1 runner           10:34PM S      4   0.0   0:00.15  0.3  24336 435304096 /System/Library/PrivateFrameworks/CommunicationTrust.framework/Support/communicationtrustd
+  426     1 _nsurlsessiond   10:34PM S     31   0.0   0:00.05  0.1   8640 435263312 /usr/sbin/distnoted agent
+  427     1 _oahd            10:34PM Ss    31   0.0   0:00.02  0.1   5904 435259424 /usr/libexec/rosetta/oahd
+  428     1 root             10:34PM Ss     4   0.0   0:00.02  0.1   9968 435260640 /usr/libexec/wallpaperexportd
+  429     1 runner           10:34PM Ss     4   0.0   0:00.06  0.2  16240 435299264 /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice
+  430     1 runner           10:34PM S      4   0.0   0:00.55  0.4  31040 435313616 /System/Library/PrivateFrameworks/CacheDelete.framework/deleted
+  431     1 runner           10:34PM S     37   0.0   0:00.46  0.5  33376 435317712 /System/Library/Frameworks/CoreTelephony.framework/Support/CommCenter -L
+  432     1 runner           10:34PM S     37   0.0   0:00.82  0.6  47328 435405264 /System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd
+  433     1 runner           10:34PM Ss    37   0.0   0:00.59  0.3  20848 435288224 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUud2FsbHBhcGVyLmV4dGVuc2lvbi5hZXJpYWxzIiwidHlwZSI6MX0=
+  434     1 runner           10:34PM S      4   0.0   0:00.03  0.2  13104 435263808 /System/Library/PrivateFrameworks/CommunicationsFilter.framework/CMFSyncAgent
+  435     1 runner           10:34PM S      4   0.0   0:00.35  0.3  25648 435315072 /System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd
+  436     1 runner           10:34PM S      4   0.0   0:00.12  0.3  23200 435299392 /usr/libexec/ContinuityCaptureAgent server
+  437     1 root             10:34PM Ss     4   0.0   0:00.05  0.2  13536 435299504 /System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+  438     1 runner           10:34PM S      4   0.0   0:00.26  0.3  25312 435305296 /usr/libexec/findmylocateagent
+  439     1 runner           10:34PM S     55   0.0   0:00.34  0.7  48624 435308096 /System/Library/PrivateFrameworks/HearingCore.framework/heard
+  440     1 runner           10:34PM S     60   0.0   0:00.32  0.4  27360 435332816 /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd
+  441     1 runner           10:34PM S      4   0.0   0:00.44  0.5  37952 435305216 /usr/libexec/routined LAUNCHED_BY_LAUNCHD
+  442     1 runner           10:34PM S      4   0.0   0:01.02  0.4  31168 435312336 /System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd
+  443     1 runner           10:34PM S      4   0.0   0:00.15  0.4  30896 435313536 /System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/ContextStoreAgent
+  446     1 runner           10:34PM S     46   0.0   0:00.05  0.2  16752 435341200 /System/Library/Frameworks/InputMethodKit.framework/Resources/imklaunchagent
+  447     1 runner           10:34PM S     20   0.0   0:00.03  0.1   5088 435299792 /Library/Application Support/Veertu/Anka/addons/ankarund
+  448     1 runner           10:34PM S      4   0.0   0:00.02  0.1   7120 435304304 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect
+  449     1 runner           10:34PM S     20   0.0   0:00.02  0.1   4592 435299888 /Library/Application Support/Veertu/Anka/addons/ankacpd
+  450     1 runner           10:34PM S     31   0.0   0:00.09  0.2  14048 435298320 /System/Library/Image Capture/Support/icdd
+  451     1 runner           10:34PM S      4   0.0   0:00.04  0.2  15536 435299120 /System/Library/CoreServices/appplaceholdersyncd
+  452     1 runner           10:34PM S     31   0.0   0:00.43  0.4  30320 435314752 /usr/sbin/usernoted
+  453     1 runner           10:34PM S     20   0.0   0:00.02  0.1   6992 435299184 /Library/Application Support/Veertu/Anka/addons/copypaste
+  455     1 runner           10:34PM S      4   0.4   0:00.11  0.3  25120 435378688 /System/Library/PrivateFrameworks/AskPermission.framework/Versions/A/Resources/askpermissiond
+  457     1 runner           10:34PM S     31   0.0   0:01.24  0.8  55312 435354096 /usr/libexec/sharingd
+  458     1 runner           10:34PM S      4   0.0   0:00.04  0.1  10944 435264048 /usr/libexec/mobilerepaird
+  459     1 runner           10:34PM S      4   0.0   0:00.09  0.2  13456 435264912 /System/Library/Frameworks/ManagedSettings.framework/Versions/A/ManagedSettingsAgent
+  460     1 runner           10:34PM S     46   0.0   0:00.08  0.4  29200 435360160 /System/Library/CoreServices/AirPlayUIAgent.app/Contents/MacOS/AirPlayUIAgent --launchd
+  461     1 runner           10:34PM S      4   0.0   0:00.34  0.5  38096 435307136 /usr/libexec/knowledge-agent
+  462     1 runner           10:34PM S     31   0.0   0:00.69  0.6  42896 435308416 /System/Library/PrivateFrameworks/IMCore.framework/imagent.app/Contents/MacOS/imagent
+  463     1 runner           10:34PM S      4   0.0   0:00.09  0.3  19888 435313504 /System/Library/CoreServices/diagnostics_agent
+  465     1 runner           10:34PM S     46   0.0   0:00.28  0.9  67744 435533520 /System/Library/CoreServices/TextInputMenuAgent.app/Contents/MacOS/TextInputMenuAgent
+  466     1 runner           10:34PM S      4   0.0   0:00.41  0.7  47872 435319008 /usr/libexec/remindd
+  467     1 runner           10:34PM S      4   0.0   0:00.33  0.5  34672 435386320 /System/Library/PrivateFrameworks/AppleMediaServices.framework/Resources/amsaccountsd
+  468     1 root             10:34PM Ss     4   0.0   0:00.07  0.2  11392 435263920 /System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle/Contents/MacOS/ctkahp -d
+  469     1 runner           10:34PM S     37   0.0   0:00.24  0.8  55120 435488576 /System/Library/PrivateFrameworks/SoftwareUpdate.framework/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager
+  470     1 root             10:34PM Ss    20   0.0   0:00.03  0.1   7136 435259344 /System/Library/PrivateFrameworks/FindMyMac.framework/Resources/FindMyMacd
+  471     1 runner           10:34PM U     31   2.1   0:01.00  0.7  52736 436769584 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd
+  472     1 runner           10:34PM S      4   0.0   0:00.15  0.2  13664 435310128 /System/Library/CoreServices/pbs
+  473     1 runner           10:34PM S      4   0.0   0:00.22  0.3  18544 435311184 /System/Library/PrivateFrameworks/IntlPreferences.framework/Support/localizationswitcherd
+  474     1 runner           10:34PM S      4   0.0   0:00.39  0.4  31200 435314032 /usr/libexec/transparencyd
+  475     1 runner           10:34PM S      4   0.0   0:00.10  0.3  21824 435312016 /System/Library/Frameworks/CryptoTokenKit.framework/ctkd -tw
+  476     1 runner           10:34PM S      4   0.0   0:00.08  0.3  18592 435301232 /System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd
+  477     1 runner           10:34PM S     37   0.0   0:00.25  0.5  34784 435549072 /System/Library/CoreServices/TextInputSwitcher.app/Contents/MacOS/TextInputSwitcher
+  478     1 runner           10:34PM S      4   0.0   0:00.14  0.3  22992 435312048 /usr/libexec/nsurlsessiond
+  479     1 runner           10:34PM S     31   0.0   0:00.35  0.3  24592 435301136 /System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd
+  480     1 runner           10:34PM S      4   0.0   0:00.09  0.2  12576 435264000 /System/Library/PrivateFrameworks/UserActivity.framework/Agents/useractivityd
+  481     1 root             10:34PM Ss     4   0.1   0:00.06  0.1   9536 435305696 /System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/XPCServices/PerfPowerTelemetryClientRegistrationService.xpc/Contents/MacOS/PerfPowerTelemetryClientRegistrationService
+  482     1 runner           10:34PM Ss    46   0.0   0:01.11  1.1  78256 435339472 /System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.extra.xpc/Contents/MacOS/com.apple.dock.extra
+  483     1 runner           10:34PM S     46   0.0   0:00.27  0.5  39920 435333392 /System/Library/PrivateFrameworks/TextInputUIMacHelper.framework/Versions/A/XPCServices/CursorUIViewService.xpc/Contents/MacOS/CursorUIViewService
+  484     1 runner           10:34PM U     46   0.1   0:04.07  1.8 134464 435757488 /System/Library/CoreServices/Spotlight.app/Contents/MacOS/Spotlight
+  485     1 runner           10:34PM S      4   0.0   0:00.42  0.4  29296 435452384 /System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord
+  486     1 runner           10:34PM S      4   0.0   0:00.12  0.3  19296 435305616 /System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistoryPluginHelper
+  487     1 runner           10:34PM S      4   0.0   0:00.89  0.3  24704 435377792 /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod
+  488     1 root             10:34PM Ss    31   0.0   0:00.04  0.1   7408 435265456 /Library/Apple/System/Library/PrivateFrameworks/DeviceInterface.framework/Support/deviceinterfaced
+  489     1 _ctkd            10:34PM Ss     4   0.0   0:00.06  0.1  10480 435298736 /System/Library/Frameworks/CryptoTokenKit.framework/ctkd -st
+  490     1 root             10:34PM Ss     4   0.0   0:00.05  0.2  11136 435299648 /System/Library/PrivateFrameworks/AmbientDisplay.framework/Versions/A/XPCServices/com.apple.AmbientDisplayAgent.xpc/Contents/MacOS/com.apple.AmbientDisplayAgent
+  491     1 runner           10:34PM S      4   0.0   0:00.45  0.4  29584 435379808 /System/Library/PrivateFrameworks/CoreParsec.framework/parsecd
+  492     1 runner           10:34PM Ss    37   0.0   0:00.08  0.3  20992 435288112 /System/Library/ExtensionKit/Extensions/WallpaperImageExtension.appex/Contents/MacOS/WallpaperImageExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUud2FsbHBhcGVyLmV4dGVuc2lvbi5pbWFnZSIsInR5cGUiOjF9
+  493     1 runner           10:34PM S      4   0.0   0:00.21  0.3  20528 435304176 /System/Library/PrivateFrameworks/StatusKit.framework/StatusKitAgent
+  494     1 runner           10:34PM S     47   0.0   0:00.51  0.4  27008 435355936 /System/Library/CoreServices/UIKitSystem.app/Contents/MacOS/UIKitSystem system_app_start
+  495     1 runner           10:34PM S     46   0.0   0:00.53  0.9  64544 435548272 /System/Library/CoreServices/AccessibilityUIServer.app/Contents/MacOS/AccessibilityUIServer
+  497     1 runner           10:34PM S      4   0.0   0:00.07  0.2  15152 435263536 /System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle/Contents/MacOS/ctkahp
+  498     1 runner           10:34PM U      4   0.0   0:00.95  0.6  45008 435365712 /usr/libexec/duetexpertd
+  499     1 root             10:34PM Ss    20   0.0   0:00.06  0.1   6864 435270672 /usr/libexec/rpcsvchost -launchd netlogon.bundle
+  500     1 runner           10:34PM S      4   0.0   0:00.10  0.3  18528 435299392 /usr/libexec/biomesyncd
+  501     1 root             10:34PM Ss     4   0.0   0:00.10  0.1  10512 435300224 /System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Versions/A/XPCServices/com.apple.MobileSoftwareUpdate.CleanupPreparePathService.xpc/Contents/MacOS/com.apple.MobileSoftwareUpdate.CleanupPreparePathService
+  502     1 runner           10:34PM S      4   0.0   0:00.21  0.3  23568 435299056 /System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd
+  503     1 runner           10:34PM S      4   0.0   0:00.69  0.3  25152 435374416 /System/Library/Frameworks/Contacts.framework/Support/contactsd
+  504     1 root             10:34PM Ss     4   0.0   0:01.19  0.2  18272 435302512 /usr/libexec/kernelmanager_helper
+  505     1 runner           10:34PM S      4   0.0   0:00.27  0.4  25776 435347296 /usr/libexec/spotlightknowledged.updater -u
+  506     1 runner           10:34PM Ss     4   0.0   0:00.54  0.3  21600 435310624 /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/XPCServices/extensionkitservice.xpc/Contents/MacOS/extensionkitservice
+  507     1 runner           10:34PM Ss    20   0.0   0:01.88  0.6  40544 435344816 /System/Applications/Calendar.app/Contents/PlugIns/CalendarWidgetExtension.appex/Contents/MacOS/CalendarWidgetExtension -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5pQ2FsLkNhbGVuZGFyV2lkZ2V0RXh0ZW5zaW9uIiwidHlwZSI6MSwiZW5oYW5jZWRTZWN1cml0eSI6ZmFsc2V9
+  508     1 root             10:34PM Ss    63   0.0   0:00.03  0.1   5776 435263008 /usr/sbin/systemsoundserverd
+  509     1 runner           10:34PM S      4   0.0   0:00.17  0.3  21424 435312944 /System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/Resources/familycircled
+  510     1 runner           10:34PM S     31   0.0   0:00.51  0.4  30704 435306624 /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/Support/photolibraryd
+  511     1 runner           10:34PM S     46   0.0   0:00.18  0.7  54368 435517696 /System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSOAgent.app/Contents/MacOS/AppSSOAgent
+  512     1 runner           10:34PM S      4   0.0   0:00.19  0.3  21504 435304048 /usr/libexec/milod
+  513     1 _nearbyd         10:34PM Ss     4   0.0   0:00.13  0.3  19664 435310304 /usr/libexec/nearbyd
+  514     1 runner           10:34PM S      4   0.0   0:00.03  0.2  11600 435263504 /System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Support/followupd
+  515     1 runner           10:34PM Ss     4   0.0   0:00.07  0.2  17632 435363936 /System/Library/PrivateFrameworks/TelephonyUtilities.framework/XPCServices/com.apple.FaceTime.FTConversationService.xpc/Contents/MacOS/com.apple.FaceTime.FTConversationService
+  516     1 root             10:34PM Ss     4   0.0   0:00.13  0.3  24608 435319200 /System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSODaemon
+  517     1 runner           10:34PM S      4   0.0   0:00.11  0.2  13920 435299392 /System/Library/CoreServices/ScopedBookmarkAgent
+  518     1 runner           10:34PM Ss     4   0.0   0:00.02  0.1   5280 435325024 /System/Library/Frameworks/NetFS.framework/Versions/A/XPCServices/PlugInLibraryService.xpc/Contents/MacOS/PlugInLibraryService
+  519     1 runner           10:34PM U      4   0.0   0:00.23  0.4  26944 435304592 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd
+  520     1 runner           10:34PM S     31   0.0   0:00.18  0.4  26176 435300496 /System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd
+  521     1 runner           10:34PM Ss     4   0.0   0:00.02  0.1   6128 435264064 /System/Library/PrivateFrameworks/login.framework/Versions/A/XPCServices/LoginUserService.xpc/Contents/MacOS/LoginUserService
+  522     1 root             10:34PM Ss     4   0.0   0:00.03  0.1   6672 435259168 /System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper
+  523     1 runner           10:34PM S      4   0.0   0:00.34  0.4  30432 435377952 /System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd
+  525     1 runner           10:34PM U      4   0.1   0:00.20  0.3  24864 435299648 /usr/libexec/triald
+  526     1 runner           10:34PM Ss     4   0.0   0:00.12  0.2  16384 435300048 /System/Library/Frameworks/Speech.framework/Versions/A/XPCServices/localspeechrecognition.xpc/Contents/MacOS/localspeechrecognition
+  527     1 root             10:34PM Ss    37   0.0   0:00.29  0.3  21408 435306928 /usr/libexec/wifip2pd
+  528     1 runner           10:34PM S      4   0.0   0:00.66  0.3  24928 435340288 /System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd
+  529     1 root             10:34PM Ss     4   0.0   0:00.33  0.1   8992 435394736 /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+  530     1 runner           10:34PM S     31   0.0   0:02.69  0.5  35792 435396048 /usr/libexec/networkserviceproxy
+  531     1 runner           10:34PM U      4   0.0   0:00.10  0.2  15520 435301280 /System/Library/PrivateFrameworks/CoreParsec.framework/parsec-fbf
+  532     1 runner           10:34PM S      4   0.0   0:01.48  0.9  63312 435324224 /System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed
+  533     1 runner           10:34PM Ss    20   0.0   0:01.39  0.9  64864 435578864 /System/Applications/Weather.app/Contents/PlugIns/WeatherWidget.appex/Contents/MacOS/WeatherWidget -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUud2VhdGhlci53aWRnZXQiLCJ0eXBlIjoxfQ==
+  534     1 runner           10:34PM S      4   0.0   0:00.03  0.1   7664 435259744 /System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoteagent
+  535     1 runner           10:34PM S      4   0.0   0:00.32  0.4  27152 435306224 /System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent
+  536     1 runner           10:34PM S     55   0.0   0:00.29  0.3  23472 435285872 /usr/libexec/avconferenced
+  537     1 runner           10:34PM Ss    31   0.0   0:01.64  0.7  53248 436038016 /System/Library/Frameworks/Speech.framework/Versions/A/XPCServices/localspeechrecognition.xpc/Contents/MacOS/localspeechrecognition
+  538     1 runner           10:34PM S      4   0.0   0:00.25  0.4  28352 435306624 /System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/Contents/MacOS/IMDPersistenceAgent
+  539     1 runner           10:34PM S      4   0.0   0:00.29  0.4  29920 435408576 /usr/libexec/appleaccountd
+  540     1 runner           10:34PM Ss     4   0.0   0:00.07  0.1   8144 435264976 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/AudioConverterService.xpc/Contents/MacOS/AudioConverterService
+  541     1 runner           10:34PM Ss     4   0.0   0:00.07  0.1   8160 435265008 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/AudioConverterHardenedService.xpc/Contents/MacOS/AudioConverterHardenedService
+  542     1 runner           10:34PM Ss     4   0.0   0:00.05  0.1   8864 435329248 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  543     1 runner           10:34PM Ss     4   0.0   0:00.04  0.1   8960 435329168 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  544     1 runner           10:34PM Ss     4   0.0   0:00.04  0.1   8800 435329296 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  545     1 runner           10:34PM S      4   0.0   0:00.13  0.2  16400 435299520 /usr/libexec/frauddefensed
+  547     1 runner           10:35PM S     20   0.0   0:00.05  0.1   8960 435260320 /System/Library/CoreServices/ReportCrash agent
+  550     1 runner           10:35PM S      4   0.0   0:00.28  0.3  25472 435382784 /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd
+  551     1 _fpsd            10:35PM Ss     4   0.0   0:00.06  0.1   9808 410116240 /System/Library/PrivateFrameworks/CoreADI.framework/adid
+  552     1 runner           10:35PM S      4   0.0   0:00.05  0.2  16176 435297904 /System/Library/PrivateFrameworks/CoreCDP.framework/Versions/A/Resources/cdpd
+  553     1 runner           10:35PM Ss     4   0.0   0:00.04  0.1   9520 435344176 /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity
+  554     1 root             10:35PM Ss     4   0.0   0:00.02  0.1   8704 435345184 /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity
+  555     1 runner           10:35PM S      4   0.0   0:00.45  0.5  40144 435396064 /System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstoreagent
+  556     1 runner           10:35PM S      4   0.0   0:00.02  0.1   8896 435264144 /System/Library/CoreServices/APFSUserAgent
+  558     1 _assetcache      10:35PM Ss     4   0.0   0:00.07  0.2  12672 435300960 /usr/libexec/AssetCache/AssetCache
+  559     1 _mds_stores      10:35PM Ss    31   0.1   0:00.50  0.8  61872 437410800 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  562     1 runner           10:35PM UN     4   0.8   0:00.18  0.3  21776 435312048 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdbulkimport -s mdworker-bundle -c MDSImporterBundleFinder -m com.apple.metadata.mdbulkimport
+  564     1 runner           10:35PM S      4   0.0   0:00.02  0.1   7536 435259904 /System/Library/PrivateFrameworks/GeoServices.framework/geodMachServiceBridge
+  565     1 root             10:35PM Ss     4   0.0   0:00.04  0.1  10720 435263472 /System/Library/PrivateFrameworks/PackageKit.framework/Resources/system_installd
+  566     1 root             10:35PM Ss     4   0.0   0:00.05  0.1   8320 435271840 /System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheTetheratorService.xpc/Contents/MacOS/AssetCacheTetheratorService
+  568     1 runner           10:35PM S      4   0.0   0:00.10  0.3  20848 435304480 /System/Library/PrivateFrameworks/ContactsDonation.framework/Versions/A/Support/contactsdonationagent
+  569     1 runner           10:35PM Ss    20   0.0   0:00.38  0.6  47504 435347360 /System/Applications/Photos.app/Contents/PlugIns/PhotosReliveWidget.appex/Contents/MacOS/PhotosReliveWidget -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuUGhvdG9zLlBob3Rvc1JlbGl2ZVdpZGdldCIsInR5cGUiOjF9
+  570     1 root             10:35PM Ss     4   0.0   0:00.04  0.1  10768 435263840 /System/Library/PrivateFrameworks/PackageKit.framework/Resources/installd
+  573     1 root             10:35PM Ss     4   0.0   0:00.02  0.1   6016 435259648 /System/Library/Frameworks/ColorSync.framework/Versions/A/XPCServices/com.apple.ColorSyncXPCAgent.xpc/Contents/MacOS/com.apple.ColorSyncXPCAgent
+  574     1 runner           10:35PM S     31   0.0   0:00.11  0.2  18016 435347120 /System/Library/PrivateFrameworks/CloudSubscriptionFeatures.framework/FeatureAccessAgent
+  575     1 runner           10:35PM S      4   0.0   0:00.11  0.2  15536 435310576 /System/Library/PrivateFrameworks/Categories.framework/Versions/A/XPCServices/CategoriesService.xpc/Contents/MacOS/CategoriesService
+  576     1 runner           10:35PM S      4   0.0   0:00.13  0.3  21168 435400112 /System/Library/PrivateFrameworks/ContextKit.framework/Versions/A/XPCServices/ContextService.xpc/Contents/MacOS/ContextService
+  577     1 runner           10:35PM Ss    20   0.0   0:00.25  0.4  30432 435312880 /System/Applications/Home.app/Contents/PlugIns/HomeWidget.appex/Contents/MacOS/HomeWidget -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuSG9tZS5Ib21lV2lkZ2V0LkludGVyYWN0aXZlIiwidHlwZSI6MX0=
+  578     1 runner           10:35PM Ss    20   0.0   0:00.18  0.4  26160 435311376 /System/Library/CoreServices/Batteries.app/Contents/PlugIns/BatteriesAvocadoWidgetExtension.appex/Contents/MacOS/BatteriesAvocadoWidgetExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuQmF0dGVyaWVzLkJhdHRlcmllc0F2b2NhZG9XaWRnZXRFeHRlbnNpb24iLCJ0eXBlIjoxfQ==
+  579     1 runner           10:35PM S     37   0.0   0:00.11  0.4  29088 435330608 /System/Library/CoreServices/IOUIAgent.app/Contents/MacOS/IOUIAgent
+  580     1 runner           10:35PM Ss     4   0.0   0:00.20  0.2  12368 435395088 /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+  581     1 runner           10:35PM S      4   0.0   0:00.07  0.2  11552 435263856 /System/Library/PrivateFrameworks/CoreThreadCommissionerService.framework/CoreThreadCommissionerServiced
+  582     1 runner           10:35PM S      4   0.0   0:00.02  0.1   7152 435262992 /System/Library/PrivateFrameworks/IASUtilities.framework/Versions/A/Resources/installerauthagent
+  583     1 _softwareupdate  10:35PM Ss    31   0.0   0:00.12  0.2  17472 435377216 /usr/libexec/NRDUpdated
+  584     1 runner           10:35PM R      4   0.0   0:01.26  0.8  55648 435394896 /System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistantd
+  585     1 runner           10:35PM U      4   0.0   0:00.15  0.4  29984 435299408 /usr/libexec/siriknowledged
+  586     1 runner           10:35PM S      4   0.0   0:00.19  0.3  25008 435299568 /System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/generativeexperiencesd
+  587     1 root             10:35PM Ss    31   0.0   0:00.09  0.2  12160 435302672 /System/Library/AssetsV2/com_apple_MobileAsset_RecoveryOSUpdateBrain/28f9b40aedc0bda53bdc29e31682c998de89e5cb.asset/AssetData/com.apple.NRD.UpdateBrainService.xpc/Contents/MacOS/com.apple.NRD.UpdateBrainService
+  588     1 runner           10:35PM Ss     4   0.0   0:00.07  0.2  11856 435329904 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  589     1 runner           10:35PM Ss     4   0.0   0:00.04  0.1   8752 435329712 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  590     1 runner           10:35PM Ss     4   0.0   0:00.05  0.1   8544 435343392 /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity
+  592     1 runner           10:35PM Ss     4   0.0   0:00.06  0.2  16016 435299472 /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/XPCServices/SetStoreUpdateService.xpc/Contents/MacOS/SetStoreUpdateService
+  596     1 _reportmemoryexception 10:35PM Ss     4   0.0   0:00.16  0.2  12208 435302368 /usr/libexec/ReportMemoryException
+  598     1 root             10:35PM Ss    31   0.0   0:00.04  0.1   8352 435264976 automountd
+  602     1 root             10:35PM Ss    31   0.0   0:00.02  0.1   5936 435259264 /usr/libexec/AppleQEMUGuestAgent
+  605     1 _assetcache      10:35PM Ss     4   0.0   0:00.12  0.2  14864 435376560 /System/Library/PrivateFrameworks/AssetCacheServices.framework/Versions/A/XPCServices/AssetCacheLocatorService.xpc/Contents/MacOS/AssetCacheLocatorService -d
+  610     1 runner           10:35PM Ss    31   0.0   0:00.05  0.2  16976 435310752 /System/Applications/Music.app/Contents/PlugIns/MusicCacheExtension.appex/Contents/MacOS/MusicCacheExtension -AppleLanguages ("en-US")
+  611     1 runner           10:35PM S      4   0.0   0:00.06  0.2  15936 435265728 /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/commerce
+  619     1 root             10:35PM Ss    31   0.0   0:00.03  0.1   8944 435301232 /usr/libexec/cryptexd
+  621     1 runner           10:35PM Ss    31   0.0   0:00.07  0.3  23408 435309712 /System/Applications/Mail.app/Contents/PlugIns/MailCacheDelete.appex/Contents/MacOS/MailCacheDelete -AppleLanguages ("en-US")
+  623     1 runner           10:35PM Ss     4   0.0   0:00.28  0.3  20272 435301680 /System/Library/PrivateFrameworks/TrialServer.framework/Versions/A/XPCServices/TrialArchivingService.xpc/Contents/MacOS/TrialArchivingService
+  636     1 runner           10:35PM S     31   0.0   0:00.06  0.2  13680 435264832 /usr/libexec/assessmentagent
+  643     1 _spotlight       10:35PM S     31   0.0   0:00.03  0.1   5312 435263264 /usr/sbin/distnoted agent
+  644     1 root             10:35PM Ss     4   0.0   0:00.03  0.1   5360 435263760 /System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd
+  651     1 _spotlight       10:35PM UN     4   0.6   0:00.17  0.3  18608 435311616 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdbulkimport -s mdworker-bundle -c MDSImporterBundleFinder -m com.apple.metadata.mdbulkimport
+  662     1 _accessoryupdater 10:35PM S     31   0.0   0:00.04  0.1   5376 435263472 /usr/sbin/distnoted agent
+  673     1 runner           10:35PM Ss    20   0.0   0:00.12  0.6  41360 435525840 /System/Applications/Utilities/Screenshot.app/Contents/PlugIns/ScreenshotControls.appex/Contents/MacOS/ScreenshotControls -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuY29udHJvbHMuc2NyZWVuc2hvdCIsInR5cGUiOjF9
+  674     1 root             10:35PM Ss    31   0.0   0:00.07  0.1   5472 435263536 /usr/libexec/logd_helper
+  685     1 runner           10:35PM Ss    20   0.0   0:00.10  0.5  38992 435493632 /System/Library/CoreServices/WindowManager.app/Contents/PlugIns/WindowManagerControlsExtension.appex/Contents/MacOS/WindowManagerControlsExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuV2luZG93TWFuYWdlci5jb250cm9scyIsInR5cGUiOjF9
+  693     1 runner           10:35PM Ss    20   0.0   0:00.17  0.5  36080 435370672 /System/Library/CoreServices/ControlCenter.app/Contents/PlugIns/DisplayControls.appex/Contents/MacOS/DisplayControls -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuY29udHJvbHMuZGlzcGxheSIsInR5cGUiOjF9
+  700     1 runner           10:35PM Ss    20   0.0   0:00.11  0.4  26032 435312384 /System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetItems.appex/Contents/MacOS/FindMyWidgetItems -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuZmluZG15LkZpbmRNeVdpZGdldEl0ZW1zIiwidHlwZSI6MX0=
+  705     1 runner           10:35PM Ss    20   0.0   0:00.17  0.4  28352 435312832 /System/Applications/Home.app/Contents/PlugIns/HomeEnergyWidgetsExtension.appex/Contents/MacOS/HomeEnergyWidgetsExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuSG9tZS5Ib21lRW5lcmd5V2lkZ2V0cyIsInR5cGUiOjF9
+  706     1 _accessoryupdater 10:35PM Ss     4   0.0   0:00.07  0.2  13216 435304432 /System/Library/PrivateFrameworks/UARPAssetManager.framework/XPCServices/UARPAssetManagerServiceMobileAsset.xpc/Contents/MacOS/UARPAssetManagerServiceMobileAsset
+  707     1 runner           10:35PM Ss     4   0.6   0:04.14  0.9  67904 435363584 /System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner
+  708     1 runner           10:35PM Ss    20   0.0   0:00.11  0.4  28544 435312736 /System/Applications/Reminders.app/Contents/PlugIns/RemindersWidgetExtension.appex/Contents/MacOS/RemindersWidgetExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUucmVtaW5kZXJzLldpZGdldEV4dGVuc2lvbiIsInR5cGUiOjF9
+  709     1 runner           10:35PM Ss    20   0.0   0:01.17  1.6 114608 435885872 /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/Extensions/SafariWidgetExtension.appex/Contents/MacOS/SafariWidgetExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuU2FmYXJpLlNhZmFyaVdpZGdldEV4dGVuc2lvbiIsInR5cGUiOjF9
+  710     1 runner           10:35PM Ss    20   0.0   0:00.09  0.4  25824 435316880 /System/Applications/Journal.app/Contents/PlugIns/JournalWidgetsSecure.appex/Contents/MacOS/JournalWidgetsSecure -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuam91cm5hbC53aWRnZXRzLnNlY3VyZSIsInR5cGUiOjF9
+  711     1 runner           10:35PM Ss    20   0.0   0:00.09  0.4  26400 435315808 /System/Applications/Journal.app/Contents/PlugIns/JournalWidgets.appex/Contents/MacOS/JournalWidgets -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuam91cm5hbC53aWRnZXRzIiwidHlwZSI6MX0=
+  712     1 runner           10:35PM Ss    20   0.0   0:00.26  0.5  34048 435312912 /System/Applications/News.app/Contents/PlugIns/NewsTag.appex/Contents/MacOS/NewsTag -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUubmV3cy50YWciLCJ0eXBlIjoxfQ==
+  713     1 runner           10:35PM Ss    20   0.0   0:00.10  0.3  23904 435311792 /System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetPeople.appex/Contents/MacOS/FindMyWidgetPeople -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuZmluZG15LkZpbmRNeVdpZGdldFBlb3BsZSIsInR5cGUiOjF9
+  714     1 runner           10:35PM Ss    20   0.0   0:00.10  0.4  27008 435313024 /System/Library/CoreServices/PeopleViewService.app/Contents/PlugIns/PeopleWidget_macOSExtension.appex/Contents/MacOS/PeopleWidget_macOSExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuUGVvcGxlVmlld1NlcnZpY2UuUGVvcGxlV2lkZ2V0LW1hY09TIiwidHlwZSI6MX0=
+  715     1 runner           10:35PM Ss    20   0.0   0:00.06  0.3  21936 435311408 /System/Applications/Tips.app/Contents/PlugIns/TipsWidgetExtension.appex/Contents/MacOS/TipsWidgetExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUudGlwcy5XaWRnZXQiLCJ0eXBlIjoxfQ==
+  716     1 runner           10:35PM Ss    20   0.0   0:00.09  0.4  27392 435312464 /System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/MacOS/com.apple.Notes.WidgetExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuTm90ZXMuV2lkZ2V0RXh0ZW5zaW9uIiwidHlwZSI6MX0=
+  717     1 runner           10:35PM U      4   0.0   0:00.10  0.3  20848 435298448 /System/Library/Frameworks/FinanceKit.framework/financed
+  718     1 runner           10:35PM Ss     4   0.0   0:00.06  0.1  10704 435328896 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  719     1 runner           10:35PM Ss     4   0.0   0:00.13  0.5  39264 435378304 /System/Library/PrivateFrameworks/MacinTalk.framework/PlugIns/MacinTalkAUSP.appex/Contents/MacOS/MacinTalkAUSP -AppleLanguages ("en-US")
+  720     1 root             10:35PM Ss     4   0.0   0:00.18  0.3  19120 435422480 /System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService
+  721     1 runner           10:35PM S      4   0.0   0:00.16  0.3  20480 435304464 /System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd
+  722     1 runner           10:35PM Ss    31   0.0   0:00.21  0.3  20240 435422560 /System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService
+  723     1 _installcoordinationd 10:35PM Ss     4   0.0   0:00.08  0.2  11424 435264432 /System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd
+  724     1 runner           10:35PM Ss     4   0.0   0:00.07  0.4  25696 435378736 /System/Library/PrivateFrameworks/MacinTalk.framework/PlugIns/WardaSynthesizer.appex/Contents/MacOS/WardaSynthesizer -AppleLanguages ("en-US")
+  726     1 _installcoordinationd 10:35PM S     31   0.0   0:00.05  0.1   5328 435263232 /usr/sbin/distnoted agent
+  727     1 root             10:35PM Ss     4   0.0   0:00.04  0.1   7984 435297600 /System/Library/PrivateFrameworks/MobileInstallation.framework/XPCServices/com.apple.MobileInstallationHelperService.xpc/Contents/MacOS/com.apple.MobileInstallationHelperService
+  728     1 root             10:35PM Ss     4   0.0   0:00.06  0.1   7056 435305168 /System/Library/PrivateFrameworks/AppStoreDaemon.framework/Versions/A/XPCServices/com.apple.AppStoreDaemon.StorePrivilegedODRService.xpc/Contents/MacOS/com.apple.AppStoreDaemon.StorePrivilegedODRService
+  729     1 runner           10:35PM U      4   0.0   0:00.28  0.4  31936 435392720 /System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd
+  730     1 runner           10:35PM S      4   0.0   0:00.42  0.4  29216 435385696 /usr/libexec/promotedcontentd
+  731     1 _accessoryupdater 10:35PM Ss     4   0.0   0:00.06  0.2  12944 435305472 /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceDisplay.xpc/Contents/MacOS/UARPUpdaterServiceDisplay
+  732     1 _accessoryupdater 10:35PM Ss     4   0.0   0:00.04  0.1   7632 435304528 /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceAFU.xpc/Contents/MacOS/UARPUpdaterServiceAFU
+  733     1 _accessoryupdater 10:35PM Ss     4   0.0   0:00.07  0.2  11840 435298752 /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceLegacyAudio.xpc/Contents/MacOS/UARPUpdaterServiceLegacyAudio
+  734     1 _accessoryupdater 10:35PM Ss     4   0.0   0:00.06  0.1  10208 435263264 /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceHID.xpc/Contents/MacOS/UARPUpdaterServiceHID
+  735     1 _accessoryupdater 10:35PM Ss     4   0.0   0:00.08  0.2  11840 435340624 /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceUSBPD.xpc/Contents/MacOS/UARPUpdaterServiceUSBPD
+  737     1 runner           10:35PM Ss     4   0.0   0:00.06  0.3  22624 435376336 /System/iOSSupport/System/Library/ExtensionKit/Extensions/MauiAUSP.appex/Contents/MacOS/MauiAUSP -AppleLanguages ("en-US")
+  738     1 runner           10:35PM Ss     4   0.0   0:00.14  0.6  40864 435378592 /System/iOSSupport/System/Library/ExtensionKit/Extensions/KonaSynthesizer.appex/Contents/MacOS/KonaSynthesizer -AppleLanguages ("en-US")
+  739     1 runner           10:35PM Ss     4   0.0   0:00.10  0.5  38320 435377728 /System/iOSSupport/System/Library/ExtensionKit/Extensions/SiriAUSP.appex/Contents/MacOS/SiriAUSP -AppleLanguages ("en-US")
+  742     1 _fpsd            10:35PM Ss     4   0.0   0:00.18  0.2  14080 435299088 /usr/libexec/fairplaydeviceidentityd
+  747     1 runner           10:35PM Ss    20   0.0   0:00.10  0.4  30080 435311744 /System/Applications/Shortcuts.app/Contents/PlugIns/ShortcutsWidgetExtension.appex/Contents/MacOS/ShortcutsWidgetExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuc2hvcnRjdXRzLlNob3J0Y3V0c1dpZGdldCIsInR5cGUiOjF9
+  754     1 root             10:35PM S      4   0.0   0:00.03  0.1   8032 435264256 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice
+  759     1 runner           10:35PM Ss    20   0.0   0:00.11  0.4  30176 435313520 /System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex/Contents/MacOS/StocksWidget -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuc3RvY2tzLndpZGdldCIsInR5cGUiOjF9
+  760     1 runner           10:35PM Ss    20   0.0   0:00.13  0.5  33280 435313152 /System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2 -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUubmV3cy53aWRnZXQiLCJ0eXBlIjoxfQ==
+  780     1 runner           10:35PM Ss    20   0.0   0:00.11  0.4  29152 435312528 /System/Applications/Clock.app/Contents/PlugIns/WorldClockWidget.appex/Contents/MacOS/WorldClockWidget -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuY2xvY2suV29ybGRDbG9ja1dpZGdldCIsInR5cGUiOjF9
+  781     1 runner           10:35PM Ss    20   0.0   0:00.09  0.4  28816 435312704 /System/Library/CoreServices/Screen Time.app/Contents/PlugIns/ScreenTimeWidgetExtension.appex/Contents/MacOS/ScreenTimeWidgetExtension -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuU2NyZWVuVGltZVdpZGdldEFwcGxpY2F0aW9uLlNjcmVlblRpbWVXaWRnZXRFeHRlbnNpb24iLCJ0eXBlIjoxfQ==
+  782     1 runner           10:35PM S      4   0.0   0:00.03  0.2  11168 435299904 /System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd
+  783     1 runner           10:35PM Ss    20   0.0   0:00.12  0.4  29120 435331872 /System/Applications/Podcasts.app/Contents/PlugIns/PodcastsWidget.appex/Contents/MacOS/PodcastsWidget -LaunchArguments eyJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUucG9kY2FzdHMud2lkZ2V0IiwidHlwZSI6MX0=
+  784     1 runner           10:35PM Ss     4   0.0   0:00.06  0.5  35168 435323376 /System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner
+  785     1 runner           10:35PM Ss     4   0.0   0:00.03  0.2  12720 435329600 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  786     1 runner           10:35PM Ss     4   0.0   0:00.03  0.2  12736 435329344 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  787     1 runner           10:35PM Ss     4   0.0   0:00.03  0.2  12736 435329616 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  788     1 runner           10:35PM Ss     4   0.0   0:00.03  0.2  12704 435328976 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  789     1 runner           10:35PM Ss     4   0.0   0:00.03  0.2  12768 435329056 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper
+  790     1 runner           10:35PM Ss     4   0.0   0:00.03  0.2  11232 435305344 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/AUCrashHandlerService.xpc/Contents/MacOS/AUCrashHandlerService
+  793     1 runner           10:35PM S      4   0.0   0:00.07  0.3  19120 435299216 /usr/libexec/inputanalyticsd
+  794     1 root             10:35PM Ss     4   0.0   0:00.04  0.1  10320 435298144 /usr/libexec/diskmanagementstartup
+  800     1 runner           10:35PM Ss     4   0.0   0:00.03  0.2  16864 435309920 /System/Library/Frameworks/Intents.framework/XPCServices/intents_helper.xpc/Contents/MacOS/intents_helper
+  802     1 runner           10:35PM S     20   0.0   0:00.08  0.3  20448 435300608 /usr/libexec/bluetoothuserd
+  804     1 root             10:35PM Ss    20   0.0   0:00.55  0.5  39232 435324816 /System/Library/PrivateFrameworks/EFILogin.framework/Resources/efilogin-helper
+  809     1 root             10:35PM Us     4   0.4   0:00.10  0.3  18624 435264976 /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemd
+  811     1 _spotlight       10:35PM S      4   0.0   0:00.10  0.2  16528 435300800 /usr/libexec/trustd --agent
+  877     1 runner           10:35PM S     31   0.0   0:00.50  0.2  17264 435263952 /System/Library/PrivateFrameworks/IMTransferServices.framework/IMTransferAgent.app/Contents/MacOS/IMTransferAgent
+  901     1 runner           10:35PM S      4   0.0   0:00.14  0.3  24448 435302176 /System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent
+  902     1 runner           10:35PM U      4   0.1   0:00.19  0.6  42736 435330608 /System/Library/PrivateFrameworks/SiriInference.framework/Versions/A/siriinferenced
+  903     1 runner           10:35PM S      4   0.0   0:00.08  0.3  22528 435299824 /System/Library/PrivateFrameworks/LockdownMode.framework/Versions/A/XPCServices/lockdownmoded
+  904     1 runner           10:35PM S     37   0.0   0:00.07  0.3  19936 435264672 /System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild
+  909     1 runner           10:35PM S     20   0.0   0:00.15  0.5  33792 435330560 /System/Library/CoreServices/Keychain Circle Notification.app/Contents/MacOS/Keychain Circle Notification
+  911     1 runner           10:35PM S      4   0.0   0:00.06  0.2  18128 435264784 /System/Library/PrivateFrameworks/ProtectedCloudStorage.framework/Helpers/ProtectedCloudKeySyncing
+  912     1 root             10:35PM Ss    31   0.0   0:00.30  0.3  23520 435314224 /usr/libexec/gamepolicyd
+  941     1 runner           10:35PM U      4   0.0   0:00.05  0.2  11184 435299792 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+  942     1 root             10:35PM Us     4   0.0   0:00.06  0.2  11104 435300208 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+  943     1 runner           10:35PM S     37   0.0   0:00.14  0.8  61552 435490160 /System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent
+  944     1 runner           10:35PM Ss     4   0.0   0:00.02  0.1  10800 435333408 /System/Library/PrivateFrameworks/WiFiPolicy.framework/XPCServices/WiFiCloudAssetsXPCService.xpc/Contents/MacOS/WiFiCloudAssetsXPCService
+  947     1 _modelmanagerd   10:35PM Us     4   0.1   0:00.11  0.3  22416 435277968 /usr/libexec/modelmanagerd
+  948     1 _gamecontrollerd 10:35PM S     31   0.0   0:00.03  0.1   8624 435263296 /usr/sbin/distnoted agent
+  983     1 runner           10:35PM S<    20   0.0   0:00.01  0.0   2064 435299552 /bin/bash /opt/hca/start_hca.sh
+  985     1 runner           10:35PM S      4   0.0   0:00.08  0.4  31776 435331104 /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app/Contents/MacOS/BackgroundTaskManagementAgent
+  994   983 runner           10:35PM S<    20   0.0   0:00.08  0.3  19584 436613872 /opt/hca/hosted-compute-agent
+  996   994 root             10:35PM S<    20   0.0   0:00.01  0.1   9968 435309696 sudo -n PROVJOBD_E2E=1 /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/provjobd4141966640
+  998   996 root             10:35PM S<    20   0.0   0:00.06  0.4  32048 436602240 /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/provjobd4141966640
+ 1003   994 runner           10:35PM S<    20   0.0   0:01.12  1.5 109264 436846128 /Users/runner/actions-runner/cached/bin/Runner.Listener run
+ 1005     1 runner           10:35PM S     20   0.0   0:00.05  0.2  18096 435264624 /usr/libexec/gamecontrolleragentd
+ 1006     1 root             10:35PM Ss     4   0.0   0:00.01  0.1   6336 435259840 /usr/libexec/tailspind
+ 1007     1 root             10:35PM Us     4   0.0   0:00.06  0.2  18256 435300336 /usr/libexec/ospredictiond
+ 1008     1 runner           10:35PM S     31   0.0   0:00.27  0.6  42544 435332912 /usr/libexec/GamePolicyAgent
+ 1009     1 runner           10:35PM Ss     4   0.0   0:00.03  0.1   6816 435325616 /System/Library/Frameworks/NetFS.framework/Versions/A/XPCServices/PlugInLibraryService.xpc/Contents/MacOS/PlugInLibraryService
+ 1011     1 runner           10:35PM U      4   0.0   0:00.03  0.1   9536 435234608 /System/Library/PrivateFrameworks/NewDeviceOutreach.framework/ndoagent
+ 1012     1 runner           10:35PM U      4   0.0   0:00.04  0.1   8512 435260016 /System/Library/PrivateFrameworks/JetCore.framework/Support/jetpackassetd
+ 1013     1 runner           10:35PM S      4   0.0   0:00.08  0.3  24448 435312272 /usr/libexec/diagnosticextensionsd
+ 1014     1 root             10:35PM Ss     4   0.0   0:00.06  0.1   6688 435260096 /usr/libexec/sysmond
+ 1015     1 root             10:35PM Us     4  41.5   0:00.69  0.2  16048 435265696 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+ 1016  1003 runner           10:35PM S<    20  34.9   0:01.57  1.7 128256 436984320 /Users/runner/actions-runner/cached/bin/Runner.Worker spawnclient 143 146
+ 1018     1 _applepay        10:35PM Ss    50   0.0   0:00.08  0.2  15088 435267360 /usr/libexec/nfcd
+ 1019    93 root             10:35PM U      4   0.9   0:00.02  0.1   8384 435259936 /usr/sbin/systemstats --logger-helper /private/var/db/systemstats
+ 1023     1 root             10:35PM Ss     4   0.0   0:00.01  0.1   7440 435263232 /System/Library/CoreServices/CrashReporterSupportHelper server-init
+ 1151  1016 runner           10:35PM S<    20   0.7   0:00.00  0.0   1952 435299824 /bin/bash -e /Users/runner/work/_temp/b744e605-6fbc-4ea2-b30b-30ebb500727b.sh
+ 1152  1151 runner           10:35PM S<    20   1.2   0:00.01  0.0   2048 435299456 sh tools/capture.sh
+ 1166  1152 runner           10:35PM S<    20   0.7   0:00.01  0.0   1696 435300320 sh tools/capture.sh
+ 1231  1166 root             10:35PM R<    20   0.0   0:00.00  0.0   1728 435299072 ps -ax -ww -o pid,ppid,user,start,state,pri,pcpu,time,pmem,rss,vsz,command

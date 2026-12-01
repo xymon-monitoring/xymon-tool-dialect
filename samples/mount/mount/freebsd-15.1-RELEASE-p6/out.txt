@@ -1,0 +1,3 @@
+/dev/gpt/rootfs on / (ufs, local, noatime, soft-updates)
+devfs on /dev (devfs)
+/dev/gpt/efiboot0 on /boot/efi (msdosfs, local)

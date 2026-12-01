@@ -1,0 +1,48 @@
+ PID PPID USER  STARTED STAT PRI  %CPU    TIME %MEM   RSS   VSZ COMMAND
+   0    0 root  22:36   DLs  -15   0.2 0:00.01  0.0   672     0 [kernel]
+   1    0 root  22:36   SLs   59   0.5 0:00.02  0.0  1240 12712 - /sbin/init
+ 739    1 root  22:36   Ss    59   2.4 0:00.00  0.0  2708 14536 |-- dhclient: system.syslog (dhclient)
+ 742    1 root  22:36   Ss   -10   2.4 0:00.00  0.0  2892 14536 |-- dhclient: vtnet0 [priv] (dhclient)
+ 825    1 _dhcp 22:36   SCs   59   2.8 0:00.00  0.0  2920 14540 |-- dhclient: vtnet0 (dhclient)
+ 826    1 root  22:36   Ss    23   1.7 0:00.00  0.1  4140 15804 |-- /sbin/devd
+1118    1 root  22:36   SCs   13   1.3 0:00.00  0.0  2984 14448 |-- /usr/sbin/syslogd -s
+1121    1 root  22:36   S     59   1.3 0:00.00  0.0  2892 14448 |-- syslogd: syslogd.casper (syslogd)
+1122    1 root  22:36   Ss    59   1.5 0:00.00  0.0  2800 14448 |-- syslogd: system.net (syslogd)
+1244    1 ntpd  22:36   Ss    15   4.1 0:00.01  0.1  5976 26444 |-- /usr/sbin/ntpd -p /var/db/ntp/ntpd.pid -c /etc/ntp.conf -f /var/db/ntp/ntpd.drift
+1308    1 root  22:36   Ss    59   2.2 0:00.01  0.2  9756 25284 |-- sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
+1406 1308 root  22:36   Ss    59   0.0 0:00.01  0.2 10708 25792 | `-- sshd-session: root [priv] (sshd-session)
+1408 1406 root  22:36   S     59   0.0 0:00.00  0.2 10972 25792 |   `-- sshd-session: root@notty (sshd-session)
+1409 1408 root  22:36   Ss    59   0.0 0:00.01  0.1  3172 14764 |     `-- sh
+1410 1409 root  22:36   S     59   0.0 0:00.00  0.1  3184 14764 |       `-- sh tools/capture.sh
+1423 1410 root  22:36   S     59   0.0 0:00.00  0.1  3192 14764 |         `-- sh tools/capture.sh
+1468 1423 root  22:36   R     86   0.0 0:00.00  0.1  3136 14844 |           `-- ps -axd -ww -o pid,ppid,user,start,state,pri,pcpu,cputime,pmem,rss,vsz,command
+1313    1 root  22:36   Ss    59   1.9 0:00.00  0.0  2712 14300 |-- /usr/sbin/cron -s
+1364    1 root  22:36   Ss    59   2.1 0:00.00  0.0  2524 14248 |-- logger: system.syslog (logger)
+1357    1 root  22:36   S     59   2.1 0:00.00  0.0  2916 14764 |-- /bin/sh -o verify /etc/rc autoboot
+1359 1357 root  22:36   SC    59   2.1 0:00.00  0.0  2276 14084 | `-- sleep 60
+1358    1 root  22:36   SC    59   2.1 0:00.00  0.0  2540 14248 |-- logger -p daemon.notice -t fsck
+1379    1 root  22:36   Ss+   59   0.5 0:00.00  0.0  2460 14224 |-- /usr/libexec/getty 3wire ttyu0
+1371    1 root  22:36   Ss    59   0.5 0:00.00  0.1  3228 14752 |-- login [pam] (login)
+1380 1371 root  22:36   S+    59   0.5 0:00.00  0.1  3420 14764 | `-- -sh (sh)
+1372    1 root  22:36   Ss+   59   0.5 0:00.00  0.0  2468 14224 |-- /usr/libexec/getty Pc ttyv1
+1373    1 root  22:36   Ss+   59   0.5 0:00.00  0.0  2460 14224 |-- /usr/libexec/getty Pc ttyv2
+1374    1 root  22:36   Ss+   59   0.5 0:00.00  0.0  2464 14224 |-- /usr/libexec/getty Pc ttyv3
+1375    1 root  22:36   Ss+   59   0.5 0:00.00  0.0  2456 14224 |-- /usr/libexec/getty Pc ttyv4
+1376    1 root  22:36   Ss+   59   0.5 0:00.00  0.0  2464 14224 |-- /usr/libexec/getty Pc ttyv5
+1377    1 root  22:36   Ss+   59   0.5 0:00.00  0.0  2452 14224 |-- /usr/libexec/getty Pc ttyv6
+1378    1 root  22:36   Ss+   59   0.5 0:00.00  0.0  2464 14224 `-- /usr/libexec/getty Pc ttyv7
+   2    0 root  22:36   WL   -54   0.0 0:00.01  0.0    64     0 - [clock]
+   3    0 root  22:36   DL   -15   0.0 0:00.00  0.0    80     0 - [crypto]
+   4    0 root  22:36   DL   -15   4.6 0:00.24  0.0    48     0 - [cam]
+   5    0 root  22:36   DL   -54   0.0 0:00.00  0.0    16     0 - [busdma]
+   6    0 root  22:36   DL   -15   0.0 0:00.00  0.0    16     0 - [rand_harvestq]
+   7    0 root  22:36   DL   -15   0.6 0:00.00  0.0    48     0 - [pagedaemon]
+   8    0 root  22:36   DL   -15   0.2 0:00.00  0.0    16     0 - [vmdaemon]
+   9    0 root  22:36   DL   -15   1.0 0:00.00  0.0    80     0 - [bufdaemon]
+  10    0 root  22:36   DL   -15   0.0 0:00.00  0.0    16     0 - [audit]
+  11    0 root  22:36   RNL  199 376.3 0:19.49  0.0    64     0 - [idle]
+  12    0 root  22:36   WL   -54   1.3 0:00.09  0.0   304     0 - [intr]
+  13    0 root  22:36   DL   -13   0.2 0:00.01  0.0    48     0 - [geom]
+  14    0 root  22:36   DL   -54   0.2 0:00.01  0.0    80     0 - [usb]
+  15    0 root  22:36   DL   -15   0.2 0:00.00  0.0    16     0 - [vnlru]
+  16    0 root  22:36   DL    -7   0.2 0:00.00  0.0    16     0 - [syncer]

@@ -1,0 +1,9 @@
+darwin	disk	df	darwin	25.6.0	macos-latest
+darwin	inode	df	darwin	25.6.0	macos-latest
+darwin	procs	ps	darwin	25.6.0	macos-latest
+darwin	memory	sysctl	darwin	25.6.0	macos-latest
+darwin	routes	netstat	darwin	25.6.0	macos-latest
+darwin	ifstat	netstat	darwin	25.6.0	macos-latest
+darwin	mount	mount	darwin	25.6.0	macos-latest
+darwin	uptime	uptime	darwin	25.6.0	macos-latest
+darwin	ncpu	sysctl	darwin	25.6.0	macos-latest
