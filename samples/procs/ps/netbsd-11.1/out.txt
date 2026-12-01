@@ -1,0 +1,24 @@
+ PID PPID USER    STARTED STAT PRI %CPU    TIME %MEM   RSS   VSZ COMMAND
+   0    0 root    10:41PM DKl  125  0.0 0:00.10  0.7 43612     0 [system]
+   1    0 root    10:41PM Is    85  0.0 0:00.00  0.0  1820 11988 init 
+ 562    1 root    10:41PM Ss    85  0.0 0:00.01  0.0  2548 20312 /usr/sbin/syslogd -s 
+ 633    1 _dhcpcd 10:41PM I     85  0.0 0:00.01  0.0  2096 12852 dhcpcd: [manager] [ip4] 
+ 635  633 root    10:41PM I     85  0.0 0:00.01  0.0  1696 12816 dhcpcd: [privileged proxy] 
+ 636  633 _dhcpcd 10:41PM I     85  0.0 0:00.00  0.0  1548 12808 dhcpcd: [network proxy] 
+ 637  633 _dhcpcd 10:41PM I     85  0.0 0:00.00  0.0  1580 12752 dhcpcd: [control proxy] 
+1270    1 root    10:41PM Ss    85  0.0 0:00.03  0.3 19544 20076 /usr/sbin/ntpd -p /var/run/ntpd.pid 
+1315    1 root    10:41PM Is    85  0.0 0:00.00  0.0  1484 11820 /usr/sbin/powerd 
+1332    1 root    10:41PM Ss    85  0.0 0:00.02  0.1  4696 19876 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
+1340 1332 root    10:42PM Ss    85  0.0 0:00.01  0.1  8952 24136 sshd-session: root [postauth] 
+1442    1 root    10:41PM Is    85  0.0 0:00.00  0.0  1548 11952 /usr/sbin/inetd -l 
+1444    1 root    10:41PM Is    85  0.0 0:00.00  0.0  1748 12252 /usr/sbin/cron 
+1618 1270 root    10:41PM S     85  0.0 0:00.01  0.0  2760 20188 ntpd: asynchronous dns resolver 
+1756 1340 root    10:42PM S     85  0.0 0:00.00  0.1  6100 24396 sshd-session: root@notty 
+1830 1756 root    10:42PM Ss    85  0.0 0:00.00  0.0  2528 12804 sh 
+1912 1830 root    10:42PM S     85  0.0 0:00.00  0.0  2528 12940 sh tools/capture.sh 
+1966 1912 root    10:42PM S     85  0.0 0:00.00  0.0  1560 12940 sh tools/capture.sh 
+2110 1966 root    10:42PM O     43  0.0 0:00.00  0.0  2468 12824 ps -ax -ww -o pid,ppid,user,start,state,pri,pcpu,cputime,pmem,rss,vsz,args 
+1205    1 root    10:41PM Is+   85  0.0 0:00.00  0.0  1848 11900 /usr/libexec/getty Pc constty 
+1456    1 root    10:41PM Is+   85  0.0 0:00.00  0.0  1844 11896 /usr/libexec/getty Pc ttyE1 
+1191    1 root    10:41PM Is+   85  0.0 0:00.00  0.0  1844 11896 /usr/libexec/getty Pc ttyE2 
+1535    1 root    10:41PM Is+   85  0.0 0:00.00  0.0  1852 11900 /usr/libexec/getty Pc ttyE3 

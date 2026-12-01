@@ -1,0 +1,6 @@
+/dev/dk0 on / type ffs (local)
+tmpfs on /tmp type tmpfs (local)
+kernfs on /kern type kernfs (local)
+ptyfs on /dev/pts type ptyfs (local)
+procfs on /proc type procfs (local)
+tmpfs on /var/shm type tmpfs (local)

@@ -1,0 +1,7 @@
+Filesystem      1K-blocks         Used        Avail %Cap Mounted on
+/dev/dk0        200275224      1405456    188856008   1% /
+tmpfs             1572728            0      1572728   0% /tmp
+kernfs                  1            1            0 100% /kern
+ptyfs                   1            1            0 100% /dev/pts
+procfs                  4            4            0 100% /proc
+tmpfs             1572728            0      1572728   0% /var/shm

@@ -1,0 +1,7 @@
+openbsd	disk	df	openbsd	8.0	openbsd-7
+openbsd	procs	ps	openbsd	8.0	openbsd-7
+openbsd	ifstat	ifconfig	openbsd	8.0	openbsd-7
+openbsd	routes	netstat	openbsd	8.0	openbsd-7
+openbsd	mount	mount	openbsd	8.0	openbsd-7
+openbsd	uptime	uptime	openbsd	8.0	openbsd-7
+openbsd	ncpu	sysctl	openbsd	8.0	openbsd-7
