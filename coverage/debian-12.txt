@@ -1,0 +1,10 @@
+linux	disk	df	gnu-coreutils	9.1	debian:12
+linux	inode	df	gnu-coreutils	9.1	debian:12
+linux	procs	ps	absent	-	debian:12
+linux	memory	free	absent	-	debian:12
+linux	ports	netstat	absent	-	debian:12
+linux	routes	netstat	absent	-	debian:12
+linux	ifstat	netstat	absent	-	debian:12
+linux	mount	mount	util-linux	2.38.1	debian:12
+linux	uptime	uptime	absent	-	debian:12
+linux	ncpu	nproc	gnu-coreutils	9.1	debian:12

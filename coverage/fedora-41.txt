@@ -1,0 +1,10 @@
+linux	disk	df	gnu-coreutils	9.5	fedora:41
+linux	inode	df	gnu-coreutils	9.5	fedora:41
+linux	procs	ps	absent	-	fedora:41
+linux	memory	free	absent	-	fedora:41
+linux	ports	netstat	absent	-	fedora:41
+linux	routes	netstat	absent	-	fedora:41
+linux	ifstat	netstat	absent	-	fedora:41
+linux	mount	mount	util-linux	2.40.4	fedora:41
+linux	uptime	uptime	absent	-	fedora:41
+linux	ncpu	nproc	gnu-coreutils	9.5	fedora:41

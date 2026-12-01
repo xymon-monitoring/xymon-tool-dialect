@@ -1,0 +1,6 @@
+Filesystem     1024-blocks     Used Available Capacity Mounted on
+overlay          151361008 60639148  90705476      41% /
+tmpfs                65536        0     65536       0% /dev
+shm                  65536        0     65536       0% /dev/shm
+/dev/root        151361008 60639148  90705476      41% /w
+tmpfs                    4        0         4       0% /proc/acpi

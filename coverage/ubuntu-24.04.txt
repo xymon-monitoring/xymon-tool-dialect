@@ -1,0 +1,10 @@
+linux	disk	df	gnu-coreutils	9.4	ubuntu:24.04
+linux	inode	df	gnu-coreutils	9.4	ubuntu:24.04
+linux	procs	ps	procps	4.0.4	ubuntu:24.04
+linux	memory	free	procps	4.0.4	ubuntu:24.04
+linux	ports	netstat	absent	-	ubuntu:24.04
+linux	routes	netstat	absent	-	ubuntu:24.04
+linux	ifstat	netstat	absent	-	ubuntu:24.04
+linux	mount	mount	util-linux	2.39.3	ubuntu:24.04
+linux	uptime	uptime	procps	4.0.4	ubuntu:24.04
+linux	ncpu	nproc	gnu-coreutils	9.4	ubuntu:24.04

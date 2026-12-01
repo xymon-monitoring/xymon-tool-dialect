@@ -1,0 +1,16 @@
+Filesystem           1024-blocks    Used Available Capacity Mounted on
+overlay              151361008  60465000  90879624  40% /
+tmpfs                    65536         0     65536   0% /dev
+shm                      65536         0     65536   0% /dev/shm
+/dev/root            151361008  60465000  90879624  40% /w
+/dev/root            151361008  60465000  90879624  40% /etc/resolv.conf
+/dev/root            151361008  60465000  90879624  40% /etc/hostname
+/dev/root            151361008  60465000  90879624  40% /etc/hosts
+tmpfs                        4         0         4   0% /proc/acpi
+tmpfs                    65536         0     65536   0% /proc/interrupts
+tmpfs                    65536         0     65536   0% /proc/kcore
+tmpfs                    65536         0     65536   0% /proc/keys
+tmpfs                    65536         0     65536   0% /proc/latency_stats
+tmpfs                        4         0         4   0% /proc/scsi
+tmpfs                    65536         0     65536   0% /proc/timer_list
+tmpfs                        4         0         4   0% /sys/firmware

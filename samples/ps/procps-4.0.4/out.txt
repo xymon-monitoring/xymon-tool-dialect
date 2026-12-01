@@ -1,0 +1,5 @@
+    PID    PPID USER      STARTED S PRI %CPU         TIME %MEM        RSZ        VSZ CMD
+      1       0 root     22:09:51 S  19  4.4     00:00:00  0.0       1712       2812 sh tools/capture.sh
+     19       1 root     22:09:52 S  19  0.0     00:00:00  0.0       1176       2812 sh tools/capture.sh
+     70      19 root     22:09:52 S  19  0.0     00:00:00  0.0       1864       2812  \_ sh -c ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
+     71      70 root     22:09:52 R  19  0.0     00:00:00  0.0       4032       7904      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
