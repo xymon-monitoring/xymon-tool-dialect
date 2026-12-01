@@ -1,0 +1,10 @@
+linux	disk	df	gnu-coreutils	8.32	rockylinux:9
+linux	inode	df	gnu-coreutils	8.32	rockylinux:9
+linux	procs	ps	linux	7.0.0-1020-azure	rockylinux:9
+linux	memory	free	linux	7.0.0-1020-azure	rockylinux:9
+linux	ports	netstat	linux	7.0.0-1020-azure	rockylinux:9
+linux	routes	netstat	linux	7.0.0-1020-azure	rockylinux:9
+linux	ifstat	netstat	linux	7.0.0-1020-azure	rockylinux:9
+linux	mount	mount	linux	7.0.0-1020-azure	rockylinux:9
+linux	uptime	uptime	linux	7.0.0-1020-azure	rockylinux:9
+linux	ncpu	nproc	gnu-coreutils	8.32	rockylinux:9

@@ -1,0 +1,10 @@
+linux	disk	df	gnu-coreutils	9.5	fedora:41
+linux	inode	df	gnu-coreutils	9.5	fedora:41
+linux	procs	ps	linux	7.0.0-1020-azure	fedora:41
+linux	memory	free	linux	7.0.0-1020-azure	fedora:41
+linux	ports	netstat	linux	7.0.0-1020-azure	fedora:41
+linux	routes	netstat	linux	7.0.0-1020-azure	fedora:41
+linux	ifstat	netstat	linux	7.0.0-1020-azure	fedora:41
+linux	mount	mount	linux	7.0.0-1020-azure	fedora:41
+linux	uptime	uptime	linux	7.0.0-1020-azure	fedora:41
+linux	ncpu	nproc	gnu-coreutils	9.5	fedora:41

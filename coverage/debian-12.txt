@@ -1,0 +1,10 @@
+linux	disk	df	gnu-coreutils	9.1	debian:12
+linux	inode	df	gnu-coreutils	9.1	debian:12
+linux	procs	ps	linux	7.0.0-1020-azure	debian:12
+linux	memory	free	linux	7.0.0-1020-azure	debian:12
+linux	ports	netstat	linux	7.0.0-1020-azure	debian:12
+linux	routes	netstat	linux	7.0.0-1020-azure	debian:12
+linux	ifstat	netstat	linux	7.0.0-1020-azure	debian:12
+linux	mount	mount	linux	7.0.0-1020-azure	debian:12
+linux	uptime	uptime	linux	7.0.0-1020-azure	debian:12
+linux	ncpu	nproc	gnu-coreutils	9.1	debian:12
