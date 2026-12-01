@@ -1,0 +1,6 @@
+Filesystem       Inodes   IUsed    IFree IUse% Mounted on
+overlay        18690560 1042520 17648040    6% /
+tmpfs           2045702      16  2045686    1% /dev
+shm             2045702       1  2045701    1% /dev/shm
+/dev/root      18690560 1042520 17648040    6% /w
+tmpfs                 1       1        0  100% /proc/acpi

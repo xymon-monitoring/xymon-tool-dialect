@@ -1,0 +1,16 @@
+Filesystem              Inodes      Used Available Capacity Mounted on
+overlay               18690560   1035883  17654677   6% /
+tmpfs                  2045702        16   2045686   0% /dev
+shm                    2045702         1   2045701   0% /dev/shm
+/dev/root             18690560   1035883  17654677   6% /w
+/dev/root             18690560   1035883  17654677   6% /etc/resolv.conf
+/dev/root             18690560   1035883  17654677   6% /etc/hostname
+/dev/root             18690560   1035883  17654677   6% /etc/hosts
+tmpfs                        1         1         0 100% /proc/acpi
+tmpfs                  2045702        16   2045686   0% /proc/interrupts
+tmpfs                  2045702        16   2045686   0% /proc/kcore
+tmpfs                  2045702        16   2045686   0% /proc/keys
+tmpfs                  2045702        16   2045686   0% /proc/latency_stats
+tmpfs                        1         1         0 100% /proc/scsi
+tmpfs                  2045702        16   2045686   0% /proc/timer_list
+tmpfs                        1         1         0 100% /sys/firmware
