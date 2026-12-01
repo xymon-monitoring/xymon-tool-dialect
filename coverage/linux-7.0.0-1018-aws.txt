@@ -1,0 +1,10 @@
+linux	disk	df	gnu-coreutils	9.5
+linux	inode	df	gnu-coreutils	9.5
+linux	procs	ps	busybox	unknown
+linux	memory	free	busybox	unknown
+linux	ports	netstat	busybox	unknown
+linux	routes	netstat	busybox	unknown
+linux	ifstat	netstat	busybox	unknown
+linux	mount	mount	busybox	unknown
+linux	uptime	uptime	busybox	unknown
+linux	ncpu	nproc	gnu-coreutils	9.5
