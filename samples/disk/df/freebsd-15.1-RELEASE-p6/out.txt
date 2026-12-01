@@ -1,0 +1,4 @@
+Filesystem           Size    Used   Avail Capacity  Mounted on
+/dev/gpt/rootfs      213G    3.2G    193G     2%    /
+devfs                1.0k      0B    1.0k     0%    /dev
+/dev/gpt/efiboot0     34M    669k     33M     2%    /boot/efi

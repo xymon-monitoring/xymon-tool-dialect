@@ -1,0 +1,7 @@
+Filesystem 512-blocks Used Available Capacity Mounted on
+/dev/dk0 400550448 2811400 377711528 1% /
+tmpfs 3145456 0 3145456 0% /tmp
+kernfs 2 2 0 100% /kern
+ptyfs 2 2 0 100% /dev/pts
+procfs 8 8 0 100% /proc
+tmpfs 3145456 0 3145456 0% /var/shm
