@@ -1,0 +1,2 @@
+sh: /usr/ucb/df: not found
+tools/capture.sh[82]: sh: not found [No such file or directory]
