@@ -1,0 +1,319 @@
+Active Internet connections (including servers)
+Proto Recv-Q Send-Q  Local Address                                 Foreign Address                               (state)    
+tcp4       0      0  192.168.64.10.49161    140.82.113.21.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.49160    57.150.84.225.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.49159    20.85.130.105.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.49158    140.82.113.21.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.49157    140.82.113.21.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.49156    140.82.113.21.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.49155    20.85.130.105.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.49154    20.85.130.105.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.49153    20.85.130.105.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.49152    20.75.202.224.443      ESTABLISHED
+tcp4       0      0  *.22                   *.*                    LISTEN     
+tcp6       0      0  *.22                   *.*                    LISTEN     
+tcp4       0      0  192.168.64.10.60684    17.253.253.9.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60683    17.253.253.9.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60682    17.253.5.160.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60681    17.253.5.139.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60678    184.25.113.43.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60677    184.25.113.60.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60676    17.253.192.9.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60675    17.111.103.20.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60674    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60673    17.156.129.129.443     TIME_WAIT  
+tcp4       0      0  192.168.64.10.60670    17.33.194.222.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60669    23.11.32.159.80        ESTABLISHED
+tcp4       0      0  192.168.64.10.60668    184.25.113.60.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60667    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60666    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60665    17.253.5.153.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60664    100.28.198.221.443     ESTABLISHED
+tcp4       0      0  192.168.64.10.60663    17.253.192.9.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60662    17.111.103.20.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60661    17.253.5.146.443       TIME_WAIT  
+tcp4       0      0  192.168.64.10.60660    17.253.5.146.443       TIME_WAIT  
+tcp4       0      0  192.168.64.10.60658    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60657    17.32.194.2.443        ESTABLISHED
+tcp4       0      0  192.168.64.10.60656    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60655    17.171.47.86.443       TIME_WAIT  
+tcp4       0      0  192.168.64.10.60654    17.253.27.151.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60653    17.253.27.151.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60652    17.253.27.151.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60651    17.253.253.4.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60650    23.11.32.159.80        ESTABLISHED
+tcp4       0      0  192.168.64.10.60649    23.197.44.175.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60648    17.253.5.135.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60647    17.111.103.20.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60646    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60645    17.253.27.133.443      ESTABLISHED
+tcp4       0     24  192.168.64.10.60644    17.32.194.2.443        CLOSED     
+tcp4       0      0  192.168.64.10.60643    23.33.22.149.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60642    17.253.5.131.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60641    23.11.32.159.80        TIME_WAIT  
+tcp4       0      0  192.168.64.10.60640    17.253.192.9.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60639    23.11.32.159.80        TIME_WAIT  
+tcp4       0      0  192.168.64.10.60638    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60637    17.111.103.20.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60636    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60635    104.18.38.233.80       TIME_WAIT  
+tcp4       0      0  192.168.64.10.60634    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60633    17.253.27.133.443      ESTABLISHED
+tcp4       0      0  192.168.64.10.60630    17.253.253.4.443       ESTABLISHED
+tcp4       0      0  192.168.64.10.60626    23.11.32.159.80        ESTABLISHED
+tcp4       0      0  192.168.64.10.60624    23.11.32.159.80        TIME_WAIT  
+udp46      0      0  *.61684                *.*                               
+udp4       0      0  *.52427                *.*                               
+udp4       0      0  *.*                    *.*                               
+udp4       0      0  *.*                    *.*                               
+udp4       0      0  *.*                    *.*                               
+udp4       0      0  *.*                    *.*                               
+udp46      0      0  *.*                    *.*                               
+udp4       0      0  *.*                    *.*                               
+udp6       0      0  *.5353                 *.*                               
+udp4       0      0  *.5353                 *.*                               
+udp4       0      0  *.137                  *.*                               
+udp4       0      0  *.138                  *.*                               
+Active Multipath Internet connections
+Proto/ID  Flags      Local Address          Foreign Address        (state)    
+icm6       0      0  *.*                    *.*                               
+Active LOCAL (UNIX) domain sockets
+Address          Type   Recv-Q Send-Q            Inode             Conn             Refs          Nextref Addr
+32038008ae33e255 stream      0      0                0 91819938f4c5ce97                0                0 /var/run/mDNSResponder
+91819938f4c5ce97 stream      0      0                0 32038008ae33e255                0                0
+5ecdd0780a2fb587 stream      0      0                0 42fcb80f56bf9de4                0                0
+42fcb80f56bf9de4 stream      0      0                0 5ecdd0780a2fb587                0                0
+135fd598598476d1 stream      0      0 1f6eda68595ed336                0                0                0 /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dotnet-diagnostic-1002-1796197427-socket
+4bdf86883bc34ab2 stream      0      0                0 4e88e6141842ff51                0                0 /var/run/mDNSResponder
+4e88e6141842ff51 stream      0      0                0 4bdf86883bc34ab2                0                0
+e1475bae25f86f78 stream      0      0                0 20f990912b246221                0                0
+20f990912b246221 stream      0      0                0 e1475bae25f86f78                0                0
+db3e5a4d8c194d31 stream      0      0 ff8e4caaa64268fd                0                0                0 /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dotnet-diagnostic-998-1796197426-socket
+706463567e6887d6 stream      0      0                0 1d5989cd5dd7ab7c                0                0 /var/run/mDNSResponder
+1d5989cd5dd7ab7c stream      0      0                0 706463567e6887d6                0                0
+b4a7276056e77486 stream      0      0                0 600c4c7bff318738                0                0 /var/run/mDNSResponder
+600c4c7bff318738 stream      0      0                0 b4a7276056e77486                0                0
+159b24598b34d04d stream      0      0                0 3d07e56c60a4b691                0                0 /var/run/mDNSResponder
+3d07e56c60a4b691 stream      0      0                0 159b24598b34d04d                0                0
+ef72b2046ace5f6d stream      0      0                0 ae359cd37c670c57                0                0 /var/run/usbmuxd
+ae359cd37c670c57 stream      0      0                0 ef72b2046ace5f6d                0                0
+ca9870119951c824 stream      0      0                0 72beeba4a000638b                0                0 /var/run/mDNSResponder
+72beeba4a000638b stream      0      0                0 ca9870119951c824                0                0
+96ff738a5b750a39 stream      0      0                0 1dcdde6d2a17b67c                0                0 /var/run/mDNSResponder
+1dcdde6d2a17b67c stream      0      0                0 96ff738a5b750a39                0                0
+4c7f16b5f9931a5d stream      0      0                0 90d6ac63c4b4e5aa                0                0 /var/run/mDNSResponder
+90d6ac63c4b4e5aa stream      0      0                0 4c7f16b5f9931a5d                0                0
+6eff6a4c1566ecf0 stream      0      0                0 7b055e11c5b324da                0                0 /var/run/mDNSResponder
+7b055e11c5b324da stream      0      0                0 6eff6a4c1566ecf0                0                0
+b5e4878c6b5a1584 stream      0      0                0 2d5dca99a8c64840                0                0 /var/run/mDNSResponder
+2d5dca99a8c64840 stream      0      0                0 b5e4878c6b5a1584                0                0
+f8b43fcd68223714 stream      0      0                0 38d6e559921164c4                0                0 /var/run/mDNSResponder
+38d6e559921164c4 stream      0      0                0 f8b43fcd68223714                0                0
+651c65c841f0693f stream      0      0                0  faf1ca6baa904ca                0                0 /var/run/mDNSResponder
+ faf1ca6baa904ca stream      0      0                0 651c65c841f0693f                0                0
+82a02f3a5d5352a4 stream      0      0                0 65bd04cb55fa415a                0                0 /var/run/mDNSResponder
+65bd04cb55fa415a stream      0      0                0 82a02f3a5d5352a4                0                0
+bcf94592e9f94394 stream      0      0                0 47c6666a24eba6b7                0                0 /var/run/mDNSResponder
+47c6666a24eba6b7 stream      0      0                0 bcf94592e9f94394                0                0
+fbc829d09e242c25 stream      0      0                0 bbae8ef29d656aef                0                0 /var/run/mDNSResponder
+bbae8ef29d656aef stream      0      0                0 fbc829d09e242c25                0                0
+592012044816a9c8 stream      0      0                0 20fb3a55f1c243b0                0                0 /var/run/mDNSResponder
+20fb3a55f1c243b0 stream      0      0                0 592012044816a9c8                0                0
+ 539c4f734c20eda stream      0      0                0 d720a71389d5c3c0                0                0 /var/run/mDNSResponder
+d720a71389d5c3c0 stream      0      0                0  539c4f734c20eda                0                0
+c8e7a7de30012411 stream      0      0                0 692b6de87381df84                0                0 /var/run/mDNSResponder
+692b6de87381df84 stream      0      0                0 c8e7a7de30012411                0                0
+86684fe1c4677802 stream      0      0                0  ea28eac8d9240c0                0                0 /var/run/mDNSResponder
+ ea28eac8d9240c0 stream      0      0                0 86684fe1c4677802                0                0
+789ca3c0b9d35a55 stream      0      0                0 8be629f9a6eadd7e                0                0 /var/run/mDNSResponder
+8be629f9a6eadd7e stream      0      0                0 789ca3c0b9d35a55                0                0
+835e828439a8ca9c stream      0      0                0 848746b31190d40b                0                0 /var/run/usbmuxd
+848746b31190d40b stream      0      0                0 835e828439a8ca9c                0                0
+5b2ab5b9144fa8b1 stream      0      0                0 83b94fc483584f5a                0                0 /var/run/mDNSResponder
+83b94fc483584f5a stream      0      0                0 5b2ab5b9144fa8b1                0                0
+ 1783e497d125416 stream      0      0                0 81036adcd9de35ff                0                0 /var/run/mDNSResponder
+81036adcd9de35ff stream      0      0                0  1783e497d125416                0                0
+1f6d6fb7dd0c503c stream      0      0  14fbdbd68780746                0                0                0 /var/run/filesystemui.socket
+986d847c264014af stream      0      0 2335c1684feb43d7                0                0                0 /var/run/com.apple.launchd.UThAroZgUd/Listeners
+ 9a87ea06e157457 stream      0      0                0 64c864bd38b4f232                0                0 /var/rpc/ncalrpc/NETLOGON
+64c864bd38b4f232 stream      0      0                0  9a87ea06e157457                0                0
+a4683369ac96f4f7 stream      0      0 b4a6c30d7d3e63a6                0                0                0 /var/run/anka
+f23b9c0b5d153e00 stream      0      0                0 407e131238dff060                0                0 /var/run/mDNSResponder
+407e131238dff060 stream      0      0                0 f23b9c0b5d153e00                0                0
+4d02d0f1a260d999 stream      0      0                0 b7ecfce43cb0b202                0                0 /var/run/mDNSResponder
+b7ecfce43cb0b202 stream      0      0                0 4d02d0f1a260d999                0                0
+d1844d6e7fd768c1 stream      0      0                0 330b32b549428643                0                0
+330b32b549428643 stream      0      0                0 d1844d6e7fd768c1                0                0
+1013fb3752656e48 stream      0      0  9315212edc18b17                0                0                0 /var/run/usbmuxd
+993eb177a25daf37 stream      0      0 115d1f3dce81ed67                0                0                0 /var/rpc/ncalrpc/srvsvc
+e84d4a8c7d308a1e stream      0      0 f678d2d886393ec2                0                0                0 /var/rpc/ncacn_np/srvsvc
+d3734b2f845a4724 stream      0      0 d898b4223f072628                0                0                0 /var/rpc/ncalrpc/wkssvc
+83cf377e57cb78e2 stream      0      0 66ba69bdb32db245                0                0                0 /var/rpc/ncacn_np/wkssvc
+8102a1fe134e5e1f stream      0      0 9f7c15c4a4c92c38                0                0                0 /var/rpc/ncacn_np/mdssvc
+bdb47e74a8bed47e stream      0      0 e839be72cef223fb                0                0                0 /var/rpc/ncalrpc/lsarpc
+cb2e1519eb6bddf6 stream      0      0 b6b412091f8f8cfe                0                0                0 /var/rpc/ncacn_np/lsarpc
+4f74675bc8ee68db stream      0      0 f790c12045a80426                0                0                0 /var/run/mDNSResponder
+97ab77237179fab7 stream      0      0 850c5a62a83a3b20                0                0                0 /var/run/systemkeychaincheck.socket
+f58c8d89e426a478 stream      0      0 59748f6c5bdfa0d5                0                0                0 /private/var/run/.sim_diagnosticd_socket
+20618b29a698d6c5 stream      0      0 11d20a35da55a371                0                0                0 /var/run/portmap.socket
+d67670329e891f4b stream      0      0 3c0fb88b2baeaeb9                0                0                0 /var/run/vpncontrol.sock
+e96ecdaa7614c32e stream      0      0  3089ac9f83b89c6                0                0                0 /var/rpc/ncalrpc/NETLOGON
+d3c3b929eaf73a1a stream      0      0  8b7f509245f1602                0                0                0 /private/var/run/cupsd
+a448bda91a1ad4cd dgram       0      0                0 3ca5cee597eb34c3                0 9ff973d3c37e9378
+9ff973d3c37e9378 dgram       0      0                0 3ca5cee597eb34c3                0 77b2e06caa3d4ec7
+77b2e06caa3d4ec7 dgram       0      0                0 3ca5cee597eb34c3                0 5d966cb3b143b9bf
+5d966cb3b143b9bf dgram       0      0                0 3ca5cee597eb34c3                0  fb8a9170f12173d
+ fb8a9170f12173d dgram       0      0                0 3ca5cee597eb34c3                0 393a09cb740210ff
+393a09cb740210ff dgram       0      0                0 3ca5cee597eb34c3                0 acad7c4d8397f159
+acad7c4d8397f159 dgram       0      0                0 3ca5cee597eb34c3                0 fc340e45d35e257b
+fc340e45d35e257b dgram       0      0                0 3ca5cee597eb34c3                0 57bfd53f78f68019
+57bfd53f78f68019 dgram       0      0                0 3ca5cee597eb34c3                0 5abeda72c458f88d
+5abeda72c458f88d dgram       0      0                0 3ca5cee597eb34c3                0 254a5ca43d57977f
+254a5ca43d57977f dgram       0      0                0 3ca5cee597eb34c3                0 2cac627e4d51d831
+2cac627e4d51d831 dgram       0      0                0 3ca5cee597eb34c3                0 a624d62778199feb
+a624d62778199feb dgram       0      0                0 3ca5cee597eb34c3                0 13a067523d419c15
+13a067523d419c15 dgram       0      0                0 3ca5cee597eb34c3                0 2848e3ea4a61c498
+2848e3ea4a61c498 dgram       0      0                0 3ca5cee597eb34c3                0 e799c6f89cb45f74
+e799c6f89cb45f74 dgram       0      0                0 3ca5cee597eb34c3                0 28120699f7b38c2a
+28120699f7b38c2a dgram       0      0                0 3ca5cee597eb34c3                0 c66f33f77784e777
+ab08afa45df8a460 dgram       0      0                0 332a01502a3e6976 332a01502a3e6976                0
+332a01502a3e6976 dgram       0      0                0 ab08afa45df8a460 ab08afa45df8a460                0
+c66f33f77784e777 dgram       0      0                0 3ca5cee597eb34c3                0 3bc873d395898a31
+3bc873d395898a31 dgram       0      0                0 3ca5cee597eb34c3                0 22b0102d148da060
+22b0102d148da060 dgram       0      0                0 3ca5cee597eb34c3                0 5d29d2abe965b2e4
+5d29d2abe965b2e4 dgram       0      0                0 3ca5cee597eb34c3                0 977f9c8b42491cfa
+977f9c8b42491cfa dgram       0      0                0 3ca5cee597eb34c3                0 c5f773186e5e4e3c
+c5f773186e5e4e3c dgram       0      0                0 3ca5cee597eb34c3                0 29870bdbcf783424
+29870bdbcf783424 dgram       0      0                0 3ca5cee597eb34c3                0 c44e22553564253d
+c44e22553564253d dgram       0      0                0 3ca5cee597eb34c3                0  5c53f10830f8d22
+ 5c53f10830f8d22 dgram       0      0                0 3ca5cee597eb34c3                0 4df25d005593d871
+4df25d005593d871 dgram       0      0                0 3ca5cee597eb34c3                0 84cb179534766d2b
+84cb179534766d2b dgram       0      0                0 3ca5cee597eb34c3                0 fb265341031602dd
+fb265341031602dd dgram       0      0                0 3ca5cee597eb34c3                0  27fc1c81bd741ee
+ 27fc1c81bd741ee dgram       0      0                0 3ca5cee597eb34c3                0  aca2054982ae475
+ aca2054982ae475 dgram       0      0                0 3ca5cee597eb34c3                0 8e96b30d08f4e22c
+8e96b30d08f4e22c dgram       0      0                0 3ca5cee597eb34c3                0 b098dfaa2146f447
+b098dfaa2146f447 dgram       0      0                0 3ca5cee597eb34c3                0 7f7f09069c5f28b9
+7f7f09069c5f28b9 dgram       0      0                0 3ca5cee597eb34c3                0 ca5ab83e83e5e9af
+ca5ab83e83e5e9af dgram       0      0                0 3ca5cee597eb34c3                0 43bae5d04e40885b
+1b56e0124c0b5794 dgram       0      0                0 8497b9f0fc3e89c1 8497b9f0fc3e89c1                0
+8497b9f0fc3e89c1 dgram       0      0                0 1b56e0124c0b5794 1b56e0124c0b5794                0
+ed1c8310cda11f66 dgram       0      0                0 10217b3cf7627d16 10217b3cf7627d16                0
+10217b3cf7627d16 dgram       0      0                0 ed1c8310cda11f66 ed1c8310cda11f66                0
+43bae5d04e40885b dgram       0      0                0 3ca5cee597eb34c3                0 5fb072aba73efd34
+5fb072aba73efd34 dgram       0      0                0 3ca5cee597eb34c3                0 1a8c7b6ec754829c
+ab2fb210229d9b7d dgram       0      0                0 3147e831a9e36622 3147e831a9e36622                0
+3147e831a9e36622 dgram       0      0                0 ab2fb210229d9b7d ab2fb210229d9b7d                0
+1e7a24c01c2d758e dgram       0      0                0 c856a14fded6544a c856a14fded6544a                0
+c856a14fded6544a dgram       0      0                0 1e7a24c01c2d758e 1e7a24c01c2d758e                0
+1a8c7b6ec754829c dgram       0      0                0 3ca5cee597eb34c3                0 cf44e682464923f5
+cf44e682464923f5 dgram       0      0                0 3ca5cee597eb34c3                0 f00de223691128da
+f00de223691128da dgram       0      0                0 3ca5cee597eb34c3                0 de61e3f8a27c0e53
+de61e3f8a27c0e53 dgram       0      0                0 3ca5cee597eb34c3                0 f9395609e3c5a0a9
+f9395609e3c5a0a9 dgram       0      0                0 3ca5cee597eb34c3                0 9f6624c9bb332cc7
+9f6624c9bb332cc7 dgram       0      0                0 3ca5cee597eb34c3                0 ba60ee9fe3dc984b
+ba60ee9fe3dc984b dgram       0      0                0 3ca5cee597eb34c3                0                0
+3ca5cee597eb34c3 dgram       0      0  4502b44f34f91e6                0 a448bda91a1ad4cd                0 /private//var/run/syslog
+Registered kernel control modules
+id       flags    pcbcount rcvbuf   sndbuf   name 
+       1        5        0     8192    32768 com.apple.network.tcp_ccdebug 
+       2       28        1     8192   131072 com.apple.flow-divert 
+       3        1       20    65536    65536 com.apple.net.netagent 
+       4        9        0   524288   524288 com.apple.content-filter 
+       5       29        4   524288   524288 com.apple.net.utun_control 
+       6       21        0    65536    65536 com.apple.net.ipsec_control 
+       7        0       38     8192     2048 com.apple.netsrc 
+       8       18        3     8192     2048 com.apple.network.statistics 
+       9        1        0     8192     2048 com.apple.network.advisory 
+       a        1        0    65536    65536 com.apple.net.rvi_control 
+Active kernel event sockets
+Proto Recv-Q Send-Q vendor  class  subcl
+kevt       0      0      1      1      9
+kevt       0      0      1      1      2
+kevt       0      0      1      1      3
+kevt       0      0      1      1      7
+kevt       0      0      1      1      1
+kevt       0      0      1      1      2
+kevt       0      0      1      1      2
+kevt       0      0      1      1      2
+kevt       0      0      1      3      3
+kevt       0      0      1      1      0
+Active kernel control sockets
+Proto Recv-Q Send-Q   unit     id name
+kctl       0      0      1      2 com.apple.flow-divert
+kctl       0      0      1      3 com.apple.net.netagent
+kctl       0      0      2      3 com.apple.net.netagent
+kctl       0      0      3      3 com.apple.net.netagent
+kctl       0      0      4      3 com.apple.net.netagent
+kctl       0      0      5      3 com.apple.net.netagent
+kctl       0      0      6      3 com.apple.net.netagent
+kctl       0      0      7      3 com.apple.net.netagent
+kctl       0      0      8      3 com.apple.net.netagent
+kctl       0      0      9      3 com.apple.net.netagent
+kctl       0      0     10      3 com.apple.net.netagent
+kctl       0      0     11      3 com.apple.net.netagent
+kctl       0      0     12      3 com.apple.net.netagent
+kctl       0      0     13      3 com.apple.net.netagent
+kctl       0      0     14      3 com.apple.net.netagent
+kctl       0      0     15      3 com.apple.net.netagent
+kctl       0      0     16      3 com.apple.net.netagent
+kctl       0      0     17      3 com.apple.net.netagent
+kctl       0      0     18      3 com.apple.net.netagent
+kctl       0      0     19      3 com.apple.net.netagent
+kctl       0      0     20      3 com.apple.net.netagent
+kctl       0      0      1      5 com.apple.net.utun_control
+kctl       0      0      2      5 com.apple.net.utun_control
+kctl       0      0      3      5 com.apple.net.utun_control
+kctl      80      0      4      5 com.apple.net.utun_control
+kctl       0      0      1      7 com.apple.netsrc
+kctl       0      0      2      7 com.apple.netsrc
+kctl       0      0      3      7 com.apple.netsrc
+kctl       0      0      4      7 com.apple.netsrc
+kctl       0      0      5      7 com.apple.netsrc
+kctl       0      0      6      7 com.apple.netsrc
+kctl       0      0      7      7 com.apple.netsrc
+kctl       0      0      8      7 com.apple.netsrc
+kctl       0      0      9      7 com.apple.netsrc
+kctl       0      0     10      7 com.apple.netsrc
+kctl       0      0     11      7 com.apple.netsrc
+kctl       0      0     12      7 com.apple.netsrc
+kctl       0      0     13      7 com.apple.netsrc
+kctl       0      0     14      7 com.apple.netsrc
+kctl       0      0     15      7 com.apple.netsrc
+kctl       0      0     16      7 com.apple.netsrc
+kctl       0      0     17      7 com.apple.netsrc
+kctl       0      0     18      7 com.apple.netsrc
+kctl       0      0     19      7 com.apple.netsrc
+kctl       0      0     20      7 com.apple.netsrc
+kctl       0      0     21      7 com.apple.netsrc
+kctl       0      0     22      7 com.apple.netsrc
+kctl       0      0     23      7 com.apple.netsrc
+kctl       0      0     24      7 com.apple.netsrc
+kctl       0      0     25      7 com.apple.netsrc
+kctl       0      0     26      7 com.apple.netsrc
+kctl       0      0     27      7 com.apple.netsrc
+kctl       0      0     28      7 com.apple.netsrc
+kctl       0      0     29      7 com.apple.netsrc
+kctl       0      0     30      7 com.apple.netsrc
+kctl       0      0     31      7 com.apple.netsrc
+kctl       0      0     32      7 com.apple.netsrc
+kctl       0      0     33      7 com.apple.netsrc
+kctl       0      0     34      7 com.apple.netsrc
+kctl       0      0     35      7 com.apple.netsrc
+kctl       0      0     36      7 com.apple.netsrc
+kctl       0      0     37      7 com.apple.netsrc
+kctl       0      0     38      7 com.apple.netsrc
+kctl       0      0      1      8 com.apple.network.statistics
+kctl       0      0      2      8 com.apple.network.statistics
+kctl       0      0      3      8 com.apple.network.statistics
+Active pfkey sockets
+Proto  Recv-Q Send-Q Local Address      Foreign Address    
+Active routing sockets
+Proto  Recv-Q Send-Q Local Address      Foreign Address    
+unspec   2318      0                                       
+Active VSock sockets
+Proto  Type   Recv-Q Send-Q Local Address      Foreign Address    State      
+vsock  stream      0      0 3:1025             2:496893956        ESTABLISHED
+vsock  stream      0      0 3:1027             2:496893958        ESTABLISHED
+vsock  stream      0      0 3:1028             2:496893959        ESTABLISHED
+vsock  stream      0      0 3:1029             2:496893957        ESTABLISHED

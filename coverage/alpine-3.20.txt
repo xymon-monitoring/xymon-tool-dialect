@@ -4,7 +4,7 @@ linux	procs	ps	busybox	1.36.1	alpine:3.20
 linux	memory	free	busybox	1.36.1	alpine:3.20
 linux	ports	netstat	busybox	1.36.1	alpine:3.20
 linux	routes	netstat	busybox	1.36.1	alpine:3.20
-linux	ifstat	netstat	busybox	1.36.1	alpine:3.20
+linux	ifstat	ifconfig	busybox	1.36.1	alpine:3.20
 linux	mount	mount	busybox	1.36.1	alpine:3.20
 linux	uptime	uptime	busybox	1.36.1	alpine:3.20
 linux	ncpu	nproc	busybox	1.36.1	alpine:3.20

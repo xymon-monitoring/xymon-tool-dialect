@@ -2,9 +2,9 @@ linux	disk	df	gnu-coreutils	8.32	rockylinux:9
 linux	inode	df	gnu-coreutils	8.32	rockylinux:9
 linux	procs	ps	absent	-	rockylinux:9
 linux	memory	free	absent	-	rockylinux:9
-linux	ports	netstat	absent	-	rockylinux:9
-linux	routes	netstat	absent	-	rockylinux:9
-linux	ifstat	netstat	absent	-	rockylinux:9
+linux	ports	netstat	net-tools	2.10-alpha	rockylinux:9
+linux	routes	netstat	net-tools	2.10-alpha	rockylinux:9
+linux	ifstat	ifconfig	unknown	unknown	rockylinux:9
 linux	mount	mount	util-linux	2.37.4	rockylinux:9
 linux	uptime	uptime	absent	-	rockylinux:9
 linux	ncpu	nproc	gnu-coreutils	8.32	rockylinux:9

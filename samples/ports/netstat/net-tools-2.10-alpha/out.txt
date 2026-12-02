@@ -1,0 +1,9 @@
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State      
+tcp        0      0 172.17.0.2:42108        128.206.234.77:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:42122        128.206.234.77:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:42132        128.206.234.77:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:42142        128.206.234.77:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:49414        172.65.90.52:443        TIME_WAIT  
+tcp        0      0 172.17.0.2:49428        172.65.90.52:443        TIME_WAIT  
+tcp        0      0 172.17.0.2:49440        172.65.90.52:443        TIME_WAIT  

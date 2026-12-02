@@ -1,0 +1,93 @@
+Active Internet connections (including servers)
+Proto   Recv-Q Send-Q  Local Address          Foreign Address        TCP-State
+tcp          0      0  192.168.122.10.22      192.168.122.2.53876    ESTABLISHED
+tcp          0      0  *.22                   *.*                    LISTEN
+tcp          0      0  127.0.0.1.25           *.*                    LISTEN
+Active Internet connections (including servers)
+Proto   Recv-Q Send-Q  Local Address          Foreign Address       
+udp          0      0  192.168.122.10.40392   144.202.0.197.123     
+udp          0      0  192.168.122.10.38336   104.168.76.123.123    
+udp          0      0  192.168.122.10.28099   162.159.200.123.123   
+udp          0      0  192.168.122.10.18951   104.232.0.123.123     
+udp          0      0  192.168.122.10.42119   23.150.41.123.123     
+udp          0      0  *.*                    *.*                   
+udp          0      0  *.*                    *.*                   
+udp          0      0  192.168.122.10.68      *.*                   
+Active Internet connections (including servers)
+Proto   Recv-Q Send-Q  Local Address          Foreign Address        TCP-State
+tcp6         0      0  fe80::1%lo0.25         *.*                    LISTEN
+tcp6         0      0  ::1.25                 *.*                    LISTEN
+tcp6         0      0  *.22                   *.*                    LISTEN
+Active Internet connections (including servers)
+Proto   Recv-Q Send-Q  Local Address          Foreign Address       
+udp6         0      0  *.*                    *.*                   
+udp6         0      0  *.*                    *.*                   
+Active UNIX domain sockets
+Address            Type   Recv-Q Send-Q              Inode               Conn               Refs            Nextref Addr
+0xfffff80180399e18 stream      0      0                0x0 0xfffff80180399d88                0x0                0x0
+0xfffff80180399ea8 stream      0      0                0x0 0xfffff80180399128                0x0                0x0
+0xfffff80180399128 stream      0      0                0x0 0xfffff80180399ea8                0x0                0x0
+0xfffff80180399758 stream      0      0                0x0 0xfffff801803995a8                0x0                0x0
+0xfffff801803995a8 stream      0      0                0x0 0xfffff80180399758                0x0                0x0
+0xfffff80180399638 stream      0      0                0x0 0xfffff80180399248                0x0                0x0
+0xfffff80180399248 stream      0      0                0x0 0xfffff80180399638                0x0                0x0
+0xfffff801803996c8 stream      0      0                0x0 0xfffff801803992d8                0x0                0x0
+0xfffff801803992d8 stream      0      0                0x0 0xfffff801803996c8                0x0                0x0
+0xfffff801803991b8 stream      0      0                0x0 0xfffff80180399368                0x0                0x0
+0xfffff80180399368 stream      0      0                0x0 0xfffff801803991b8                0x0                0x0
+0xfffff80180399518 stream      0      0                0x0 0xfffff80180399488                0x0                0x0
+0xfffff80180399488 stream      0      0                0x0 0xfffff80180399518                0x0                0x0
+0xfffff80180399008 stream      0      0                0x0 0xfffff80180399098                0x0                0x0
+0xfffff80180399098 stream      0      0                0x0 0xfffff80180399008                0x0                0x0
+0xfffff801803993f8 stream      0      0                0x0 0xfffff80180399a28                0x0                0x0
+0xfffff80180399a28 stream      0      0                0x0 0xfffff801803993f8                0x0                0x0
+0xfffff8017c8bb010 stream      0      0                0x0 0xfffff8017c8bb250                0x0                0x0
+0xfffff8017c8bb250 stream      0      0                0x0 0xfffff8017c8bb010                0x0                0x0
+0xfffff8017c8bb370 stream      0      0                0x0                0x0                0x0                0x0
+0xfffff80190293e10 stream      0      0 0xfffff8017f566cb0                0x0                0x0                0x0 /var/run/ntpd.sock
+0xfffff80190293d80 stream      0      0                0x0 0xfffff80190293cf0                0x0                0x0
+0xfffff80190293cf0 stream      0      0                0x0 0xfffff80190293d80                0x0                0x0
+0xfffff80190293bd0 stream      0      0                0x0 0xfffff80190293b40                0x0                0x0
+0xfffff80190293b40 stream      0      0                0x0 0xfffff80190293bd0                0x0                0x0
+0xfffff80190293a20 stream      0      0                0x0 0xfffff80190293990                0x0                0x0
+0xfffff80190293990 stream      0      0                0x0 0xfffff80190293a20                0x0                0x0
+0xfffff80190293900 stream      0      0                0x0 0xfffff80190293870                0x0                0x0
+0xfffff80190293870 stream      0      0                0x0 0xfffff80190293900                0x0                0x0
+0xfffff801902933f0 stream      0      0 0xfffff8019030cea8                0x0                0x0                0x0 /dev/dhcpleased.sock
+0xfffff80190293240 stream      0      0                0x0 0xfffff80190293090                0x0                0x0
+0xfffff80190293090 stream      0      0                0x0 0xfffff80190293240                0x0                0x0
+0xfffff80190293c60 stream      0      0                0x0 0xfffff80190293ab0                0x0                0x0
+0xfffff8017c8bb490 stream      0      0 0xfffff801beb37ce0                0x0                0x0                0x0 /var/run/cron.sock
+0xfffff8017c8bb520 stream      0      0 0xfffff801beb376f8                0x0                0x0                0x0 /tmp/sndio/sock0
+0xfffff8017c8bb640 stream      0      0                0x0 0xfffff8017c8bb6d0                0x0                0x0
+0xfffff8017c8bb6d0 stream      0      0                0x0 0xfffff8017c8bb640                0x0                0x0
+0xfffff8017c8bbb50 stream      0      0 0xfffff80182152468                0x0                0x0                0x0 /var/run/smtpd.sock
+0xfffff8017c8bbbe0 stream      0      0                0x0 0xfffff8017c8bbd00                0x0                0x0
+0xfffff8017c8bbd00 stream      0      0                0x0 0xfffff8017c8bbbe0                0x0                0x0
+0xfffff8017c8bbd90 stream      0      0                0x0 0xfffff8017c8bbe20                0x0                0x0
+0xfffff8017c8bbe20 stream      0      0                0x0 0xfffff8017c8bbd90                0x0                0x0
+0xfffff8017c8bbeb0 stream      0      0                0x0 0xfffff80190293ea0                0x0                0x0
+0xfffff80190293ea0 stream      0      0                0x0 0xfffff8017c8bbeb0                0x0                0x0
+0xfffff80180399cf8 stream      0      0                0x0 0xfffff80180399bd8                0x0                0x0
+0xfffff80180399bd8 stream      0      0                0x0 0xfffff80180399cf8                0x0                0x0
+0xfffff80180399b48 stream      0      0                0x0 0xfffff80180399ab8                0x0                0x0
+0xfffff80180399ab8 stream      0      0                0x0 0xfffff80180399b48                0x0                0x0
+0xfffff80180399998 stream      0      0                0x0 0xfffff80180399908                0x0                0x0
+0xfffff80180399908 stream      0      0                0x0 0xfffff80180399998                0x0                0x0
+0xfffff80180399878 stream      0      0                0x0 0xfffff801803997e8                0x0                0x0
+0xfffff801803997e8 stream      0      0                0x0 0xfffff80180399878                0x0                0x0
+0xfffff80180399d88 stream      0      0                0x0 0xfffff80180399e18                0x0                0x0
+0xfffff80190293630 stream      0      0                0x0 0xfffff80190293480                0x0                0x0
+0xfffff801902936c0 stream      0      0                0x0 0xfffff80190293750                0x0                0x0
+0xfffff80190293750 stream      0      0                0x0 0xfffff801902936c0                0x0                0x0
+0xfffff80190293ab0 stream      0      0                0x0 0xfffff80190293c60                0x0                0x0
+0xfffff80190293000 stream      0      0                0x0 0xfffff80190293120                0x0                0x0
+0xfffff80190293120 stream      0      0                0x0 0xfffff80190293000                0x0                0x0
+0xfffff801902931b0 stream      0      0                0x0 0xfffff801902932d0                0x0                0x0
+0xfffff801902932d0 stream      0      0                0x0 0xfffff801902931b0                0x0                0x0
+0xfffff80190293360 stream      0      0 0xfffff8019030c050                0x0                0x0                0x0 /dev/slaacd.sock
+0xfffff80190293480 stream      0      0                0x0 0xfffff80190293630                0x0                0x0
+0xfffff80190293510 dgram       0      0 0xfffff8017fa077f8                0x0                0x0                0x0 /dev/log
+0xfffff801902937e0 dgram       0      0                0x0 0xfffff801902935a0 0xfffff801902935a0                0x0
+0xfffff80180399c68 dgram       0      0                0x0                0x0                0x0 0xffffffffffffffff
+0xfffff801902935a0 dgram       0      0                0x0 0xfffff801902937e0 0xfffff801902937e0                0x0
