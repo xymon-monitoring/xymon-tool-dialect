@@ -1,0 +1,1 @@
+sysctl: use vmstat or systat to view vm.vmmeter information

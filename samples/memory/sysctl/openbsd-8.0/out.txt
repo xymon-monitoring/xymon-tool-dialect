@@ -1,0 +1,2 @@
+hw.physmem=6425522176
+hw.pagesize=4096

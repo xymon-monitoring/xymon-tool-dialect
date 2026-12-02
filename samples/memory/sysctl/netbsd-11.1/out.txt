@@ -1,0 +1,2 @@
+hw.physmem = -1
+hw.pagesize = 4096
