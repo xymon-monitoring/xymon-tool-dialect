@@ -1,0 +1,15 @@
+Filesystem           1024-blocks        Used   Available Capacity  Mounted on
+rpool/ROOT/11.4.90.212.0   206160192     2240755   198218063     2%    /
+rpool                  206160192        8480   198218063     1%    /rpool
+rpool/ROOT/11.4.90.212.0/var   206160192      139923   198218063     1%    /var
+rpool/VARSHARE         206160192        2161   198218063     1%    /var/share
+rpool/VARSHARE/tmp     206160192          31   198218063     1%    /var/tmp
+rpool/VARSHARE/kvol    206160192          31   198218063     1%    /var/share/kvol
+rpool/VARSHARE/zones   206160192          31   198218063     1%    /system/zones
+rpool/VARSHARE/cores   206160192          31   198218063     1%    /var/share/cores
+rpool/VARSHARE/crash   206160192          31   198218063     1%    /var/share/crash
+rpool/export           206160192          32   198218063     1%    /export
+rpool/VARSHARE/sstore   206160192        1550   198218063     1%    /var/share/sstore/repo
+rpool/export/home      206160192          31   198218063     1%    /export/home
+rpool/VARSHARE/pkg     206160192          32   198218063     1%    /var/share/pkg
+rpool/VARSHARE/pkg/repositories   206160192          31   198218063     1%    /var/share/pkg/repositories

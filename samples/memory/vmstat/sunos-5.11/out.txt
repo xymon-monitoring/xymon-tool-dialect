@@ -1,0 +1,4 @@
+ kthr      memory            page            disk          faults      cpu
+ r b w   swap  free  re  mf pi po fr de sr b0 s0 -- --   in   sy   cs us sy id
+ 0 0 0 6286276 4822380 5946 19562 13 0 0 0 0 479 1 0 0 3527 103531 32844 10 17 72
+ 1 0 0 6429372 4489200 16 341 0 0  0  0  0 34  0  0  0  771 3502 2064  1  8 91
