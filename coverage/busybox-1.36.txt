@@ -1,6 +1,6 @@
 linux	disk	df	busybox	1.36.1	busybox:1.36
 linux	inode	df	busybox	1.36.1	busybox:1.36
-linux	procs	ps	busybox	1.36.1	busybox:1.36
+linux	procs	ps	empty	-	busybox:1.36
 linux	memory	free	busybox	1.36.1	busybox:1.36
 linux	ports	netstat	busybox	1.36.1	busybox:1.36
 linux	routes	netstat	busybox	1.36.1	busybox:1.36

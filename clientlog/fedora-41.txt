@@ -1,7 +1,7 @@
 [date]
-Wed Dec  2 08:12:12 UTC 2026
+Wed Dec  2 08:33:19 UTC 2026
 [uname]
-Linux 6ff41fee9e19 7.0.0-1020-azure x86_64
+Linux 9b8809d1a1e5 7.0.0-1020-azure x86_64
 [osversion]
 Fedora release 41 (Forty One)
 [uptime]
@@ -10,13 +10,13 @@ Fedora release 41 (Forty One)
 Filesystem     1024-blocks     Used Available Capacity Mounted on
 tmpfs                65536        0     65536       0% /dev
 shm                  65536        0     65536       0% /dev/shm
-/dev/root        151361008 60876524  90468100      41% /w
+/dev/root        151361008 60876688  90467936      41% /w
 tmpfs                    4        0         4       0% /proc/acpi
 [inode]
 Filesystem       Inodes   IUsed    IFree IUse% Mounted on
-tmpfs           2045829      16  2045813    1% /dev
-shm             2045829       1  2045828    1% /dev/shm
-/dev/root      18690560 1046351 17644209    6% /w
+tmpfs           2045702      16  2045686    1% /dev
+shm             2045702       1  2045701    1% /dev/shm
+/dev/root      18690560 1046381 17644179    6% /w
 tmpfs                 1       1        0  100% /proc/acpi
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/85/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/work,nouserxattr)
@@ -48,10 +48,10 @@ tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [ifconfig]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether f6:07:da:c6:16:91  txqueuelen 0  (Ethernet)
-        RX packets 27274  bytes 66340471 (63.2 MiB)
+        ether 6a:8f:07:8e:fe:b5  txqueuelen 0  (Ethernet)
+        RX packets 35410  bytes 66881394 (63.7 MiB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 17461  bytes 1186323 (1.1 MiB)
+        TX packets 20618  bytes 1376362 (1.3 MiB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
@@ -71,12 +71,12 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 [netstat]
 Ip:
     Forwarding: 1
-    27259 total packets received
+    35396 total packets received
     0 forwarded
     0 incoming packets discarded
-    27259 incoming packets delivered
-    17456 requests sent out
-    OutTransmits: 17456
+    35396 incoming packets delivered
+    20613 requests sent out
+    OutTransmits: 20613
 Icmp:
     0 ICMP messages received
     0 input ICMP message failed
@@ -90,8 +90,8 @@ Tcp:
     0 failed connection attempts
     0 connection resets received
     0 connections established
-    27233 segments received
-    17430 segments sent out
+    35370 segments received
+    20587 segments sent out
     0 segments retransmitted
     0 bad segments received
     12 resets sent
@@ -104,39 +104,41 @@ Udp:
     0 send buffer errors
 UdpLite:
 TcpExt:
-    7 TCP sockets finished time wait in fast timer
+    11 TCP sockets finished time wait in fast timer
     15 delayed acks sent
-    1542 packet headers predicted
-    22 acknowledgments not containing data payload received
-    14 predicted acknowledgments
-    TCPBacklogCoalesce: 191
-    3 connections reset due to unexpected data
-    TCPRcvCoalesce: 9337
-    TCPOFOQueue: 1753
+    Quick ack mode was activated 3 times
+    2602 packet headers predicted
+    18 acknowledgments not containing data payload received
+    2 predicted acknowledgments
+    TCPDSACKOldSent: 3
+    1 connections reset due to unexpected data
+    TCPRcvCoalesce: 10
+    TCPWantZeroWindowAdv: 1
     TCPOrigDataSent: 90
-    TCPDelivered: 99
-    TCPAckCompressed: 1068
+    TCPDelivered: 100
 IpExt:
-    InOctets: 65957579
-    OutOctets: 941729
-    InNoECTPkts: 45330
+    InOctets: 66384654
+    OutOctets: 1087570
+    InNoECTPkts: 45328
 MPTcpExt:
 [ports]
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State      
-tcp        0      0 172.17.0.2:48048        129.7.128.189:80        TIME_WAIT  
-tcp        0      0 172.17.0.2:48062        129.7.128.189:80        TIME_WAIT  
-tcp        0      0 172.17.0.2:48076        129.7.128.189:80        TIME_WAIT  
-tcp        0      0 172.17.0.2:51548        129.7.128.189:80        TIME_WAIT  
-tcp        0      0 172.17.0.2:51564        129.7.128.189:80        TIME_WAIT  
-tcp        0      0 172.17.0.2:51586        129.7.128.189:80        TIME_WAIT  
+tcp        0      0 172.17.0.2:35166        128.112.18.21:80        TIME_WAIT  
+tcp        0      0 172.17.0.2:35174        128.112.18.21:80        TIME_WAIT  
+tcp        0      0 172.17.0.2:35178        128.112.18.21:80        TIME_WAIT  
+tcp        0      0 172.17.0.2:35506        128.112.18.21:80        TIME_WAIT  
+tcp        0      0 172.17.0.2:35514        128.112.18.21:80        TIME_WAIT  
+tcp        0      0 172.17.0.2:35528        128.112.18.21:80        TIME_WAIT  
+tcp        0      0 172.17.0.2:35544        128.112.18.21:80        TIME_WAIT  
+tcp        0      0 172.17.0.2:35558        128.112.18.21:80        TIME_WAIT  
 [ifstat]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether f6:07:da:c6:16:91  txqueuelen 0  (Ethernet)
-        RX packets 27274  bytes 66340471 (63.2 MiB)
+        ether 6a:8f:07:8e:fe:b5  txqueuelen 0  (Ethernet)
+        RX packets 35410  bytes 66881394 (63.7 MiB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 17461  bytes 1186323 (1.1 MiB)
+        TX packets 20618  bytes 1376362 (1.3 MiB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
