@@ -1,10 +1,10 @@
 [date]
-Wed Dec  2 07:43:52 UTC 2026
+Wed Dec  2 08:12:03 UTC 2026
 [uname]
-Linux 65357a01d385 7.0.0-1020-azure x86_64
+Linux 17291d8a9b2b 7.0.0-1018-aws x86_64
 [osversion]
 [uptime]
- 07:43:52 up 2 min,  0 users,  load average: 0.31, 0.23, 0.09
+ 08:12:03 up 1 min,  0 users,  load average: 0.97, 0.30, 0.10
 [who]
 [df]
 Disk collection failed: df exited 1 with no output
@@ -19,10 +19,10 @@ sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
 cgroup on /sys/fs/cgroup type cgroup2 (ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting)
 mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
 shm on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime,size=65536k,inode64)
-/dev/root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
 proc on /proc/bus type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/fs type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/irq type proc (ro,nosuid,nodev,noexec,relatime)
@@ -38,10 +38,10 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16366632      569908    14848740       44384      947984    15462244
-Swap:       3145724           0     3145724
+Mem:       16077520      524516    14618532       45376      934472    15226508
+Swap:             0           0           0
 [ifconfig]
-eth0      Link encap:Ethernet  HWaddr 16:09:69:84:44:A7  
+eth0      Link encap:Ethernet  HWaddr 1E:F6:70:FB:63:08  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:2 errors:0 dropped:0 overruns:0 frame:0
@@ -68,7 +68,7 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address                                       Foreign Address                                     State       
 [ifstat]
-eth0      Link encap:Ethernet  HWaddr 16:09:69:84:44:A7  
+eth0      Link encap:Ethernet  HWaddr 1E:F6:70:FB:63:08  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:2 errors:0 dropped:0 overruns:0 frame:0

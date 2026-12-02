@@ -1,0 +1,1 @@
+total: 188488k bytes allocated + 116124k reserved = 304612k used, 6435152k available

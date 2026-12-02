@@ -1,0 +1,12 @@
+df: operation not applicable for FSType autofs
+df: operation not applicable for FSType ctfs
+df: operation not applicable for FSType dev
+df: operation not applicable for FSType devfs
+df: operation not applicable for FSType fd
+df: operation not applicable for FSType lofs
+df: operation not applicable for FSType mntfs
+df: operation not applicable for FSType objfs
+df: operation not applicable for FSType proc
+df: operation not applicable for FSType sharefs
+df: operation not applicable for FSType tmpfs
+df: operation not applicable for FSType zfs

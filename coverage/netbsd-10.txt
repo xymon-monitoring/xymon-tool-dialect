@@ -3,6 +3,7 @@ netbsd	inode	df	netbsd	11.1	netbsd-10
 netbsd	procs	ps	netbsd	11.1	netbsd-10
 netbsd	ifstat	ifconfig	netbsd	11.1	netbsd-10
 netbsd	routes	netstat	netbsd	11.1	netbsd-10
+netbsd	memory	vmstat	netbsd	11.1	netbsd-10
 netbsd	ports	netstat	netbsd	11.1	netbsd-10
 netbsd	mount	mount	netbsd	11.1	netbsd-10
 netbsd	uptime	uptime	netbsd	11.1	netbsd-10
