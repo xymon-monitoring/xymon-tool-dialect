@@ -1,4 +1,5 @@
 openbsd	disk	df	openbsd	8.0	openbsd-7
+openbsd	inode	df	openbsd	8.0	openbsd-7
 openbsd	procs	ps	openbsd	8.0	openbsd-7
 openbsd	ifstat	ifconfig	openbsd	8.0	openbsd-7
 openbsd	routes	netstat	openbsd	8.0	openbsd-7

@@ -1,7 +1,7 @@
 [date]
-Tue Dec  1 23:11:06 UTC 2026
+Wed Dec  2 07:33:10 UTC 2026
 [uname]
-Linux f76f8f25f6bd 7.0.0-1020-azure x86_64
+Linux 5c9ffeb2293d 7.0.0-1020-azure x86_64
 [osversion]
 Debian 12.15
 [uptime]
@@ -10,13 +10,13 @@ Debian 12.15
 Filesystem     1024-blocks     Used Available Capacity Mounted on
 tmpfs                65536        0     65536       0% /dev
 shm                  65536        0     65536       0% /dev/shm
-/dev/root        151361008 60642312  90702312      41% /w
+/dev/root        151361008 60641060  90703564      41% /w
 tmpfs                    4        0         4       0% /proc/acpi
 [inode]
 Filesystem       Inodes   IUsed    IFree IUse% Mounted on
 tmpfs           2045829      16  2045813    1% /dev
 shm             2045829       1  2045828    1% /dev/shm
-/dev/root      18690560 1042725 17647835    6% /w
+/dev/root      18690560 1042746 17647814    6% /w
 tmpfs                 1       1        0  100% /proc/acpi
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/85/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/work,nouserxattr)

@@ -1,4 +1,5 @@
 netbsd	disk	df	netbsd	11.1	netbsd-10
+netbsd	inode	df	netbsd	11.1	netbsd-10
 netbsd	procs	ps	netbsd	11.1	netbsd-10
 netbsd	ifstat	ifconfig	netbsd	11.1	netbsd-10
 netbsd	routes	netstat	netbsd	11.1	netbsd-10

@@ -1,26 +1,26 @@
 [date]
-Tue Dec  1 23:11:05 UTC 2026
+Wed Dec  2 07:33:13 UTC 2026
 [uname]
-Linux b4e41e63966e 7.0.0-1020-azure x86_64
+Linux 23cdc7725bdf 7.0.0-1018-aws x86_64
 [osversion]
 Debian trixie/sid
 [uptime]
- 23:11:05 up 0 min,  0 user,  load average: 2.23, 0.53, 0.18
+ 07:33:13 up 1 min,  0 user,  load average: 0.59, 0.25, 0.10
 [who]
 [df]
-Filesystem     1024-blocks     Used Available Capacity Mounted on
-tmpfs                65536        0     65536       0% /dev
-shm                  65536        0     65536       0% /dev/shm
-/dev/root        151361008 60463092  90881532      40% /w
-tmpfs                    4        0         4       0% /proc/acpi
+Filesystem           1024-blocks     Used Available Capacity Mounted on
+tmpfs                      65536        0     65536       0% /dev
+shm                        65536        0     65536       0% /dev/shm
+/dev/mapper/cow-root   151361008 56997128  94347496      38% /w
+tmpfs                          4        0         4       0% /proc/acpi
 [inode]
-Filesystem       Inodes   IUsed    IFree IUse% Mounted on
-tmpfs           2045829      16  2045813    1% /dev
-shm             2045829       1  2045828    1% /dev/shm
-/dev/root      18690560 1036068 17654492    6% /w
-tmpfs                 1       1        0  100% /proc/acpi
+Filesystem             Inodes   IUsed    IFree IUse% Mounted on
+tmpfs                 2009690      16  2009674    1% /dev
+shm                   2009690       1  2009689    1% /dev/shm
+/dev/mapper/cow-root 18690560 1039446 17651114    6% /w
+tmpfs                       1       1        0  100% /proc/acpi
 [mount]
-overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/85/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/work,nouserxattr)
+overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/85/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
 tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666)
@@ -28,10 +28,10 @@ sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
 cgroup on /sys/fs/cgroup type cgroup2 (ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting)
 mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
 shm on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime,size=65536k,inode64)
-/dev/root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
 proc on /proc/bus type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/fs type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/irq type proc (ro,nosuid,nodev,noexec,relatime)
@@ -47,8 +47,8 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
                total        used        free      shared  buff/cache   available
-Mem:        16366632      953056    14802424       45696      946444    15413576
-Swap:        3145724           0     3145724
+Mem:        16077520      847260    14512396       45360     1048032    15230260
+Swap:              0           0           0
 [ifconfig]
 [route]
 [netstat]
@@ -59,10 +59,10 @@ Personalities :
 unused devices: <none>
 [ps]
     PID    PPID USER      STARTED S PRI %CPU         TIME %MEM        RSZ        VSZ CMD
-      1       0 root     23:11:03 S  19  4.1     00:00:00  0.0       1664       2812 sh -c tools/capture.sh; tools/clientlog.sh
-    126       1 root     23:11:04 S  19  0.0     00:00:00  0.0       1852       2812 /bin/sh tools/clientlog.sh
-    137     126 root     23:11:04 S  19  0.0     00:00:00  0.0       1964       2812  \_ sh /w/xymon-client/xymonclient-linux.sh
-    163     137 root     23:11:04 R  19  0.0     00:00:00  0.0       4020       7904      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
+      1       0 root     07:33:13 S  19  7.6     00:00:00  0.0       1912       2812 sh -c tools/capture.sh; tools/clientlog.sh
+    126       1 root     07:33:13 S  19  0.0     00:00:00  0.0       1912       2812 /bin/sh tools/clientlog.sh
+    137     126 root     07:33:13 S  19  0.0     00:00:00  0.0       1972       2812  \_ sh /w/xymon-client/xymonclient-linux.sh
+    163     137 root     07:33:13 R  19  0.0     00:00:00  0.0       4084       7904      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
 [dpkg]
 ii apt 2.8.4ubuntu0.1
 ii base-files 13ubuntu10.5
@@ -91,8 +91,8 @@ ii libaudit-common 1:3.1.2-2.1ubuntu0.1
 ii libaudit1:amd64 1:3.1.2-2.1ubuntu0.1
 ii libblkid1:amd64 2.39.3-9ubuntu6.6
 ii libbz2-1.0:amd64 1.0.8-5.1ubuntu0.1
-ii libc-bin 2.39-0ubuntu8.9
-ii libc6:amd64 2.39-0ubuntu8.9
+ii libc-bin 2.39-0ubuntu8.12
+ii libc6:amd64 2.39-0ubuntu8.12
 ii libcap-ng0:amd64 0.8.4-2build2
 ii libcap2:amd64 1:2.66-5ubuntu2.4
 ii libcom-err2:amd64 1.47.0-2.4~exp1ubuntu4.1
@@ -131,10 +131,10 @@ ii libsmartcols1:amd64 2.39.3-9ubuntu6.6
 ii libss2:amd64 1.47.0-2.4~exp1ubuntu4.1
 ii libssl3t64:amd64 3.0.13-0ubuntu3.16
 ii libstdc++6:amd64 14.2.0-4ubuntu2~24.04.1
-ii libsystemd0:amd64 255.4-1ubuntu8.18
+ii libsystemd0:amd64 255.4-1ubuntu8.19
 ii libtasn1-6:amd64 4.19.0-3ubuntu0.24.04.2
 ii libtinfo6:amd64 6.4+20240113-1ubuntu2.2
-ii libudev1:amd64 255.4-1ubuntu8.18
+ii libudev1:amd64 255.4-1ubuntu8.19
 ii libunistring5:amd64 1.1-2build1.1
 ii libuuid1:amd64 2.39.3-9ubuntu6.6
 ii libxxhash0:amd64 0.8.2-2build1
