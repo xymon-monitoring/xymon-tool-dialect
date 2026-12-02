@@ -1,0 +1,3 @@
+ procs    memory       page                    disks    traps          cpu
+ r   s   avm     fre  flt  re  pi  po  fr  sr cd0 sd0  int   sys   cs us sy id
+ 3  69  323M   5010M 49736   0   0   0   0   0   0 3698 3247 67645 8462  4 27 69
