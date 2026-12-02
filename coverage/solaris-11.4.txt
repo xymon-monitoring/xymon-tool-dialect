@@ -1,5 +1,6 @@
 sunos	disk	df	sunos	5.11	solaris-11.4
 sunos	inode	df	empty	-	solaris-11.4
+sunos	procs	ps	sunos	5.11	solaris-11.4
 sunos	memory	vmstat	sunos	5.11	solaris-11.4
 sunos	swap	swap	sunos	5.11	solaris-11.4
 sunos	ifstat	ifconfig	sunos	5.11	solaris-11.4
