@@ -1,0 +1,4 @@
+Filesystem        1K-blocks    Used     Avail Capacity iused    ifree %iused  Mounted on
+/dev/gpt/rootfs   208194984 3133964 188405424     2%   49705 26916309    0%   /
+devfs                     1       0         1     0%       0        0     -   /dev
+/dev/gpt/efiboot0     32764     652     32111     2%       0        0     -   /boot/efi
