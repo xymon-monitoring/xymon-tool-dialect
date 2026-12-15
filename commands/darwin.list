@@ -9,3 +9,5 @@ ifstat|netstat|netstat -ibn
 mount|mount|mount
 uptime|uptime|uptime
 ncpu|sysctl|sysctl -n hw.ncpu
+# what the client sends in [meminfo] and the server parses
+memory|vm_stat|vm_stat

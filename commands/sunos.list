@@ -8,3 +8,5 @@ ifstat|ifconfig|ifconfig -a
 routes|netstat|netstat -rn
 mount|mount|mount
 uptime|uptime|uptime
+# memstat: native memory counters, proposed for xymon (#1090/#1066); not a xymon section yet
+memstat|kstat|kstat -p unix:0:system_pages zfs:0:arcstats:size
