@@ -1,0 +1,1 @@
+kstat -p unix:0:system_pages zfs:0:arcstats
