@@ -1,0 +1,90 @@
+     4096 bytes per page
+        8 page colors
+  1518062 pages managed
+  1475266 pages free
+    18076 pages active
+        0 pages inactive
+        0 pages paging
+     4845 pages wired
+        1 reserve pagedaemon pages
+       20 reserve kernel pages
+    47443 boot kernel pages
+     8874 kernel pool pages
+     9456 anonymous pages
+     9395 cached file pages
+     3952 cached executable pages
+     1024 minimum free pages
+     1365 target free pages
+   506020 maximum wired pages
+        1 swap devices
+  1572858 swap pages
+        0 swap pages in use
+        0 swap allocations
+   263003 total faults taken
+   258193 traps
+    10819 device interrupts
+    27104 CPU context switches
+    14122 software interrupts
+   602321 system calls
+        0 pagein requests
+        0 pageout requests
+        0 pages swapped in
+        0 pages swapped out
+      679 forks total
+      106 forks blocked parent
+      106 forks shared address space with parent
+   228121 pagealloc desired color avail
+        0 pagealloc desired color not avail
+   186652 pagealloc local cpu avail
+    41469 pagealloc local cpu not avail
+        0 faults with no memory
+        0 faults with no anons
+        0 faults had to wait on pages
+        0 faults found released page
+      707 faults relock (707 ok)
+    44274 anon page faults
+        0 anon retry faults
+    29435 amap copy faults
+    42651 neighbour anon page faults
+   262245 neighbour object page faults
+    77250 locked pager get faults
+      707 unlocked pager get faults
+    22611 anon faults
+    21663 anon copy on write faults
+    62849 object faults
+    14401 promote copy faults
+   139605 promote zero fill faults
+      531 faults upgraded lock
+        0 faults couldn't upgrade lock
+        0 times daemon wokeup
+        0 revolutions of the clock hand
+        0 pages freed by daemon
+        0 pages scanned by daemon
+        0 anonymous pages scanned by daemon
+        0 object pages scanned by daemon
+        0 pages reactivated
+        0 pages found busy by daemon
+        0 total pending pageouts
+        0 pages deactivated
+      101 per-cpu stats synced
+      907 anon pages possibly dirty
+     8549 anon pages dirty
+        0 anon pages clean
+      413 file pages possibly dirty
+     1130 file pages dirty
+    11804 file pages clean
+   150948 total name lookups
+    95243 good hits
+     4892 negative hits
+     1241 bad hits
+        0 false hits
+    49572 miss
+        0 too long
+      120 pass2 hits
+      183 2passes
+       71 reverse hits
+        0 reverse miss
+        0 access denied
+          cache hits (63% pos + 3% neg) system 0% per-process
+          deletions 0%, falsehits 0%, toolong 0%
+

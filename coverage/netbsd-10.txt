@@ -8,3 +8,4 @@ netbsd	ports	netstat	netbsd	11.1	netbsd-10
 netbsd	mount	mount	netbsd	11.1	netbsd-10
 netbsd	uptime	uptime	netbsd	11.1	netbsd-10
 netbsd	ncpu	sysctl	netbsd	11.1	netbsd-10
+netbsd	memstat	vmstat	netbsd	11.1	netbsd-10
