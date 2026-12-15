@@ -1,1 +1,0 @@
-sysctl hw.physmem hw.pagesize vm.stats.vm
