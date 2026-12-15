@@ -10,4 +10,4 @@ mount|mount|mount
 uptime|uptime|uptime
 ncpu|sysctl|sysctl -n hw.ncpu
 # memstat: native memory counters, proposed for xymon (#1090/#1066); not a xymon section yet
-memstat|sysctl|sysctl hw.physmem hw.pagesize vm.stats.vm
+memstat|sysctl|sysctl hw.physmem hw.pagesize vm.stats.vm kstat.zfs.misc.arcstats
