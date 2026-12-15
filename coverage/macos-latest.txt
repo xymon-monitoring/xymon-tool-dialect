@@ -9,3 +9,4 @@ darwin	mount	mount	darwin	25.6.0	macos-latest
 darwin	uptime	uptime	darwin	25.6.0	macos-latest
 darwin	ncpu	sysctl	darwin	25.6.0	macos-latest
 darwin	memory	vm_stat	darwin	25.6.0	macos-latest
+darwin	memstat	sysctl	darwin	25.6.0	macos-latest

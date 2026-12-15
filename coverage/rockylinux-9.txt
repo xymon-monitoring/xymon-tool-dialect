@@ -8,3 +8,4 @@ linux	ifstat	ifconfig	unknown	unknown	rockylinux:9
 linux	mount	mount	util-linux	2.37.4	rockylinux:9
 linux	uptime	uptime	absent	-	rockylinux:9
 linux	ncpu	nproc	gnu-coreutils	8.32	rockylinux:9
+linux	memstat	cat	gnu-coreutils	8.32	rockylinux:9

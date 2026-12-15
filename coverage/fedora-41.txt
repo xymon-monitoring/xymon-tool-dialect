@@ -8,3 +8,4 @@ linux	ifstat	ifconfig	unknown	unknown	fedora:41
 linux	mount	mount	util-linux	2.40.4	fedora:41
 linux	uptime	uptime	absent	-	fedora:41
 linux	ncpu	nproc	gnu-coreutils	9.5	fedora:41
+linux	memstat	cat	gnu-coreutils	9.5	fedora:41
