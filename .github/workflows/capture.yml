@@ -58,6 +58,9 @@ jobs:
   # macOS: a native runner (no container) — captures Darwin's own df/ps/netstat.
   capture-macos:
     runs-on: macos-latest
+    # macOS runners are capacity-constrained; a missed week must not fail the run.
+    continue-on-error: true
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: capture native macOS tools
