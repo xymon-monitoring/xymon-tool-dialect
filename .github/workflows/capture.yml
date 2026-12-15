@@ -84,7 +84,8 @@ jobs:
         uses: vmactions/freebsd-vm@v1
         with:
           usesh: true
-          run: LANE="freebsd-14" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
+          # load ZFS so the ARC counters exist (kstat.zfs.misc.arcstats); no pool needed
+          run: kldload -n zfs; LANE="freebsd-14" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
       - name: keep only new/changed samples
         run: |
           mkdir -p _out
@@ -151,8 +152,8 @@ jobs:
         with: { name: samples-solaris, path: _out/solaris.tgz, if-no-files-found: ignore }
 
   aggregate:
-    needs: [capture, capture-freebsd, capture-openbsd, capture-netbsd, capture-solaris]
-    if: ${{ always() }}   # run even if a VM lane flaked; macOS is best-effort (a stuck runner must not block)
+    needs: [capture, capture-freebsd, capture-openbsd, capture-netbsd, capture-solaris, capture-macos]
+    if: ${{ always() }}   # run even if a lane flaked or was cancelled; waits for macOS so its samples are not raced out
     runs-on: ubuntu-latest
     permissions:
       contents: write
