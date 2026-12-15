@@ -6,3 +6,5 @@ routes|netstat|netstat -rn
 ifstat|netstat|netstat -in
 mount|mount|mount
 uptime|uptime|uptime
+# what the client parses into [memory] and sends as [swapinfo]
+memory|swapinfo|swapinfo -tm

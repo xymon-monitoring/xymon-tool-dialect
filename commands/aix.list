@@ -7,3 +7,5 @@ ports|netstat|netstat -an
 routes|netstat|netstat -rn
 mount|mount|mount
 uptime|uptime|uptime
+# memstat: native memory counters, proposed for xymon (#1090/#1066); not a xymon section yet
+memstat|vmstat|vmstat -v
