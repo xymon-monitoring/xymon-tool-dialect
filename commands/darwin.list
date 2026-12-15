@@ -11,3 +11,5 @@ uptime|uptime|uptime
 ncpu|sysctl|sysctl -n hw.ncpu
 # what the client sends in [meminfo] and the server parses
 memory|vm_stat|vm_stat
+# memstat: native memory counters, proposed for xymon (#1090/#1091); not a xymon section yet
+memstat|sysctl|sysctl kern.memorystatus_vm_pressure_level
