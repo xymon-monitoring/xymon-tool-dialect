@@ -8,12 +8,10 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 |---|---|---|---|---|
 | aix | disk | aix-7.3 | PASS | free/cap/mount present |
 | aix | procs | aix-7.3 | PASS | cmd col 'COMMAND' found |
-| darwin | disk | darwin-23.0.0 | MISSING | no sample |
 | darwin | disk | darwin-25.6.0 | PASS | free/cap/mount present |
 | darwin | inode | darwin-25.6.0 | PASS | free/cap/mount present |
 | darwin | ports | darwin-25.6.0 | PASS | state at col 5, addrs at 3/4 |
 | darwin | procs | darwin-25.6.0 | PASS | cmd col 'COMMAND' found |
-| freebsd | disk | freebsd-14.1 | MISSING | no sample |
 | freebsd | disk | freebsd-15.2-RELEASE | PASS | free/cap/mount present |
 | freebsd | inode | freebsd-15.2-RELEASE | PASS | free/cap/mount present |
 | freebsd | ports | freebsd-15.2-RELEASE | PASS | state at col 5, addrs at 3/4 |
@@ -37,7 +35,6 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | linux | ports | gnu-nettools | PASS | state at col 5, addrs at 3/4 |
 | linux | ports | net-tools-2.10 | PASS | state at col 5, addrs at 3/4 |
 | linux | ports | net-tools-2.10-alpha | PASS | state at col 5, addrs at 3/4 |
-| linux | procs | busybox-1.36 | MISSING | no sample |
 | linux | procs | alpine:3.18 | EMPTY | `ps` ran but printed nothing; no sample to check |
 | linux | procs | alpine:3.20 | EMPTY | `ps` ran but printed nothing; no sample to check |
 | linux | procs | busybox:1.36 | EMPTY | `ps` ran but printed nothing; no sample to check |

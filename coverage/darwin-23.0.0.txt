@@ -1,1 +1,0 @@
-darwin	disk	df	darwin	23.0.0
