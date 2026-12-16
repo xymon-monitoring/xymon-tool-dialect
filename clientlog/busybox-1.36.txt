@@ -1,15 +1,33 @@
 [date]
-Tue Dec 15 13:31:13 UTC 2026
+Wed Dec 16 22:55:11 UTC 2026
 [uname]
-Linux c70652ddbd70 7.0.0-1020-azure x86_64
+Linux 2df2be60992f 7.0.0-1020-azure x86_64
 [osversion]
 [uptime]
- 13:31:13 up 1 min,  0 users,  load average: 0.35, 0.19, 0.07
+ 22:55:11 up 0 min,  0 users,  load average: 0.28, 0.06, 0.02
 [who]
 [df]
-Disk collection failed: df exited 1 with no output
+Filesystem 1024-blocks Used Available Capacity Mounted on
+tmpfs                    65536         0     65536   0% /dev
+shm                      65536         0     65536   0% /dev/shm
+/dev/root            151361008  60288888  91055736  40% /w
+tmpfs                        4         0         4   0% /proc/acpi
+tmpfs                    65536         0     65536   0% /proc/interrupts
+tmpfs                    65536         0     65536   0% /proc/kcore
+tmpfs                    65536         0     65536   0% /proc/keys
+tmpfs                    65536         0     65536   0% /proc/latency_stats
+tmpfs                    65536         0     65536   0% /proc/timer_list
 [inode]
-Inode collection failed: df exited 1 with no output
+Filesystem Inodes Used Available Capacity Mounted on
+tmpfs                  2045702        16   2045686   0% /dev
+shm                    2045702         1   2045701   0% /dev/shm
+/dev/root             18690560   1036182  17654378   6% /w
+tmpfs                        1         1         0 100% /proc/acpi
+tmpfs                  2045702        16   2045686   0% /proc/interrupts
+tmpfs                  2045702        16   2045686   0% /proc/kcore
+tmpfs                  2045702        16   2045686   0% /proc/keys
+tmpfs                  2045702        16   2045686   0% /proc/latency_stats
+tmpfs                  2045702        16   2045686   0% /proc/timer_list
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
@@ -38,7 +56,7 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16366632      591196    14960212       45844      815224    15443060
+Mem:       16365616      601404    14967156       44224      797056    15434064
 Swap:       3145724           0     3145724
 [ifconfig]
 [route]
@@ -55,6 +73,12 @@ Proto Recv-Q Send-Q Local Address                                       Foreign 
 Personalities : 
 unused devices: <none>
 [ps]
+PID   USER     TIME  CMD
+    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) is what the Linux client runs for     # ports/routes/ifstat, but modern glibc distros no longer ship it;     # install it on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+  235 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
+  246 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
+  334 root      0:00 ps ww
+  335 root      0:00 sed -e 1s/COMMAND/CMD/
 [dpkg]
 [vmstat]
 sh: vmstat: not found
