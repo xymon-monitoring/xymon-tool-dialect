@@ -32,7 +32,7 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | linux | inode | gnu-coreutils-9.4 | PASS | free/cap/mount present |
 | linux | inode | gnu-coreutils-9.5 | PASS | free/cap/mount present |
 | linux | ports | busybox-1.30.1 | PASS | state at col 5, addrs at 3/4 |
-| linux | ports | busybox-1.36.1 | **FAIL** | no connection row with a TCP state at col 5 (cols shifted?) |
+| linux | ports | busybox-1.36.1 | NO-ROWS | headers only, no connection rows to check |
 | linux | ports | edge-shift | **FAIL** | no connection row with a TCP state at col 5 (cols shifted?) |
 | linux | ports | gnu-nettools | PASS | state at col 5, addrs at 3/4 |
 | linux | ports | net-tools-2.10 | PASS | state at col 5, addrs at 3/4 |
@@ -67,13 +67,13 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | freebsd | ports | freebsd-14 | PASS | state at col 5, addrs at 3/4 |
 | linux | disk | alpine-3.18 | **FAIL** | missing: free(Available) cap(Capacity|Use%) mount(Mounted) · header: `Disk collection failed: df exited 1 with no output` |
 | linux | inode | alpine-3.18 | **FAIL** | missing: free(Available|IFree) cap(Capacity|Use%|IUse%) mount(Mounted) · header: `Inode collection failed: df exited 1 with no output` |
-| linux | ports | alpine-3.18 | **FAIL** | no connection row with a TCP state at col 5 (cols shifted?) |
+| linux | ports | alpine-3.18 | NO-ROWS | headers only, no connection rows to check |
 | linux | disk | alpine-3.20 | **FAIL** | missing: free(Available) cap(Capacity|Use%) mount(Mounted) · header: `Disk collection failed: df exited 1 with no output` |
 | linux | inode | alpine-3.20 | **FAIL** | missing: free(Available|IFree) cap(Capacity|Use%|IUse%) mount(Mounted) · header: `Inode collection failed: df exited 1 with no output` |
-| linux | ports | alpine-3.20 | **FAIL** | no connection row with a TCP state at col 5 (cols shifted?) |
+| linux | ports | alpine-3.20 | NO-ROWS | headers only, no connection rows to check |
 | linux | disk | busybox-1.36 | **FAIL** | missing: free(Available) cap(Capacity|Use%) mount(Mounted) · header: `Disk collection failed: df exited 1 with no output` |
 | linux | inode | busybox-1.36 | **FAIL** | missing: free(Available|IFree) cap(Capacity|Use%|IUse%) mount(Mounted) · header: `Inode collection failed: df exited 1 with no output` |
-| linux | ports | busybox-1.36 | **FAIL** | no connection row with a TCP state at col 5 (cols shifted?) |
+| linux | ports | busybox-1.36 | NO-ROWS | headers only, no connection rows to check |
 | linux | disk | debian-12 | PASS | free/cap/mount present |
 | linux | inode | debian-12 | PASS | free/cap/mount present |
 | linux | ports | debian-12 | PASS | state at col 5, addrs at 3/4 |

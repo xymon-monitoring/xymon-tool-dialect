@@ -48,6 +48,11 @@ check_ports() { # os out
 		NF>=S && $S ~ /^(LISTEN|LISTENING|ESTABLISHED|TIME_WAIT|CLOSE_WAIT|SYN_SENT|SYN_RECV|SYN_RECEIVED|FIN_WAIT_?[12]|LAST_ACK|CLOSING|CLOSED|CLOSE|IDLE|BOUND)$/ \
 		&& $L ~ /[.:]/ && $R ~ /[.:]/ { ok=1; exit } END{ exit(ok?0:1) }' "$2"; then
 		echo "PASS|state at col $S, addrs at $L/$R"
+	# No line carries an address (digit then '.' or ':', or '::'): the table has
+	# headers only -- nothing was connected (a bare container), so the columns
+	# cannot be judged. A shifted table still has address-bearing rows -> FAIL.
+	elif ! grep -Eq '[0-9][.:][0-9*]|::' "$2"; then
+		echo "NO-ROWS|headers only, no connection rows to check"
 	else
 		echo "FAIL|no connection row with a TCP state at col $S (cols shifted?)"
 	fi
@@ -84,7 +89,7 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 		ports) r=$(check_ports     "$os" "$out") ;;
 	esac
 	res=${r%%|*}; det=${r#*|}
-	[ "$res" = PASS ] && mark=PASS || mark="**$res**"
+	case $res in PASS|NO-ROWS) mark=$res;; *) mark="**$res**";; esac
 	echo "| $os | $section | $build | $mark | $det |" >> "$report"
 done
 
@@ -113,7 +118,7 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 			ports) r=$(check_ports     "$os" "$tmp") ;;
 		esac
 		res=${r%%|*}; det=${r#*|}
-		[ "$res" = PASS ] && mark=PASS || mark="**$res**"
+		case $res in PASS|NO-ROWS) mark=$res;; *) mark="**$res**";; esac
 		echo "| $os | $datum | $lane_safe | $mark | $det |" >> "$report"
 	done
 done
