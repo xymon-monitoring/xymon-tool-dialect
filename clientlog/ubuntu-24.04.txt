@@ -1,23 +1,23 @@
 [date]
-Tue Dec 15 13:31:16 UTC 2026
+Wed Dec 16 22:55:18 UTC 2026
 [uname]
-Linux 1c1e4150a646 7.0.0-1020-azure x86_64
+Linux 6582a317b0b1 7.0.0-1020-azure x86_64
 [osversion]
 Debian trixie/sid
 [uptime]
- 13:31:16 up 1 min,  0 user,  load average: 0.70, 0.32, 0.12
+ 22:55:18 up 0 min,  0 user,  load average: 0.65, 0.15, 0.05
 [who]
 [df]
 Filesystem     1024-blocks     Used Available Capacity Mounted on
 tmpfs                65536        0     65536       0% /dev
 shm                  65536        0     65536       0% /dev/shm
-/dev/root        151361008 60538972  90805652      41% /w
+/dev/root        151361008 60455872  90888752      40% /w
 tmpfs                    4        0         4       0% /proc/acpi
 [inode]
 Filesystem       Inodes   IUsed    IFree IUse% Mounted on
 tmpfs           2045829      16  2045813    1% /dev
 shm             2045829       1  2045828    1% /dev/shm
-/dev/root      18690560 1039901 17650659    6% /w
+/dev/root      18690560 1039656 17650904    6% /w
 tmpfs                 1       1        0  100% /proc/acpi
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/work,nouserxattr)
@@ -47,15 +47,15 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
                total        used        free      shared  buff/cache   available
-Mem:        16366632     1066684    14517844       44272     1121416    15299948
+Mem:        16366632     1048516    14665696       45836      989640    15318116
 Swap:        3145724           0     3145724
 [ifconfig]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether 22:9b:41:68:06:97  txqueuelen 0  (Ethernet)
-        RX packets 4142  bytes 35314582 (35.3 MB)
+        ether 16:a5:33:d3:6a:94  txqueuelen 0  (Ethernet)
+        RX packets 9135  bytes 35648859 (35.6 MB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 3151  bytes 212535 (212.5 KB)
+        TX packets 5257  bytes 351531 (351.5 KB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
@@ -75,12 +75,12 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 [netstat]
 Ip:
     Forwarding: 1
-    4130 total packets received
+    9123 total packets received
     0 forwarded
     0 incoming packets discarded
-    4130 incoming packets delivered
-    3147 requests sent out
-    OutTransmits: 3147
+    9123 incoming packets delivered
+    5253 requests sent out
+    OutTransmits: 5253
 Icmp:
     0 ICMP messages received
     0 input ICMP message failed
@@ -94,8 +94,8 @@ Tcp:
     0 failed connection attempts
     0 connection resets received
     0 connections established
-    4127 segments received
-    3145 segments sent out
+    9120 segments received
+    5251 segments sent out
     0 segments retransmitted
     0 bad segments received
     0 resets sent
@@ -109,31 +109,30 @@ Udp:
 UdpLite:
 TcpExt:
     3 TCP sockets finished time wait in fast timer
-    125 packet headers predicted
+    1 delayed acks sent
+    484 packet headers predicted
     4 acknowledgments not containing data payload received
-    1 predicted acknowledgments
-    TCPBacklogCoalesce: 7
-    TCPRcvCoalesce: 565
+    4 predicted acknowledgments
     TCPOrigDataSent: 13
     TCPDelivered: 16
 IpExt:
-    InOctets: 35255678
-    OutOctets: 168309
-    InNoECTPkts: 24560
+    InOctets: 35520053
+    OutOctets: 277821
+    InNoECTPkts: 24596
 MPTcpExt:
 [ports]
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State      
-tcp        0      0 172.17.0.2:37146        91.189.91.82:80         TIME_WAIT  
-tcp        0      0 172.17.0.2:41436        185.125.190.81:80       TIME_WAIT  
-tcp        0      0 172.17.0.2:52330        91.189.90.13:80         TIME_WAIT  
+tcp        0      0 172.17.0.2:41582        91.189.90.11:80         TIME_WAIT  
+tcp        0      0 172.17.0.2:50254        185.125.190.81:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:37050        91.189.91.81:80         TIME_WAIT  
 [ifstat]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether 22:9b:41:68:06:97  txqueuelen 0  (Ethernet)
-        RX packets 4142  bytes 35314582 (35.3 MB)
+        ether 16:a5:33:d3:6a:94  txqueuelen 0  (Ethernet)
+        RX packets 9135  bytes 35648859 (35.6 MB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 3151  bytes 212535 (212.5 KB)
+        TX packets 5257  bytes 351531 (351.5 KB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
@@ -150,16 +149,16 @@ Personalities :
 unused devices: <none>
 [ps]
     PID    PPID USER      STARTED S PRI %CPU         TIME %MEM        RSZ        VSZ CMD
-      1       0 root     13:31:11 S  19  0.4     00:00:00  0.0       1964       2812 sh -c      # net-tools (netstat, ifconfig) is what the Linux client runs for     # ports/routes/ifstat, but modern glibc distros no longer ship it;     # install it on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
-    341       1 root     13:31:15 S  19  0.0     00:00:00  0.0       1880       2812 /bin/sh tools/clientlog.sh
-    352     341 root     13:31:15 S  19  0.0     00:00:00  0.0       1920       2812  \_ sh /w/xymon-client/xymonclient-linux.sh
-    382     352 root     13:31:15 R  19  0.0     00:00:00  0.0       4188       7904      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
+      1       0 root     22:55:13 S  19  0.2     00:00:00  0.0       1968       2808 sh -c      # net-tools (netstat, ifconfig) is what the Linux client runs for     # ports/routes/ifstat, but modern glibc distros no longer ship it;     # install it on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+    337       1 root     22:55:17 S  19  0.0     00:00:00  0.0       1824       2808 /bin/sh tools/clientlog.sh
+    348     337 root     22:55:17 S  19  0.0     00:00:00  0.0       2056       2808  \_ sh /w/xymon-client/xymonclient-linux.sh
+    378     348 root     22:55:17 R  19  0.0     00:00:00  0.0       4084       7900      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
 [dpkg]
 ii apt 2.8.4ubuntu0.1
 ii base-files 13ubuntu10.5
 ii base-passwd 3.6.3build1
 ii bash 5.2.21-2ubuntu4
-ii bsdutils 1:2.39.3-9ubuntu6.6
+ii bsdutils 1:2.39.3-9ubuntu6.7
 ii coreutils 9.4-3ubuntu6.3
 ii dash 0.5.12-6ubuntu5
 ii debconf 1.5.86ubuntu1
@@ -168,8 +167,8 @@ ii diffutils 1:3.10-1ubuntu0.1
 ii dpkg 1.22.6ubuntu6.6
 ii e2fsprogs 1.47.0-2.4~exp1ubuntu4.1
 ii findutils 4.9.0-5build1
-ii gcc-14-base:amd64 14.2.0-4ubuntu2~24.04.1
-ii gpgv 2.4.4-2ubuntu17.6
+ii gcc-14-base:amd64 14.2.0-4ubuntu2~24.04.2
+ii gpgv 2.4.4-2ubuntu17.7
 ii grep 3.11-4build1
 ii gzip 1.12-1ubuntu3.2
 ii hostname 3.23+nmu2ubuntu2
@@ -180,10 +179,10 @@ ii libassuan0:amd64 2.5.6-1build1
 ii libattr1:amd64 1:2.5.2-1ubuntu0.1
 ii libaudit-common 1:3.1.2-2.1ubuntu0.1
 ii libaudit1:amd64 1:3.1.2-2.1ubuntu0.1
-ii libblkid1:amd64 2.39.3-9ubuntu6.6
+ii libblkid1:amd64 2.39.3-9ubuntu6.7
 ii libbz2-1.0:amd64 1.0.8-5.1ubuntu0.1
-ii libc-bin 2.39-0ubuntu8.12
-ii libc6:amd64 2.39-0ubuntu8.12
+ii libc-bin 2.39-0ubuntu8.13
+ii libc6:amd64 2.39-0ubuntu8.13
 ii libcap-ng0:amd64 0.8.4-2build2
 ii libcap2:amd64 1:2.66-5ubuntu2.4
 ii libcom-err2:amd64 1.47.0-2.4~exp1ubuntu4.1
@@ -192,7 +191,7 @@ ii libdb5.3t64:amd64 5.3.28+dfsg2-7
 ii libdebconfclient0:amd64 0.271ubuntu3
 ii libext2fs2t64:amd64 1.47.0-2.4~exp1ubuntu4.1
 ii libffi8:amd64 3.4.6-1build1
-ii libgcc-s1:amd64 14.2.0-4ubuntu2~24.04.1
+ii libgcc-s1:amd64 14.2.0-4ubuntu2~24.04.2
 ii libgcrypt20:amd64 1.10.3-2ubuntu0.2
 ii libgmp10:amd64 2:6.3.0+dfsg-2ubuntu6.1
 ii libgnutls30t64:amd64 3.8.3-1.1ubuntu3.6
@@ -202,7 +201,7 @@ ii libidn2-0:amd64 2.3.7-2build1.1
 ii liblz4-1:amd64 1.9.4-1build1.1
 ii liblzma5:amd64 5.6.1+really5.4.5-1ubuntu0.4
 ii libmd0:amd64 1.1.0-2build1.1
-ii libmount1:amd64 2.39.3-9ubuntu6.6
+ii libmount1:amd64 2.39.3-9ubuntu6.7
 ii libncursesw6:amd64 6.4+20240113-1ubuntu2.2
 ii libnettle8t64:amd64 3.9.1-2.2build1.1
 ii libnpth0t64:amd64 1.6-3.1build1
@@ -218,22 +217,22 @@ ii libselinux1:amd64 3.5-2ubuntu2.1
 ii libsemanage-common 3.5-1build5
 ii libsemanage2:amd64 3.5-1build5
 ii libsepol2:amd64 3.5-2build1
-ii libsmartcols1:amd64 2.39.3-9ubuntu6.6
+ii libsmartcols1:amd64 2.39.3-9ubuntu6.7
 ii libss2:amd64 1.47.0-2.4~exp1ubuntu4.1
-ii libssl3t64:amd64 3.0.13-0ubuntu3.16
-ii libstdc++6:amd64 14.2.0-4ubuntu2~24.04.1
+ii libssl3t64:amd64 3.0.13-0ubuntu3.18
+ii libstdc++6:amd64 14.2.0-4ubuntu2~24.04.2
 ii libsystemd0:amd64 255.4-1ubuntu8.19
 ii libtasn1-6:amd64 4.19.0-3ubuntu0.24.04.2
 ii libtinfo6:amd64 6.4+20240113-1ubuntu2.2
 ii libudev1:amd64 255.4-1ubuntu8.19
 ii libunistring5:amd64 1.1-2build1.1
-ii libuuid1:amd64 2.39.3-9ubuntu6.6
+ii libuuid1:amd64 2.39.3-9ubuntu6.7
 ii libxxhash0:amd64 0.8.2-2build1
-ii libzstd1:amd64 1.5.5+dfsg2-2build1.1
+ii libzstd1:amd64 1.5.5+dfsg2-2ubuntu0.1
 ii login 1:4.13+dfsg1-4ubuntu3.2
 ii logsave 1.47.0-2.4~exp1ubuntu4.1
 ii mawk 1.3.4.20240123-1build1
-ii mount 2.39.3-9ubuntu6.6
+ii mount 2.39.3-9ubuntu6.7
 ii ncurses-base 6.4+20240113-1ubuntu2.2
 ii ncurses-bin 6.4+20240113-1ubuntu2.2
 ii net-tools 2.10-0.1ubuntu4.4
@@ -243,8 +242,8 @@ ii procps 2:4.0.4-4ubuntu3.3
 ii sed 4.9-2ubuntu0.24.04.1
 ii sensible-utils 0.0.22
 ii sysvinit-utils 3.08-6ubuntu3
-ii tar 1.35+dfsg-3ubuntu0.4
+ii tar 1.35+dfsg-3ubuntu0.5
 ii ubuntu-keyring 2023.11.28.1
 ii unminimize 0.2.1
-ii util-linux 2.39.3-9ubuntu6.6
+ii util-linux 2.39.3-9ubuntu6.7
 ii zlib1g:amd64 1:1.3.dfsg-3.1ubuntu2.3
