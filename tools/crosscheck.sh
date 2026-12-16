@@ -65,7 +65,7 @@ check_ports() { # os out
 } > "$report"
 
 cat "$ROOT"/coverage/*.txt 2>/dev/null \
-| awk -F"$TAB" -v OFS="$TAB" '$2 ~ /^(disk|inode|procs|ports)$/ && $4 != "absent" { print $1, $2, $3, $4"-"$5 }' | sort -u \
+| awk -F"$TAB" -v OFS="$TAB" '$2 ~ /^(disk|inode|procs|ports)$/ && $4 != "absent" && $4 != "empty" { print $1, $2, $3, $4"-"$5 }' | sort -u \
 | while IFS="$TAB" read -r os section tool build; do
 	out="$ROOT/samples/$section/$tool/$build/out.txt"
 	if [ ! -f "$out" ]; then

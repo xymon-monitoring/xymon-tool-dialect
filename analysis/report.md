@@ -38,7 +38,6 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | linux | ports | net-tools-2.10 | PASS | state at col 5, addrs at 3/4 |
 | linux | ports | net-tools-2.10-alpha | PASS | state at col 5, addrs at 3/4 |
 | linux | procs | busybox-1.36 | MISSING | no sample |
-| linux | procs | empty-- | MISSING | no sample |
 | linux | procs | procps-3.3.17 | PASS | cmd col 'CMD' found |
 | linux | procs | procps-4.0.4 | PASS | cmd col 'CMD' found |
 | netbsd | disk | netbsd-11.1 | PASS | free/cap/mount present |
@@ -50,7 +49,6 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | openbsd | ports | openbsd-8.0 | PASS | state at col 5, addrs at 3/4 |
 | openbsd | procs | openbsd-8.0 | PASS | cmd col 'COMMAND' found |
 | sunos | disk | sunos-5.11 | PASS | free/cap/mount present |
-| sunos | inode | empty-- | MISSING | no sample |
 | sunos | ports | sunos-5.11 | PASS | state at col 6, addrs at 0/1 |
 | sunos | procs | sunos-5.11 | PASS | alt cmd col 'COMMAND' found |
 
