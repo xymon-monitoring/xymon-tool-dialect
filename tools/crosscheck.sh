@@ -65,8 +65,14 @@ check_ports() { # os out
 } > "$report"
 
 cat "$ROOT"/coverage/*.txt 2>/dev/null \
-| awk -F"$TAB" -v OFS="$TAB" '$2 ~ /^(disk|inode|procs|ports)$/ && $4 != "absent" && $4 != "empty" { print $1, $2, $3, $4"-"$5 }' | sort -u \
+| awk -F"$TAB" -v OFS="$TAB" '$2 ~ /^(disk|inode|procs|ports)$/ && $4 != "absent" {
+	# an "empty" row has no build (the tool ran, printed nothing, nothing was
+	# stored): key it by its lane so each such lane gets its own EMPTY row
+	print $1, $2, $3, ($4 == "empty" ? "empty:" $6 : $4 "-" $5) }' | sort -u \
 | while IFS="$TAB" read -r os section tool build; do
+	case "$build" in empty:*)
+		echo "| $os | $section | ${build#empty:} | EMPTY | \`$tool\` ran but printed nothing; no sample to check |" >> "$report"; continue;;
+	esac
 	out="$ROOT/samples/$section/$tool/$build/out.txt"
 	if [ ! -f "$out" ]; then
 		echo "| $os | $section | $build | MISSING | no sample |" >> "$report"; continue
