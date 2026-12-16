@@ -74,6 +74,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: samples-macos, path: _out/macos.tgz, if-no-files-found: ignore }
 
+  # BSD VM lanes carry no version in their LANE name: vmactions boots its current
+  # default release, so a pinned name goes stale (freebsd-14 ran 15.2). The real
+  # version is in each sample's build key (impl-version, from uname).
   # FreeBSD: run capture inside a VM; vmactions rsyncs the workspace back to the
   # host, so the keep-new/upload steps below see the samples it wrote.
   capture-freebsd:
@@ -85,7 +88,7 @@ jobs:
         with:
           usesh: true
           # load ZFS so the ARC counters exist (kstat.zfs.misc.arcstats); no pool needed
-          run: kldload -n zfs; LANE="freebsd-14" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
+          run: kldload -n zfs; LANE="freebsd" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
       - name: keep only new/changed samples
         run: |
           mkdir -p _out
@@ -103,7 +106,7 @@ jobs:
         uses: vmactions/openbsd-vm@v1
         with:
           usesh: true
-          run: LANE="openbsd-7" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
+          run: LANE="openbsd" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
       - name: keep only new/changed samples
         run: |
           mkdir -p _out
@@ -121,7 +124,7 @@ jobs:
         uses: vmactions/netbsd-vm@v1
         with:
           usesh: true
-          run: LANE="netbsd-10" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
+          run: LANE="netbsd" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
       - name: keep only new/changed samples
         run: |
           mkdir -p _out
