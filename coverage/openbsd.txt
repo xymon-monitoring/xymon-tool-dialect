@@ -1,0 +1,11 @@
+openbsd	disk	df	openbsd	8.0	openbsd
+openbsd	inode	df	openbsd	8.0	openbsd
+openbsd	procs	ps	openbsd	8.0	openbsd
+openbsd	ifstat	ifconfig	openbsd	8.0	openbsd
+openbsd	routes	netstat	openbsd	8.0	openbsd
+openbsd	memory	vmstat	openbsd	8.0	openbsd
+openbsd	ports	netstat	openbsd	8.0	openbsd
+openbsd	mount	mount	openbsd	8.0	openbsd
+openbsd	uptime	uptime	openbsd	8.0	openbsd
+openbsd	ncpu	sysctl	openbsd	8.0	openbsd
+openbsd	memstat	vmstat	openbsd	8.0	openbsd
