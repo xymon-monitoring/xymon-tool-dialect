@@ -91,3 +91,8 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | openbsd | ports | openbsd | PASS | state at col 5, addrs at 3/4 |
 | sunos | disk | solaris-11.4 | PASS | free/cap/mount present |
 | sunos | ports | solaris-11.4 | PASS | state at col 6, addrs at 0/1 |
+
+## stage 1 vs 2 — did the client send the tool's true output? (same lane, same run)
+
+| os | section | lane | result | detail |
+|---|---|---|---|---|
