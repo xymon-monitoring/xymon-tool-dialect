@@ -24,7 +24,7 @@ oskey() { case "$1" in hpux) echo hp-ux;; solaris) echo sunos;;
 	aix|freebsd|netbsd|openbsd|darwin|linux) echo "$1";; *) echo "";; esac; }
 
 # --- expected: column family (disk, inode): freehdr capahdr mnthdr ---
-gen_cols() { # reportfn outfile
+gen_cols() { # reportfn outfile free,cap,mount-arg-positions (1-based, after timestr)
 	{ echo "# generated from xymon $sha: $1() calls in xymond/client/*.c"
 	  echo "# match = whole-token, case-insensitive, exact-length (lib/misc.c columnmatch); '|'=alternatives"
 	  echo "# os${TAB}free${TAB}capacity${TAB}mount"
@@ -37,7 +37,7 @@ gen_cols() { # reportfn outfile
 		# BusyBox df -i's "Available"/"Capacity" (#1059) -- and the column then
 		# lists both, joined with '|'. Comment lines naming the function carry
 		# no "timestr," and are skipped.
-		r=$(awk -v fn="$1" '
+		r=$(awk -v fn="$1" -v pos="$3" '
 			{ s = $0
 			  while (match(s, /\*?[A-Za-z_][A-Za-z0-9_]*[ \t]*=[ \t]*"[^"]*"/)) {
 				a = substr(s, RSTART, RLENGTH); s = substr(s, RSTART + RLENGTH)
@@ -46,8 +46,9 @@ gen_cols() { # reportfn outfile
 				var[nm] = vv } }
 			index($0, fn "(") && index($0, "timestr,") {
 				line = $0; sub(/.*timestr,[ \t]*/, "", line)
-				if (split(line, p, /[ \t]*,[ \t]*/) >= 3) {
-					resolve(p[1], 1); resolve(p[2], 2); resolve(p[3], 3) } }
+				split(pos, ix, ",")
+				if (split(line, p, /[ \t]*,[ \t]*/) > ix[3]) {
+					resolve(p[ix[1]], 1); resolve(p[ix[2]], 2); resolve(p[ix[3]], 3) } }
 			function resolve(tok, col,   v, k, alt, i) {
 				if (tok ~ /^".*"$/) { v = tok; sub(/^"/, "", v); sub(/"$/, "", v) }
 				else if (tok in var) v = var[tok]
@@ -63,8 +64,9 @@ gen_cols() { # reportfn outfile
 		[ -n "$r" ] && printf '%s%s%s\n' "$os" "$TAB" "$r" >> "$2"
 	done
 }
-gen_cols unix_disk_report  "$ROOT/analysis/expected/df.tsv"
-gen_cols unix_inode_report "$ROOT/analysis/expected/inode.tsv"
+gen_cols unix_disk_report  "$ROOT/analysis/expected/df.tsv"    1,2,3
+# unix_inode_report takes (free, used, capacity, mount) since after xymon 441ec4e; "used" is not checked
+gen_cols unix_inode_report "$ROOT/analysis/expected/inode.tsv" 1,3,4
 
 # --- expected: ps cmdhdr + altcmdhdr (alt may be NULL) ---
 { echo "# generated from xymon $sha: unix_procs_report() calls in xymond/client/*.c"

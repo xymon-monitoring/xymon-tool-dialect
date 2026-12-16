@@ -1,11 +1,11 @@
-# generated from xymon 441ec4ee18893413f0b6bb8099370c5c3b92824a: unix_disk_report() calls in xymond/client/*.c
+# generated from xymon dc22fa91a0ec2f99df385179962ba788b4e73fa7: unix_disk_report() calls in xymond/client/*.c
 # match = whole-token, case-insensitive, exact-length (lib/misc.c columnmatch); '|'=alternatives
 # os	free	capacity	mount
 aix	Free	%Used	Mounted
 darwin	Avail|Available	Capacity	Mounted
 freebsd	Avail	Capacity	Mounted
 hp-ux	Available	Capacity	Mounted
-linux	Available	Capacity	Mounted
+linux	Available	Capacity|Use%	Mounted
 netbsd	Available	Capacity	Mounted
 openbsd	Avail	Capacity	Mounted
-sunos	avail	capacity	Mounted
+sunos	avail|Available	capacity	Mounted
