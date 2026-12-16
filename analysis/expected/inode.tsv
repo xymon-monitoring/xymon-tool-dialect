@@ -1,11 +1,11 @@
-# generated from xymon 441ec4ee18893413f0b6bb8099370c5c3b92824a: unix_inode_report() calls in xymond/client/*.c
+# generated from xymon dc22fa91a0ec2f99df385179962ba788b4e73fa7: unix_inode_report() calls in xymond/client/*.c
 # match = whole-token, case-insensitive, exact-length (lib/misc.c columnmatch); '|'=alternatives
 # os	free	capacity	mount
 aix	avail|ifree	%iused	Mounted
 darwin	ifree	%iused	Mounted
 freebsd	ifree	%iused	Mounted
-hp-ux	ifree	%iused|iused%	Mounted
-linux	IFree	IUse%	Mounted
-netbsd	ifree	%iused	Mounted
+hp-ux	ifree	%iused|iused%|%iuse	Mounted
+linux	Available|IFree	Capacity|Use%|IUse%	Mounted
+netbsd	ifree|iAvail	%iused|%iCap	Mounted
 openbsd	ifree	%iused	Mounted
 sunos	ifree	%iused	Mounted

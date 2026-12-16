@@ -48,6 +48,11 @@ check_ports() { # os out
 		NF>=S && $S ~ /^(LISTEN|LISTENING|ESTABLISHED|TIME_WAIT|CLOSE_WAIT|SYN_SENT|SYN_RECV|SYN_RECEIVED|FIN_WAIT_?[12]|LAST_ACK|CLOSING|CLOSED|CLOSE|IDLE|BOUND)$/ \
 		&& $L ~ /[.:]/ && $R ~ /[.:]/ { ok=1; exit } END{ exit(ok?0:1) }' "$2"; then
 		echo "PASS|state at col $S, addrs at $L/$R"
+	# No line carries an address (digit then '.' or ':', or '::'): the table has
+	# headers only -- nothing was connected (a bare container), so the columns
+	# cannot be judged. A shifted table still has address-bearing rows -> FAIL.
+	elif ! grep -Eq '[0-9][.:][0-9*]|::' "$2"; then
+		echo "NO-ROWS|headers only, no connection rows to check"
 	else
 		echo "FAIL|no connection row with a TCP state at col $S (cols shifted?)"
 	fi
@@ -65,8 +70,14 @@ check_ports() { # os out
 } > "$report"
 
 cat "$ROOT"/coverage/*.txt 2>/dev/null \
-| awk -F"$TAB" -v OFS="$TAB" '$2 ~ /^(disk|inode|procs|ports)$/ && $4 != "absent" { print $1, $2, $3, $4"-"$5 }' | sort -u \
+| awk -F"$TAB" -v OFS="$TAB" '$2 ~ /^(disk|inode|procs|ports)$/ && $4 != "absent" {
+	# an "empty" row has no build (the tool ran, printed nothing, nothing was
+	# stored): key it by its lane so each such lane gets its own EMPTY row
+	print $1, $2, $3, ($4 == "empty" ? "empty:" $6 : $4 "-" $5) }' | sort -u \
 | while IFS="$TAB" read -r os section tool build; do
+	case "$build" in empty:*)
+		echo "| $os | $section | ${build#empty:} | EMPTY | \`$tool\` ran but printed nothing; no sample to check |" >> "$report"; continue;;
+	esac
 	out="$ROOT/samples/$section/$tool/$build/out.txt"
 	if [ ! -f "$out" ]; then
 		echo "| $os | $section | $build | MISSING | no sample |" >> "$report"; continue
@@ -78,7 +89,7 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 		ports) r=$(check_ports     "$os" "$out") ;;
 	esac
 	res=${r%%|*}; det=${r#*|}
-	[ "$res" = PASS ] && mark=PASS || mark="**$res**"
+	case $res in PASS|NO-ROWS) mark=$res;; *) mark="**$res**";; esac
 	echo "| $os | $section | $build | $mark | $det |" >> "$report"
 done
 
@@ -107,7 +118,7 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 			ports) r=$(check_ports     "$os" "$tmp") ;;
 		esac
 		res=${r%%|*}; det=${r#*|}
-		[ "$res" = PASS ] && mark=PASS || mark="**$res**"
+		case $res in PASS|NO-ROWS) mark=$res;; *) mark="**$res**";; esac
 		echo "| $os | $datum | $lane_safe | $mark | $det |" >> "$report"
 	done
 done

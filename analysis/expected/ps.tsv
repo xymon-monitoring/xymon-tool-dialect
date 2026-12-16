@@ -1,4 +1,4 @@
-# generated from xymon 441ec4ee18893413f0b6bb8099370c5c3b92824a: unix_procs_report() calls in xymond/client/*.c
+# generated from xymon dc22fa91a0ec2f99df385179962ba788b4e73fa7: unix_procs_report() calls in xymond/client/*.c
 # match = substring of cmdhdr in the ps header line, case-sensitive (xymond_client.c strstr)
 # os	cmdhdr	altcmdhdr   ('-' = none)
 aix	COMMAND	CMD
