@@ -174,9 +174,13 @@ jobs:
           br="capture/$(date -u +%Y%m%d-%H%M)"
           git checkout -b "$br"
           git add samples coverage clientlog
-          git commit -m "capture: new client-tool builds ($(date -u +%F))"
+          msg="capture: new client-tool builds ($(date -u +%F))"
+          git commit -m "$msg"
           git push -u origin "$br"
-          gh pr create --fill --base main --head "$br" \
-            || echo "PR not created (Actions may lack PR-create permission); branch pushed: $br"
+          # explicit title/body, not --fill: --fill diffs against origin/main,
+          # which a run on another branch has not fetched (checkout is depth 1).
+          gh pr create --base main --head "$br" --title "$msg" \
+            --body "Samples, coverage and clientlogs from run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (ref \`$GITHUB_REF_NAME\`)." \
+            || echo "PR not created (see the gh error above); branch pushed: $br"
         env:
           GH_TOKEN: ${{ github.token }}
