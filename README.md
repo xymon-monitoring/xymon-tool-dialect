@@ -20,6 +20,10 @@ xymon as a normal issue/PR — that is the only interaction, and it is manual.
 3. **Cross-check** (`tools/crosscheck.sh`): compare what the parser expects
    against the real captured signatures, write `analysis/report.md` — the
    disagreements are latent bugs / missing mapping rows.
+   It also compares, per lane and run, what the client sent (`clientlog/<lane>.txt`)
+   with the tool's own output taken right after it (`clientlog/<lane>.raw.txt`):
+   a **CHANGED** row is where the client did not send the tool's true output
+   (rows dropped, header rewritten).
 
 ## Key idea: one sample per build, not per run
 

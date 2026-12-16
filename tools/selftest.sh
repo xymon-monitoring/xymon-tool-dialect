@@ -27,4 +27,18 @@ ok  "first of two: Mounted (not 'on')"      "$H_gnu" "Mounted"
 no  "busybox has no Capacity column"        "$H_bb"  "Capacity"
 no  "empty alternative never matches"       "$H_gnu" "|"
 
-[ "$fail" = 0 ] && echo "PASS: colmatch matches the parser contract" || { echo "SELFTEST FAILED"; exit 1; }
+# clientcmp.sh: did the client send the tool's true output?
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+printf 'Filesystem 1024-blocks Used Available Capacity Mounted on\nsda 1 1 1 1%% /\ntmpfs 1 1 1 1%% /run\n' > "$T/raw"
+cp "$T/raw" "$T/same"
+printf 'Filesystem   1024-blocks Used Available Capacity Mounted on\nsda 1 1 1 1%% /\n' > "$T/drop"
+printf 'Filesystem 1K-blocks Used Available Use%% Mounted on\nsda 1 1 1 1%% /\ntmpfs 1 1 1 1%% /run\n' > "$T/hdr"
+cc() { # name client expected-prefix
+	r=$(sh "$HERE/clientcmp.sh" "$T/raw" "$T/$2")
+	case $r in "$3"*) echo "ok   $1";; *) echo "FAIL $1 (got: $r)"; fail=1;; esac
+}
+cc "client sends the tool output as is"     same "SAME|"
+cc "dropped row (spacing alone is not a change)" drop "CHANGED|dropped 2→1: /run"
+cc "rewritten header"                       hdr  "CHANGED|header:"
+
+[ "$fail" = 0 ] && echo "PASS: colmatch matches the parser contract; clientcmp sees client changes" || { echo "SELFTEST FAILED"; exit 1; }

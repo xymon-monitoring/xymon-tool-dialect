@@ -96,14 +96,14 @@ done
 # ---- STAGE 2: the clientlog -- what the client ACTUALLY emits (clientlog.sh ran
 # the real xymonclient-<os>.sh). Here a PASS means the client normalised the raw
 # output to what the server parses; a FAIL is a client-side collection bug. This
-# is where #1059 (row unwrap) and #1060 (BusyBox handling) become verifiable. ----
+# is where #1060 (BusyBox handling) becomes verifiable. ----
 { echo
   echo "## stage 2 — clientlog (the section the real client emits)"
   echo
   echo "| os | section | lane | result | detail |"
   echo "|---|---|---|---|---|"
 } >> "$report"
-tmp=$(mktemp)
+tmp=$(mktemp); cmp="$tmp.cmp"; : > "$cmp"
 cat "$ROOT"/coverage/*.txt 2>/dev/null \
 | awk -F"$TAB" '{ls=$6; gsub(/[\/: ]/,"-",ls); print $1 "\t" ls}' | sort -u \
 | while IFS="$TAB" read -r os lane_safe; do
@@ -120,8 +120,23 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 		res=${r%%|*}; det=${r#*|}
 		case $res in PASS|NO-ROWS) mark=$res;; *) mark="**$res**";; esac
 		echo "| $os | $datum | $lane_safe | $mark | $det |" >> "$report"
+		# stage 1 vs 2: the same lane's raw output, taken right after the client
+		raw="$ROOT/clientlog/$lane_safe.raw.txt"
+		[ "$datum" != ports ] && [ -f "$raw" ] || continue
+		awk -v s="[$datum]" '$0==s{f=1;next} f&&/^\[/{exit} f{print}' "$raw" > "$tmp.raw"
+		[ -s "$tmp.raw" ] || continue
+		r=$(sh "$ROOT/tools/clientcmp.sh" "$tmp.raw" "$tmp"); res=${r%%|*}; det=${r#*|}
+		[ "$res" = SAME ] && mark=SAME || mark="**$res**"
+		echo "| $os | $datum | $lane_safe | $mark | $det |" >> "$cmp"
 	done
 done
-rm -f "$tmp"
+{ echo
+  echo "## stage 1 vs 2 — did the client send the tool's true output? (same lane, same run)"
+  echo
+  echo "| os | section | lane | result | detail |"
+  echo "|---|---|---|---|---|"
+  cat "$cmp"
+} >> "$report"
+rm -f "$tmp" "$tmp".*
 
 cat "$report"
