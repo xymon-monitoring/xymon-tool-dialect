@@ -62,17 +62,17 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 |---|---|---|---|---|
 | darwin | disk | macos-latest | PASS | free/cap/mount present |
 | darwin | ports | macos-latest | PASS | state at col 5, addrs at 3/4 |
-| freebsd | disk | freebsd-14 | PASS | free/cap/mount present |
-| freebsd | inode | freebsd-14 | PASS | free/cap/mount present |
-| freebsd | ports | freebsd-14 | PASS | state at col 5, addrs at 3/4 |
-| linux | disk | alpine-3.18 | **FAIL** | missing: free(Available) cap(Capacity|Use%) mount(Mounted) · header: `Disk collection failed: df exited 1 with no output` |
-| linux | inode | alpine-3.18 | **FAIL** | missing: free(Available|IFree) cap(Capacity|Use%|IUse%) mount(Mounted) · header: `Inode collection failed: df exited 1 with no output` |
+| freebsd | disk | freebsd | PASS | free/cap/mount present |
+| freebsd | inode | freebsd | PASS | free/cap/mount present |
+| freebsd | ports | freebsd | PASS | state at col 5, addrs at 3/4 |
+| linux | disk | alpine-3.18 | PASS | free/cap/mount present |
+| linux | inode | alpine-3.18 | PASS | free/cap/mount present |
 | linux | ports | alpine-3.18 | NO-ROWS | headers only, no connection rows to check |
-| linux | disk | alpine-3.20 | **FAIL** | missing: free(Available) cap(Capacity|Use%) mount(Mounted) · header: `Disk collection failed: df exited 1 with no output` |
-| linux | inode | alpine-3.20 | **FAIL** | missing: free(Available|IFree) cap(Capacity|Use%|IUse%) mount(Mounted) · header: `Inode collection failed: df exited 1 with no output` |
+| linux | disk | alpine-3.20 | PASS | free/cap/mount present |
+| linux | inode | alpine-3.20 | PASS | free/cap/mount present |
 | linux | ports | alpine-3.20 | NO-ROWS | headers only, no connection rows to check |
-| linux | disk | busybox-1.36 | **FAIL** | missing: free(Available) cap(Capacity|Use%) mount(Mounted) · header: `Disk collection failed: df exited 1 with no output` |
-| linux | inode | busybox-1.36 | **FAIL** | missing: free(Available|IFree) cap(Capacity|Use%|IUse%) mount(Mounted) · header: `Inode collection failed: df exited 1 with no output` |
+| linux | disk | busybox-1.36 | PASS | free/cap/mount present |
+| linux | inode | busybox-1.36 | PASS | free/cap/mount present |
 | linux | ports | busybox-1.36 | NO-ROWS | headers only, no connection rows to check |
 | linux | disk | debian-12 | PASS | free/cap/mount present |
 | linux | inode | debian-12 | PASS | free/cap/mount present |
@@ -86,11 +86,11 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | linux | disk | ubuntu-24.04 | PASS | free/cap/mount present |
 | linux | inode | ubuntu-24.04 | PASS | free/cap/mount present |
 | linux | ports | ubuntu-24.04 | PASS | state at col 5, addrs at 3/4 |
-| netbsd | disk | netbsd-10 | PASS | free/cap/mount present |
-| netbsd | inode | netbsd-10 | PASS | free/cap/mount present |
-| netbsd | ports | netbsd-10 | PASS | state at col 5, addrs at 3/4 |
-| openbsd | disk | openbsd-7 | PASS | free/cap/mount present |
-| openbsd | inode | openbsd-7 | PASS | free/cap/mount present |
-| openbsd | ports | openbsd-7 | PASS | state at col 5, addrs at 3/4 |
+| netbsd | disk | netbsd | PASS | free/cap/mount present |
+| netbsd | inode | netbsd | PASS | free/cap/mount present |
+| netbsd | ports | netbsd | PASS | state at col 5, addrs at 3/4 |
+| openbsd | disk | openbsd | PASS | free/cap/mount present |
+| openbsd | inode | openbsd | PASS | free/cap/mount present |
+| openbsd | ports | openbsd | PASS | state at col 5, addrs at 3/4 |
 | sunos | disk | solaris-11.4 | PASS | free/cap/mount present |
 | sunos | ports | solaris-11.4 | PASS | state at col 6, addrs at 0/1 |
