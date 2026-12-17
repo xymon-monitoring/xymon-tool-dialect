@@ -138,7 +138,8 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 
 Each cell is level 1 / level 2. 1: ✅ the client sends the tool's output as is, ◐ trimmed
 (rows or header dropped, sorted), ❌ computed or rewritten on the client. 2: ✅ the
-server gets its metrics, ❌ it cannot. · not measured · n/a no such data (APFS, ZFS)
+server gets its metrics, ❌ it cannot (both from the real xymond_client, fed each clientlog).
+· not measured (no data rows: e.g. no socket in a bare container) · n/a no such data (APFS, ZFS)
 · ? the evidence in analysis/level1.tsv is gone from the client: re-read it.
 Several lanes of one OS: the worst wins. Server verdicts: xymond_client at dc22fa91a0ec2f99df385179962ba788b4e73fa7 on the committed clientlogs
 
@@ -166,7 +167,7 @@ Generated from the matrix above, against the xymon commit in XYMON_SHA.
 |---|---|---|---|
 | AIX | memory | ◐ vmstat header dropped: read by position | server first: aix.c reads vmstat's last line with its columns found by header (today sscanf by position on the one line it gets); then client: send vmstat 1 2 whole |
 | AIX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
-| macOS | disk | ◐ client changes the rows (macos-latest: dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore…) | (A) |
+| macOS | disk | ◐ client changes the rows (macos-latest: dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustSto…) | (A) |
 | macOS | ports | ◐ grep keeps tcp/udp rows; the nettop fallback is rebuilt by awk | server first: ignore non-tcp/udp rows, and parse nettop's own format in darwin.c; then client: send netstat -an whole, nettop as printed |
 | FreeBSD | disk | ◐ client changes the rows (freebsd: dropped 3→2: /dev) | (A) |
 | FreeBSD | inode | ◐ client changes the rows (freebsd: dropped 3→1: /boot/efi /dev) | (A) |
@@ -174,8 +175,8 @@ Generated from the matrix above, against the xymon commit in XYMON_SHA.
 | FreeBSD | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
 | HP-UX | memory | ❌ Total/Free computed by awk and bc | server first: hpux.c computes total/free from swapinfo (today it reads Total:/Free: made by awk and bc); then client: send swapinfo as printed |
 | HP-UX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
-| Linux (BusyBox) | disk | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/fir…) | (A) |
-| Linux (BusyBox) | inode | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/fir…) | (A) |
+| Linux (BusyBox) | disk | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
+| Linux (BusyBox) | inode | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
 | Linux (BusyBox) | procs | ❌ header rewritten by sed | client only: send ps as printed (linux.c already takes COMMAND when the header has no CMD) |
 | Linux (GNU) | disk | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |
 | Linux (GNU) | inode | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |
@@ -194,4 +195,4 @@ Generated from the matrix above, against the xymon commit in XYMON_SHA.
 
 | os | metric | symptom |
 |---|---|---|
-| OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -95%; memory: impossible values: used -1933M of 2031M |
+| OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -95%;memory: impossible values: used -1933M of 2031M |

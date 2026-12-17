@@ -122,7 +122,7 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 		awk -v s="[$sec]" '$0==s{f=1;next} f&&/^\[/{exit} f{print}' "$cl" > "$tmp"
 		if [ ! -s "$tmp" ]; then
 			echo "| $os | $datum | $lane_safe | EMPTY | client sent no [$sec] rows |" >> "$report"
-			printf '%s\t%s\t2\t·\n' "$(lane_row "$os" "$lane_safe")" "$datum" >> "$facts"; continue
+			continue
 		fi
 		case "$datum" in
 			disk)  r=$(check_cols df    "$os" "$tmp") ;;
@@ -133,11 +133,6 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 		res=${r%%|*}; det=${r#*|}
 		case $res in PASS|NO-ROWS) mark=$res;; *) mark="**$res**";; esac
 		echo "| $os | $datum | $lane_safe | $mark | $det |" >> "$report"
-		# level 2 for procs/ports is this parser check (disk/inode/memory: the real server)
-		case $datum in procs|ports)
-			case $res in PASS) l=✅;; FAIL) l=❌;; *) l=·;; esac
-			printf '%s\t%s\t2\t%s\n' "$(lane_row "$os" "$lane_safe")" "$datum" "$l" >> "$facts";;
-		esac
 		# stage 1 vs 2: the same lane's raw output, taken right after the client
 		raw="$ROOT/clientlog/$lane_safe.raw.txt"
 		case $datum in disk|inode) ;; *) continue;; esac
@@ -182,22 +177,28 @@ if [ -f "$ROOT/analysis/level1.tsv" ]; then
 fi
 vd="$ROOT/analysis/verdicts.md"
 if [ -f "$vd" ]; then
-	sed -n 's/^| \([a-z0-9.-]*\) | \([a-z]*\) | \([a-z]*\) | \([a-z]*\) | \(.*\) |$/\1\t\2\t\3\t\4\t\5/p' "$vd" \
-	| while IFS="$TAB" read -r lane dcol icol mcol notes; do
+	sed -n 's/^| \([a-z0-9.-]*\) | \([a-z]*\) | \([a-z]*\) | \([a-z]*\) | \([a-z]*\) | \([a-z]*\) | \(.*\) |$/\1\t\2\t\3\t\4\t\5\t\6\t\7/p' "$vd" \
+	| while IFS="$TAB" read -r lane dcol icol mcol pcol ocol notes; do
 		[ "$lane" = lane ] && continue
 		os=$(awk -F"$TAB" 'NR == 1 { print $1 }' "$ROOT/coverage/$lane.txt" 2>/dev/null || true)
 		[ -n "$os" ] || continue
 		cl="$ROOT/clientlog/$lane.txt"
-		for m in disk:$dcol:df inode:$icol:inode memory:$mcol:free+meminfo+memory+freemem; do
+		for m in disk:$dcol:df inode:$icol:inode memory:$mcol:free+meminfo+memory+freemem procs:$pcol:ps ports:$ocol:ports; do
 			metric=${m%%:*}; colour=${m#*:}; colour=${colour%%:*}; secs=${m##*:}
 			has=0
 			for sec in $(printf '%s' "$secs" | tr + ' '); do
-				awk -v s="[$sec]" '$0==s{f=1;next} f&&/^\[/{exit} f&&NF{n++} END{exit(n?0:1)}' "$cl" 2>/dev/null && has=1
+				# data, not just a heading: a ps row under its header, a netstat row
+				# carrying an address (a bare container has no sockets)
+				awk -v s="[$sec]" -v m="$metric" '$0==s{f=1;next} f&&/^\[/{exit}
+					f && NF && (m != "ports" || /[0-9][.:][0-9*]|::/) {n++}
+					END{exit(n > (m == "procs") ? 0 : 1)}' "$cl" 2>/dev/null && has=1
 			done
 			sym=''
 			case $colour in
 				none) if [ "$has" = 1 ]; then l=❌; sym="no $metric status, though the client sent data"; else l=·; fi;;
-				*) if [ "$metric" = memory ] && printf '%s' "$notes" | grep -q 'memory:'; then l=❌; sym="$colour: $notes"
+				*) if printf '%s' "$notes" | grep -q "$metric:"; then
+				     if [ "$has" = 1 ]; then l=❌; sym="$colour: $(printf '%s' "$notes" | tr ';' '\n' | grep "$metric:" | sed 's/^ *//' | tr '\n' ';' | sed 's/;$//')"
+				     else l=·; fi
 				   elif [ "$has" = 0 ]; then l=n/a
 				   else l=✅; fi;;
 			esac
@@ -211,7 +212,8 @@ fi
   echo
   echo "Each cell is level 1 / level 2. 1: ✅ the client sends the tool's output as is, ◐ trimmed"
   echo "(rows or header dropped, sorted), ❌ computed or rewritten on the client. 2: ✅ the"
-  echo "server gets its metrics, ❌ it cannot. · not measured · n/a no such data (APFS, ZFS)"
+  echo "server gets its metrics, ❌ it cannot (both from the real xymond_client, fed each clientlog)."
+  echo "· not measured (no data rows: e.g. no socket in a bare container) · n/a no such data (APFS, ZFS)"
   echo "· ? the evidence in analysis/level1.tsv is gone from the client: re-read it."
   echo "Several lanes of one OS: the worst wins. Server verdicts: $(head -n 1 "$vd" 2>/dev/null | sed 's/^# server verdicts: //')"
   echo

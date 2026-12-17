@@ -40,8 +40,8 @@ jobs:
         run: |
           echo "## full-chain verdict — xymon ${{ inputs.ref }}" > verdict.md
           echo "" >> verdict.md
-          echo "| lane | disk | inode | memory |" >> verdict.md
-          echo "|---|---|---|---|" >> verdict.md
+          echo "| lane | disk | inode | memory | procs | ports |" >> verdict.md
+          echo "|---|---|---|---|---|---|" >> verdict.md
           : > details.md
           for img in ${{ inputs.images }}; do
             # hops 1-2: run the client IN the image (shell only), capture its clientlog
@@ -58,10 +58,12 @@ jobs:
             d=$(printf '%s\n' "$out" | sed -nE 's/^status [^ ]+\.disk ([a-z]+).*/\1/p'  | head -1)
             i=$(printf '%s\n' "$out" | sed -nE 's/^status [^ ]+\.inode ([a-z]+).*/\1/p' | head -1)
             m=$(printf '%s\n' "$out" | sed -nE 's/^status [^ ]+\.memory ([a-z]+).*/\1/p' | head -1)
-            echo "| \`$img\` | ${d:-?} | ${i:-?} | ${m:-?} |" >> verdict.md
+            pr=$(printf '%s\n' "$out" | sed -nE 's/^status [^ ]+\.procs ([a-z]+).*/\1/p' | head -1)
+            po=$(printf '%s\n' "$out" | sed -nE 's/^status [^ ]+\.ports ([a-z]+).*/\1/p' | head -1)
+            echo "| \`$img\` | ${d:-?} | ${i:-?} | ${m:-?} | ${pr:-?} | ${po:-?} |" >> verdict.md
             # keep the WHY: status headers + the &red/&yellow per-filesystem reasons
             { echo; echo "<details><summary><code>$img</code> — why</summary>"; echo; echo '```'
-              printf '%s\n' "$out" | grep -E '^(status [^ ]+\.(disk|inode|memory)|    (&|!!))' || echo "(no status)"
+              printf '%s\n' "$out" | grep -E '^(status [^ ]+\.(disk|inode|memory|procs|ports)|    (&|!!))' || echo "(no status)"
               echo '```'; echo "</details>"; } >> details.md
           done
           echo "" >> verdict.md; cat details.md >> verdict.md

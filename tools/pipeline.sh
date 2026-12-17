@@ -69,6 +69,8 @@ DEFAULT
 	MEMPHYS 100 101
 	MEMSWAP 50 80
 	MEMACT  90 97
+	PROC    %. 1 -1 red TEXT=any-process
+	PORT    LOCAL=%[.:] REMOTE=%[.:*] STATE=%^[A-Z_0-9]+$ MIN=1 COLOR=red TEXT=any-socket
 ACFG
 
 # The server (xymond_client) built above digests a clientlog from ANY client.
@@ -96,19 +98,24 @@ port=$(( 20000 + ($$ % 20000) )); cap="$src/_cap"
 sleep 4
 
 echo "# full chain (hops 3-4): server verdict from xymond_client at $REF"
-# The status header line for disk/inode/memory, plus the lines that say WHY:
-# the &red/&yellow reasons for disk/inode, every row for memory (its numbers are
-# the point). A section with no status at all is said so: xymond_client skips
+# The status header line for disk/inode/memory/procs/ports, plus the lines that
+# say WHY: the &red/&yellow reasons for disk/inode, every row for memory (its
+# numbers are the point), every rule line for procs/ports -- the PROC/PORT rules
+# above hold on any live host, so a non-green one means the server could not
+# read the section (an "!! procs:"/"!! ports:" note). A section with no status at all is said so: xymond_client skips
 # a memory report it cannot compute (total or used unknown) without a word.
 # A status can start mid-line: a message the server sends just before it may
 # not end in a newline (raw [ifstat] data does), so cut the line there.
 awk '
-  match($0, /status [^ ]+\.(disk|inode|memory) /) {
+  match($0, /status [^ ]+\.(disk|inode|memory|procs|ports) /) {
 	$0 = substr($0, RSTART)
 	line = $0; sub(/ (Wed|Mon|Tue|Thu|Fri|Sat|Sun) .* - /, " - ", line); print line
 	blk = $2; sub(/.*\./, "", blk); seen[blk] = 1; next }
   /^status /                                   { blk = "" }
   (blk == "disk" || blk == "inode") && /^&(red|yellow)/ { print "    " $0 }
+  (blk == "procs" || blk == "ports") && /^&/ {
+	print "    " $0
+	if ($0 !~ /^&green/) { t = $0; sub(/^&[a-z]+ /, "", t); print "    !! " blk ": " t } }
   blk == "memory" && /^&/ {
 	print "    " $0
 	if ($0 ~ /Real\/Physical/) phys = 1
@@ -117,7 +124,7 @@ awk '
 	used = $(NF-2); total = $(NF-1); sub(/M$/, "", used); sub(/M$/, "", total)
 	if (used + 0 < 0 || ($0 ~ /Real\/Physical/ && total + 0 <= 0)) print "    !! memory: impossible values: used " $(NF-2) " of " $(NF-1) }
   END {
-	n = split("disk inode memory", want, " ")
+	n = split("disk inode memory procs ports", want, " ")
 	for (i = 1; i <= n; i++) if (!(want[i] in seen)) print "status -." want[i] " none - no status produced"
 	if (("memory" in seen) && !phys) print "    !! memory: no Real/Physical row" }
 ' "$cap" 2>/dev/null
