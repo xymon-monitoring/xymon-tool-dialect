@@ -7,7 +7,7 @@
 | busybox-1.36 | green | red | green |  |
 | debian-12 | green | red | none |  |
 | fedora-41 | green | red | none |  |
-| freebsd | green | green | yellow | memory: impossible values: used -5782M of 0M |
+| freebsd | green | green | yellow | memory: impossible values: used -5778M of 0M |
 | macos-latest | green | clear | green |  |
 | netbsd | green | green | none |  |
 | openbsd | green | green | none |  |

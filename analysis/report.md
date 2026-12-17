@@ -110,6 +110,27 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 
 | os | section | lane | result | detail |
 |---|---|---|---|---|
+| darwin | disk | macos-latest | **CHANGED** | header: tool `Filesystem 512-blocks Used Available Capacity iused ifree %iused Mounted on` → client `Filesystem Size Used Avail Capacity Mounted on` · dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/6dd55b0d06633a00de6f57ccb910a66a5ba2409a.asset/.AssetData /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/c10eb90af2d4996616c3cd0f6bac0833eb4925fa.asset/.AssetData /System/Volumes/Data/home /System/Volumes/Hardware /System/Volumes/Preboot /System/Volumes/Update /System/Volumes/VM /System/Volumes/iSCPreboot /System/Volumes/xarts /dev |
+| freebsd | disk | freebsd | **CHANGED** | dropped 3→2: /dev |
+| freebsd | inode | freebsd | **CHANGED** | dropped 3→1: /boot/efi /dev |
+| linux | disk | alpine-3.18 | **CHANGED** | dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/firmware |
+| linux | inode | alpine-3.18 | **CHANGED** | dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/firmware |
+| linux | disk | alpine-3.20 | **CHANGED** | dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/firmware |
+| linux | inode | alpine-3.20 | **CHANGED** | dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/firmware |
+| linux | disk | busybox-1.36 | **CHANGED** | dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/firmware |
+| linux | inode | busybox-1.36 | **CHANGED** | dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/firmware |
+| linux | disk | debian-12 | **CHANGED** | dropped 5→4: / |
+| linux | inode | debian-12 | **CHANGED** | dropped 5→4: / |
+| linux | disk | fedora-41 | **CHANGED** | dropped 5→4: / |
+| linux | inode | fedora-41 | **CHANGED** | dropped 5→4: / |
+| linux | disk | rockylinux-9 | **CHANGED** | dropped 5→4: / |
+| linux | inode | rockylinux-9 | **CHANGED** | dropped 5→4: / |
+| linux | disk | ubuntu-24.04 | **CHANGED** | dropped 5→4: / |
+| linux | inode | ubuntu-24.04 | **CHANGED** | dropped 5→4: / |
+| netbsd | disk | netbsd | **CHANGED** | dropped 6→3: /dev/pts /kern /proc |
+| netbsd | inode | netbsd | **CHANGED** | dropped 6→3: /dev/pts /kern /proc |
+| openbsd | disk | openbsd | SAME | header words and mounts as the tool printed them |
+| openbsd | inode | openbsd | SAME | header words and mounts as the tool printed them |
 
 ## levels — native tool (1) / server normalizes (2), per OS
 
@@ -121,12 +142,12 @@ Several lanes of one OS: the worst wins. Server verdicts: xymond_client at dc22f
 
 | os | disk | inode | procs | ports | memory |
 |---|---|---|---|---|---|
-| Linux (GNU) | · / ✅ | · / ✅ | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ |
-| Linux (BusyBox) | · / ✅ | · / ✅ | ❌ / ✅ | ✅ / · | ✅ / ✅ |
-| macOS | · / ✅ | · / n/a | ✅ / ✅ | ◐ / ✅ | ✅ / ✅ |
-| FreeBSD | · / ✅ | · / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ❌ |
-| NetBSD | · / ✅ | · / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / · |
-| OpenBSD | · / ✅ | · / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / · |
+| Linux (GNU) | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ |
+| Linux (BusyBox) | ◐ / ✅ | ◐ / ✅ | ❌ / ✅ | ✅ / · | ✅ / ✅ |
+| macOS | ◐ / ✅ | · / n/a | ✅ / ✅ | ◐ / ✅ | ✅ / ✅ |
+| FreeBSD | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ❌ |
+| NetBSD | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / · |
+| OpenBSD | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / · |
 | Solaris | · / ✅ | · / n/a | ◐ / ✅ | ◐ / ✅ | ◐ / ✅ |
 | AIX | · / · | · / · | ✅ / · | ◐ / · | ◐ / · |
 | HP-UX | · / · | · / · | ✅ / · | ◐ / · | ❌ / · |
