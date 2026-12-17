@@ -1,0 +1,7 @@
+# Causes of the defects the report finds today (level 2 on the client's output),
+# read in xymon's history at dc22fa9: re-read when XYMON_SHA moves past it. A
+# defect with no row here is shown as "cause not analysed yet".
+# row	metric	cause	since
+darwin	disk	the client runs `df -P -H` (human-readable); the server's atol() reads "103G" as 103 and drops the unit, so absolute thresholds (DISK /x 1024U) and the graphed used value are wrong	2015 (24691c29)
+freebsd	disk	the client runs `df -H` (`emit_df disk Disk -H`); the server's atol() reads "193G" as 193 and drops the unit, so absolute thresholds and the graphed used value are wrong	≤ 4.3.0, 2011
+openbsd	memory	openbsd-meminfo.c reads HW_PHYSMEM into a 32-bit unsigned int, so physical memory wraps above 4 GiB (NetBSD's helper uses HW_PHYSMEM64 since 2008, f2aa7ebf); the server then shows the negative % as green, as unix_memory_report() only colours a % up to 100	helper 2015 (30aaa45e); server check 4.3.0, 2011

@@ -12,7 +12,8 @@
 set -eu
 
 ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
-report="$ROOT/analysis/report.md"
+final="$ROOT/analysis/report.md"
+report=$(mktemp)   # the stage tables: the report's "details", assembled at the end
 TAB=$(printf '\t')
 
 exp_row() { awk -F"$TAB" -v o="$2" '$1==o{print; exit}' "$ROOT/analysis/expected/$1.tsv"; }
@@ -59,11 +60,10 @@ check_ports() { # os out
 }
 
 {
-	echo "# cross-check: real tool output vs parser expectations"
-	echo "xymon $(cat "$ROOT/XYMON_SHA" 2>/dev/null || echo '?')"
-	echo "disk/inode=whole-token · procs=substring · ports=positional (each mirrors its parser)"
+	echo "Parser pre-checks: copies of the server's matching (disk/inode whole-token, procs"
+	echo "substring, ports positional). The verdicts above come from the real server."
 	echo
-	echo "## stage 1 — raw tool output (capture.sh runs the command directly)"
+	echo "### stage 1 — raw tool output (capture.sh runs the command directly)"
 	echo
 	echo "| os | section | build | result | detail |"
 	echo "|---|---|---|---|---|"
@@ -107,7 +107,7 @@ lane_row() {
 # output to what the server parses; a FAIL is a client-side collection bug. This
 # is where #1060 (BusyBox handling) becomes verifiable. ----
 { echo
-  echo "## stage 2 — clientlog (the section the real client emits)"
+  echo "### stage 2 — clientlog (the section the real client emits)"
   echo
   echo "| os | section | lane | result | detail |"
   echo "|---|---|---|---|---|"
@@ -148,7 +148,7 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 	done
 done
 { echo
-  echo "## stage 1 vs 2 — did the client send the tool's true output? (same lane, same run)"
+  echo "### stage 1 vs 2 — did the client send the tool's true output? (same lane, same run)"
   echo
   echo "| os | section | lane | result | detail |"
   echo "|---|---|---|---|---|"
@@ -210,18 +210,19 @@ if [ -f "$vd" ]; then
 		done
 	done
 fi
-{ echo
-  echo "## levels — native tool (1) / server normalizes (2), per OS"
+{ echo "## levels — native tool (1) / server normalizes (2), per OS"
   echo
-  echo "Each cell is level 1 / level 2 / level 2 on native output. The third asks the real"
-  echo "server the target question: fed the tool's own output in place of the client's"
-  echo "conversion (tools/native.sh), does it still get its metrics?"
-  echo "1: ✅ the client sends the tool's output as is, ◐ trimmed"
-  echo "(rows or header dropped, sorted), ❌ computed or rewritten on the client. 2: ✅ the"
-  echo "server gets its metrics, ❌ it cannot (both from the real xymond_client, fed each clientlog)."
-  echo "· not measured (no data rows: e.g. no socket in a bare container) · n/a no such data (APFS, ZFS)"
-  echo "· ? the evidence in analysis/level1.tsv is gone from the client: re-read it."
-  echo "Several lanes of one OS: the worst wins. Server verdicts: $(head -n 1 "$vd" 2>/dev/null | sed 's/^# server verdicts: //')"
+  echo "Each cell: **level 1 / level 2 / level 2 on native output**."
+  echo
+  echo "- **level 1** -- does the client send the tool's output as is? ✅ yes · ◐ trimmed (rows or"
+  echo "  header dropped, sorted) · ❌ computed or rewritten on the client"
+  echo "- **level 2** -- does the real server (xymond_client, fed each clientlog) get its metrics,"
+  echo "  value by value? ✅ yes · ❌ no"
+  echo "- **level 2 on native output** -- the same, with the client's conversions replaced by the"
+  echo "  tool's own output (tools/native.sh): would the server cope with the target model?"
+  echo "- · not measured (no lane, or no data rows) · n/a no such data (APFS, ZFS) · ? the"
+  echo "  evidence in analysis/level1.tsv is gone from the client: re-read it"
+  echo "- Several lanes of one OS: the worst wins. Verdicts: $(head -n 1 "$vd" 2>/dev/null | sed 's/^# server verdicts: //')"
   echo
   echo "| os | disk | inode | procs | ports | memory |"
   echo "|---|---|---|---|---|---|"
@@ -237,7 +238,7 @@ fi
 		for (i = 1; i <= j; i++) { key = r[i]; sub(/:.*/, "", key); name = r[i]; sub(/^[^:]*:/, "", name)
 			printf "| %s | %s | %s | %s | %s | %s |\n", name, cell(key, "disk"), cell(key, "inode"), cell(key, "procs"), cell(key, "ports"), cell(key, "memory") }
 	}' "$facts"
-} >> "$report"
+} > "$tmp.levels"
 
 # ---- WHAT XYMON MAIN SHOULD CHANGE, per level: every gap of the matrix with
 # what the client or server does now and what it should do. Generated from the
@@ -246,10 +247,46 @@ osname() { case $1 in linux/gnu) echo "Linux (GNU)";; linux/busybox) echo "Linux
 	darwin) echo macOS;; freebsd) echo FreeBSD;; netbsd) echo NetBSD;; openbsd) echo OpenBSD;;
 	sunos) echo Solaris;; aix) echo AIX;; hp-ux) echo HP-UX;; *) echo "$1";; esac; }
 DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mount] (DISK/INODE rules match mount paths only, and df -P has no type); then client: send every df row (keep df -l, which avoids hanging on remote mounts)"
-{ echo
-  echo "## what xymon main should change, per level"
+# ---- DEFECTS TODAY: wrong results with xymon as designed (the client converts,
+# the server reads its formats) -- level 2 on the client's own output. ----
+{ echo "## defects today — wrong results with xymon as it is designed now"
   echo
-  echo "Generated from the matrix above, against the xymon commit in XYMON_SHA."
+  echo "The server, fed what today's client sends, gets a metric wrong. Causes and dates"
+  echo "come from analysis/causes.tsv (read in xymon's history; a defect without a row there"
+  echo "is \"cause not analysed yet\")."
+  echo
+  echo "| os | metric | symptom | cause | since |"
+  echo "|---|---|---|---|---|"
+  [ -f "$tmp.gap2" ] && sort -u -t "$TAB" -k1,2 "$tmp.gap2" | while IFS="$TAB" read -r row metric sym; do
+	c=$(awk -F"$TAB" -v r="$row" -v m="$metric" '!/^#/ && $1 == r && $2 == m { print $3 "\t" $4; exit }' "$ROOT/analysis/causes.tsv" 2>/dev/null)
+	cause=${c%%"$TAB"*}; since=${c#*"$TAB"}; [ -n "$c" ] || { cause="cause not analysed yet"; since="?"; }
+	[ ${#sym} -le 120 ] || sym="$(printf '%s' "$sym" | cut -c1-120)…"
+	echo "| $(osname "$row") | $metric | ❌ $sym | $cause | $since |"; done
+  echo
+  echo "Latent: no lane hits them now, read in xymond/ at dc22fa9 (re-read when XYMON_SHA moves):"
+  echo
+  echo "- **A malformed df row vanishes silently** (≤ 4.3.30): a row shorter than its header has"
+  echo "  no mount column, so unix_disk_report() skips it -- no metric, no status line, no"
+  echo "  warning. Shown by the metric check on a copy of debian-12 with one value removed."
+  echo "- **A device name with a space shifts the row** (≤ 4.3.30): the server splits on blanks;"
+  echo "  macOS works around it on the client since 2015 (8e6798b5, spaces become \"_\")."
+  echo "- **Memory without the BSD helper gives impossible values** (≤ 4.3.0): freebsd.c takes the"
+  echo "  total only from the helper's Total:, so used = 0 - free, shown yellow \"Memory detection"
+  echo "  FAILED\" with a negative used value."
+  echo "- **A negative memory % shows green** (4.3.0, 2011): unix_memory_report() only colours a %"
+  echo "  up to 100 -- the reason the OpenBSD defect above is green."
+  true
+} > "$tmp.defects"
+
+# ---- WORK TOWARD THE TARGET MODEL: the client sends the tool's output, the server
+# normalizes it, then filters and judges. Not bugs: xymon does not follow that
+# model today; this is the distance to it. ----
+DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mount] (DISK/INODE rules match mount paths only, and df -P has no type); then client: send every df row (keep df -l, which avoids hanging on remote mounts)"
+{ echo "## work toward the target model — not bugs today"
+  echo
+  echo "Target: the client sends each tool's output as printed; the server normalizes it into"
+  echo "metrics, then filters and judges. xymon does not follow that model today (the client"
+  echo "converts, by design since 2005), so these are steps to it, not defects."
   echo
   echo "### level 1 — the client should send the native tool's output"
   echo
@@ -266,46 +303,61 @@ DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mo
     true; } | sort -t "$TAB" -k1,1 -k2,2 | while IFS="$TAB" read -r row metric now change; do
 	echo "| $(osname "$row") | $metric | $now | $change |"; done
   echo
-  echo "### level 2 — the server should get its metrics"
-  echo
-  echo "| os | metric | symptom |"
-  echo "|---|---|---|"
-  [ -f "$tmp.gap2" ] && sort -u "$tmp.gap2" | while IFS="$TAB" read -r row metric sym; do
-	echo "| $(osname "$row") | $metric | ❌ $sym |"; done
-  echo
   echo "### level 2 on native output — what the server must read before the client can send it"
   echo
   echo "| os | metric | symptom |"
   echo "|---|---|---|"
-  [ -f "$tmp.gap2n" ] && sort -u "$tmp.gap2n" | while IFS="$TAB" read -r row metric sym; do
+  [ -f "$tmp.gap2n" ] && sort -u -t "$TAB" -k1,2 "$tmp.gap2n" | while IFS="$TAB" read -r row metric sym; do
+	[ ${#sym} -le 140 ] || sym="$(printf '%s' "$sym" | cut -c1-140)…"
 	echo "| $(osname "$row") | $metric | ❌ $sym |"; done
   echo
   echo "### the server's own stages — normalize once, then filter and judge"
   echo
-  echo "Read in xymond/ at dc22fa9 (written by hand: re-read when XYMON_SHA moves past it)."
-  echo "The intended server is (1) parse each section once into metrics, (2) apply IGNORE"
-  echo "and thresholds to those metrics, (3) let the status and the graphs read the same"
-  echo "metrics. Today:"
+  echo "Read in xymond/ at dc22fa9 (re-read when XYMON_SHA moves past it). Today:"
   echo
-  echo "1. **No normalize stage.** unix_disk_report()/unix_inode_report() read the mount, look"
-  echo "   up its rules (IGNORE included), read the values and judge, row by row in one pass;"
-  echo "   the values are kept nowhere and sent nowhere (the status is the df text pasted"
-  echo "   back; only --debug prints them)."
+  echo "1. **No normalize stage.** unix_disk_report()/unix_inode_report() read the mount, look up"
+  echo "   its rules (IGNORE included), read the values and judge, row by row in one pass; the"
+  echo "   values are kept nowhere and sent nowhere (only --debug prints them)."
   echo "2. **Two parsers for one section.** xymond_client reads [df] by header name for the"
   echo "   status; xymond_rrd (rrd/do_disk.c) reads it again by column position for the graphs."
-  echo "3. **Units are not normalized.** atol() reads \"193G\" as 193: a human-readable df"
-  echo "   (FreeBSD's -H, macOS's -P -H) gives a free value without its unit, so absolute"
-  echo "   thresholds (DISK /x 1024U) and the graphed used value are wrong there."
-  echo "4. **A malformed row vanishes silently.** A row shorter than its header has no mount"
-  echo "   column, so the row is skipped: no metric, no status line, no warning."
-  echo "5. **Memory is read, not computed, on the BSDs and HP-UX:** the server takes the"
+  echo "3. **Units are not normalized** (a defect today too, above): atol() reads \"193G\" as 193."
+  echo "4. **Memory is read, not computed, on the BSDs and HP-UX:** the server takes the"
   echo "   Total:/Free: the client computed; it cannot read the native sysctl or vmstat -s."
   echo
-  echo "Change: one parse per section into records (mount, type from [mount], size, used,"
-  echo "free in one unit, %), checked for shape (a malformed row is reported, not skipped);"
-  echo "then IGNORE and thresholds on the records; status and graphs both from them."
+  echo "Change: one parse per section into records (mount, type from [mount], size, used, free"
+  echo "in one unit, %), checked for shape (a malformed row reported, not skipped); then IGNORE"
+  echo "and thresholds on the records; status and graphs both from them."
   true
-} >> "$report"
-rm -f "$tmp" "$tmp".*
+} > "$tmp.target"
 
-cat "$report"
+# ---- SUMMARY, then assemble: summary, matrix, defects, target work, details ----
+uniq_rows() { [ -f "$1" ] && sort -u -t "$TAB" -k1,2 "$1" | wc -l | tr -d ' ' || echo 0; }
+n_def=$(uniq_rows "$tmp.gap2"); n_nat=$(uniq_rows "$tmp.gap2n")
+n_l1=$(( $(uniq_rows "$tmp.gap1") + $( [ -f "$tmp.hand1" ] && wc -l < "$tmp.hand1" | tr -d ' ' || echo 0) ))
+n_pre=$(grep -c '| \*\*FAIL\*\* |' "$report" || true); n_edge=$(grep '| \*\*FAIL\*\* |' "$report" | grep -c '| edge-' || true)
+{ echo "# xymon client tools: are their outputs sent and read right?"
+  echo
+  echo "xymon $(cat "$ROOT/XYMON_SHA" 2>/dev/null || echo '?') (main, read-only) · generated by tools/crosscheck.sh"
+  echo
+  echo "## summary"
+  echo
+  echo "- **Defects today: $n_def** -- the real server, fed what today's client sends, gets a"
+  echo "  metric wrong:"
+  [ -f "$tmp.gap2" ] && sort -u -t "$TAB" -k1,2 "$tmp.gap2" | while IFS="$TAB" read -r row metric sym; do
+	echo "  - $(osname "$row") $metric"; done
+  echo "- **Steps toward the target model** (client sends native output, server normalizes):"
+  echo "  $n_l1 client conversions to drop (level 1); $n_nat places where the server cannot yet"
+  echo "  read the native output (level 2 on native output)."
+  echo "- **Not measured:** AIX and HP-UX (no lane; their samples are hand-made)."
+  echo "- Parser pre-checks: $n_pre FAIL, $n_edge of them the hand-made edge samples (meant to fail)."
+  echo
+  cat "$tmp.levels"; echo
+  cat "$tmp.defects"; echo
+  cat "$tmp.target"; echo
+  echo "## details"
+  echo
+  cat "$report"
+} > "$final"
+rm -f "$tmp" "$tmp".* "$report"
+
+cat "$final"

@@ -53,7 +53,11 @@ is kept separately as the **coverage map**, not as the fixture key.
     samples/<section>/<tool>/_edge/      wrapped-row.txt failure.txt   (hand-made)
     coverage/<os>-<osver>.txt       the (tool,impl,version) this lane exercises
     analysis/expected/<tool>.md     what the parser expects (from xymon main)
-    analysis/report.md              the cross-check result
+    analysis/report.md              the cross-check result: summary, levels matrix, defects
+                                    today, work toward the target model, then the details
+    analysis/verdicts.md            the real server's verdicts (tools/verdicts.sh)
+    analysis/level1.tsv             level 1 for procs/ports/memory, each row citing its evidence
+    analysis/causes.tsv             cause and date of each defect, read in xymon's history
     XYMON_SHA                       the main commit analysed
 
 ## Scope and honest limits
