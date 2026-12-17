@@ -5,7 +5,7 @@ aix	COMMAND	CMD
 darwin	COMMAND	-
 freebsd	COMMAND	-
 hp-ux	COMMAND	-
-linux	CMD	-
+linux	CMD	COMMAND
 netbsd	COMMAND	-
 openbsd	COMMAND	-
 sunos	CMD	COMMAND

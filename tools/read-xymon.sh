@@ -74,12 +74,19 @@ gen_cols unix_inode_report "$ROOT/analysis/expected/inode.tsv" 1,3,4
   echo "# os${TAB}cmdhdr${TAB}altcmdhdr   ('-' = none)"
 } > "$ROOT/analysis/expected/ps.tsv"
 for f in "$C"/*.c; do os=$(oskey "$(basename "$f" .c)"); [ -n "$os" ] || continue
-	line=$(grep -h 'unix_procs_report([^;]*timestr, *"' "$f" | head -1) || continue
-	cmd=$(printf '%s' "$line" | sed -n 's/.*unix_procs_report([^;]*timestr, *"\([^"]*\)".*/\1/p')
-	[ -n "$cmd" ] || continue
-	alt=$(printf '%s' "$line" | sed -n 's/.*unix_procs_report([^;]*timestr, *"[^"]*", *"\([^"]*\)".*/\1/p')
-	[ -n "$alt" ] || alt='-'
-	printf '%s%s%s%s%s\n' "$os" "$TAB" "$cmd" "$TAB" "$alt" >> "$ROOT/analysis/expected/ps.tsv"
+	# The call may span lines, and its alternative may be an expression, as on
+	# Linux: (linux_hdr_has(psstr, "CMD", 1) ? NULL : "COMMAND"). Read the call up
+	# to its ';'; cmdhdr is the first string after timestr, altcmdhdr the last
+	# string in the call that differs from it ('-' if none).
+	r=$(awk '
+		index($0, "unix_procs_report(") && index($0, "timestr,") { on = 1; call = "" }
+		on { call = call " " $0; if (index($0, ";")) { on = 0; done = 1 } }
+		done { sub(/.*timestr,/, "", call); n = 0
+			while (match(call, /"[^"]*"/)) { lit[++n] = substr(call, RSTART + 1, RLENGTH - 2); call = substr(call, RSTART + RLENGTH) }
+			if (n) { alt = "-"; for (i = 2; i <= n; i++) if (lit[i] != lit[1]) alt = lit[i]; printf "%s\t%s", lit[1], alt }
+			exit }' "$f")
+	[ -n "$r" ] || continue
+	printf '%s%s%s\n' "$os" "$TAB" "$r" >> "$ROOT/analysis/expected/ps.tsv"
 done
 
 # --- expected: ports local/remote/state column indices ---

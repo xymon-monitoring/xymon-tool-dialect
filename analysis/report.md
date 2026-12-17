@@ -1,5 +1,5 @@
 # cross-check: real tool output vs parser expectations
-xymon dc22fa91a0ec2f99df385179962ba788b4e73fa7 · 2026-12-16
+xymon dc22fa91a0ec2f99df385179962ba788b4e73fa7 · 2026-12-17
 disk/inode=whole-token · procs=substring · ports=positional (each mirrors its parser)
 
 ## stage 1 — raw tool output (capture.sh runs the command directly)
@@ -58,39 +58,53 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | os | section | lane | result | detail |
 |---|---|---|---|---|
 | darwin | disk | macos-latest | PASS | free/cap/mount present |
+| darwin | inode | macos-latest | EMPTY | client sent no [inode] rows |
 | darwin | ports | macos-latest | PASS | state at col 5, addrs at 3/4 |
+| darwin | procs | macos-latest | PASS | cmd col 'COMMAND' found |
 | freebsd | disk | freebsd | PASS | free/cap/mount present |
 | freebsd | inode | freebsd | PASS | free/cap/mount present |
 | freebsd | ports | freebsd | PASS | state at col 5, addrs at 3/4 |
+| freebsd | procs | freebsd | PASS | cmd col 'COMMAND' found |
 | linux | disk | alpine-3.18 | PASS | free/cap/mount present |
 | linux | inode | alpine-3.18 | PASS | free/cap/mount present |
 | linux | ports | alpine-3.18 | NO-ROWS | headers only, no connection rows to check |
+| linux | procs | alpine-3.18 | PASS | cmd col 'CMD' found |
 | linux | disk | alpine-3.20 | PASS | free/cap/mount present |
 | linux | inode | alpine-3.20 | PASS | free/cap/mount present |
 | linux | ports | alpine-3.20 | NO-ROWS | headers only, no connection rows to check |
+| linux | procs | alpine-3.20 | PASS | cmd col 'CMD' found |
 | linux | disk | busybox-1.36 | PASS | free/cap/mount present |
 | linux | inode | busybox-1.36 | PASS | free/cap/mount present |
 | linux | ports | busybox-1.36 | NO-ROWS | headers only, no connection rows to check |
+| linux | procs | busybox-1.36 | PASS | cmd col 'CMD' found |
 | linux | disk | debian-12 | PASS | free/cap/mount present |
 | linux | inode | debian-12 | PASS | free/cap/mount present |
 | linux | ports | debian-12 | PASS | state at col 5, addrs at 3/4 |
+| linux | procs | debian-12 | EMPTY | client sent no [ps] rows |
 | linux | disk | fedora-41 | PASS | free/cap/mount present |
 | linux | inode | fedora-41 | PASS | free/cap/mount present |
 | linux | ports | fedora-41 | PASS | state at col 5, addrs at 3/4 |
+| linux | procs | fedora-41 | EMPTY | client sent no [ps] rows |
 | linux | disk | rockylinux-9 | PASS | free/cap/mount present |
 | linux | inode | rockylinux-9 | PASS | free/cap/mount present |
 | linux | ports | rockylinux-9 | PASS | state at col 5, addrs at 3/4 |
+| linux | procs | rockylinux-9 | EMPTY | client sent no [ps] rows |
 | linux | disk | ubuntu-24.04 | PASS | free/cap/mount present |
 | linux | inode | ubuntu-24.04 | PASS | free/cap/mount present |
 | linux | ports | ubuntu-24.04 | PASS | state at col 5, addrs at 3/4 |
+| linux | procs | ubuntu-24.04 | PASS | cmd col 'CMD' found |
 | netbsd | disk | netbsd | PASS | free/cap/mount present |
 | netbsd | inode | netbsd | PASS | free/cap/mount present |
 | netbsd | ports | netbsd | PASS | state at col 5, addrs at 3/4 |
+| netbsd | procs | netbsd | PASS | cmd col 'COMMAND' found |
 | openbsd | disk | openbsd | PASS | free/cap/mount present |
 | openbsd | inode | openbsd | PASS | free/cap/mount present |
 | openbsd | ports | openbsd | PASS | state at col 5, addrs at 3/4 |
+| openbsd | procs | openbsd | PASS | cmd col 'COMMAND' found |
 | sunos | disk | solaris-11.4 | PASS | free/cap/mount present |
+| sunos | inode | solaris-11.4 | EMPTY | client sent no [inode] rows |
 | sunos | ports | solaris-11.4 | PASS | state at col 6, addrs at 0/1 |
+| sunos | procs | solaris-11.4 | PASS | alt cmd col 'COMMAND' found |
 
 ## stage 1 vs 2 — did the client send the tool's true output? (same lane, same run)
 

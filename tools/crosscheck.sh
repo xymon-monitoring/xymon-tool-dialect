@@ -108,21 +108,25 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 | awk -F"$TAB" '{ls=$6; gsub(/[\/: ]/,"-",ls); print $1 "\t" ls}' | sort -u \
 | while IFS="$TAB" read -r os lane_safe; do
 	cl="$ROOT/clientlog/$lane_safe.txt"; [ -f "$cl" ] || continue
-	for pair in df:disk inode:inode ports:ports; do
+	for pair in df:disk inode:inode ports:ports ps:procs; do
 		sec=${pair%:*}; datum=${pair#*:}
 		awk -v s="[$sec]" '$0==s{f=1;next} f&&/^\[/{exit} f{print}' "$cl" > "$tmp"
-		[ -s "$tmp" ] || continue
+		if [ ! -s "$tmp" ]; then
+			echo "| $os | $datum | $lane_safe | EMPTY | client sent no [$sec] rows |" >> "$report"; continue
+		fi
 		case "$datum" in
 			disk)  r=$(check_cols df    "$os" "$tmp") ;;
 			inode) r=$(check_cols inode "$os" "$tmp") ;;
 			ports) r=$(check_ports     "$os" "$tmp") ;;
+			procs) r=$(check_ps        "$os" "$tmp") ;;
 		esac
 		res=${r%%|*}; det=${r#*|}
 		case $res in PASS|NO-ROWS) mark=$res;; *) mark="**$res**";; esac
 		echo "| $os | $datum | $lane_safe | $mark | $det |" >> "$report"
 		# stage 1 vs 2: the same lane's raw output, taken right after the client
 		raw="$ROOT/clientlog/$lane_safe.raw.txt"
-		[ "$datum" != ports ] && [ -f "$raw" ] || continue
+		case $datum in disk|inode) ;; *) continue;; esac
+		[ -f "$raw" ] || continue
 		awk -v s="[$datum]" '$0==s{f=1;next} f&&/^\[/{exit} f{print}' "$raw" > "$tmp.raw"
 		[ -s "$tmp.raw" ] || continue
 		r=$(sh "$ROOT/tools/clientcmp.sh" "$tmp.raw" "$tmp"); res=${r%%|*}; det=${r#*|}
