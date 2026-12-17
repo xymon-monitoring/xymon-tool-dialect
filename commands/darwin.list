@@ -1,6 +1,6 @@
 # xymon macOS client (curated)
-disk|df|df
-inode|df|df -i
+disk|df|df -P -H
+inode|df|df -P -i
 procs|ps|ps -ax -ww -o pid,ppid,user,start,state,pri,pcpu,time,pmem,rss,vsz,command
 memory|sysctl|sysctl vm.swapusage
 routes|netstat|netstat -rn

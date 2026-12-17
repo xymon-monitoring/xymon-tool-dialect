@@ -8,8 +8,8 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 |---|---|---|---|---|
 | aix | disk | aix-7.3 | PASS | free/cap/mount present |
 | aix | procs | aix-7.3 | PASS | cmd col 'COMMAND' found |
-| darwin | disk | darwin-25.6.0 | PASS | free/cap/mount present |
-| darwin | inode | darwin-25.6.0 | PASS | free/cap/mount present |
+| darwin | disk | darwin-25.6.0 | MISSING | no sample |
+| darwin | inode | darwin-25.6.0 | MISSING | no sample |
 | darwin | ports | darwin-25.6.0 | PASS | state at col 5, addrs at 3/4 |
 | darwin | procs | darwin-25.6.0 | PASS | cmd col 'COMMAND' found |
 | freebsd | disk | freebsd-15.2-RELEASE | PASS | free/cap/mount present |
@@ -151,3 +151,44 @@ Several lanes of one OS: the worst wins. Server verdicts: xymond_client at dc22f
 | Solaris | · / ✅ | · / n/a | ◐ / ✅ | ◐ / ✅ | ◐ / ✅ |
 | AIX | · / · | · / · | ✅ / · | ◐ / · | ◐ / · |
 | HP-UX | · / · | · / · | ✅ / · | ◐ / · | ❌ / · |
+
+## what xymon main should change, per level
+
+Generated from the matrix above, against the xymon commit in XYMON_SHA.
+
+### level 1 — the client should send the native tool's output
+
+(A) server first: filter by filesystem type, joining [df]/[inode] with [mount] (DISK/INODE rules match mount paths only, and df -P has no type); then client: send every df row (keep df -l, which avoids hanging on remote mounts)
+
+| os | metric | now | change |
+|---|---|---|---|
+| AIX | memory | ◐ vmstat header dropped: read by position | server first: aix.c reads vmstat's last line with its columns found by header (today sscanf by position on the one line it gets); then client: send vmstat 1 2 whole |
+| AIX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
+| macOS | disk | ◐ client changes the rows (macos-latest: header: tool `Filesystem 512-blocks Used Available Capacity iused ifree %ius…) | (A) |
+| macOS | ports | ◐ grep keeps tcp/udp rows; the nettop fallback is rebuilt by awk | server first: ignore non-tcp/udp rows, and parse nettop's own format in darwin.c; then client: send netstat -an whole, nettop as printed |
+| FreeBSD | disk | ◐ client changes the rows (freebsd: dropped 3→2: /dev) | (A) |
+| FreeBSD | inode | ◐ client changes the rows (freebsd: dropped 3→1: /boot/efi /dev) | (A) |
+| FreeBSD | memory | ❌ xymon helper computes Total/Free | server first: freebsd.c computes total/free from sysctl hw.physmem hw.pagesize vm.stats.vm (today it reads the helper's Total:/Free:); then client: send that sysctl output, drop the helper |
+| FreeBSD | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
+| HP-UX | memory | ❌ Total/Free computed by awk and bc | server first: hpux.c computes total/free from swapinfo (today it reads Total:/Free: made by awk and bc); then client: send swapinfo as printed |
+| HP-UX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
+| Linux (BusyBox) | disk | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
+| Linux (BusyBox) | inode | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
+| Linux (BusyBox) | procs | ❌ header rewritten by sed | client only: send ps as printed (linux.c already takes COMMAND when the header has no CMD) |
+| Linux (GNU) | disk | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |
+| Linux (GNU) | inode | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |
+| NetBSD | disk | ◐ client changes the rows (netbsd: dropped 6→3: /dev/pts /kern /proc) | (A) |
+| NetBSD | inode | ◐ client changes the rows (netbsd: dropped 6→3: /dev/pts /kern /proc) | (A) |
+| NetBSD | memory | ❌ xymon helper computes Total/Free | server first: netbsd.c computes total/free from vmstat -s (today it reads the helper's output); then client: send vmstat -s, drop the helper |
+| NetBSD | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
+| OpenBSD | memory | ❌ xymon helper computes Total/Free | server first: openbsd.c computes total/free from vmstat -s (today it reads the helper's output); then client: send vmstat -s, drop the helper |
+| OpenBSD | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
+| Solaris | memory | ◐ vmstat header dropped: read by position | server first: solaris.c reads vmstat's last line with its columns found by header (today sscanf by position on the one line it gets); then client: send vmstat 1 2 whole |
+| Solaris | ports | ◐ tail drops the header | server first: unix_ports_report reads every line by position, so it must ignore netstat's header lines; then client: drop the tail |
+| Solaris | procs | ◐ global zone: rows sorted | client: drop the sort, which reorders the header line with the rows |
+
+### level 2 — the server should get its metrics
+
+| os | metric | symptom |
+|---|---|---|
+| FreeBSD | memory | ❌ freebsd: yellow: memory: impossible values: used -5778M of 0M |

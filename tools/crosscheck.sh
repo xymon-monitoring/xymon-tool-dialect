@@ -149,6 +149,7 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 		echo "| $os | $datum | $lane_safe | $mark | $det |" >> "$cmp"
 		[ "$res" = SAME ] && l=✅ || l=◐
 		printf '%s\t%s\t1\t%s\n' "$(lane_row "$os" "$lane_safe")" "$datum" "$l" >> "$facts"
+		[ "$res" = SAME ] || printf '%s\t%s\t%s: %s\n' "$(lane_row "$os" "$lane_safe")" "$datum" "$lane_safe" "$det" >> "$tmp.gap1"
 	done
 done
 { echo
@@ -168,10 +169,15 @@ done
 # procs/ports and the real server's verdict (analysis/verdicts.md, written by
 # tools/verdicts.sh) for disk/inode/memory.
 if [ -f "$ROOT/analysis/level1.tsv" ]; then
-	grep -v '^#' "$ROOT/analysis/level1.tsv" | while IFS="$TAB" read -r os var metric lvl ev why; do
+	grep -v '^#' "$ROOT/analysis/level1.tsv" | while IFS="$TAB" read -r os var metric lvl ev why change; do
 		row=$os; [ "$var" = - ] || row="$os/$var"
 		grep -qF -- "$ev" "$ROOT/xymon-client/xymonclient-$os.sh" 2>/dev/null || lvl='?'
 		printf '%s\t%s\t1\t%s\n' "$row" "$metric" "$lvl" >> "$facts"
+		case $lvl in
+			'?') printf '%s\t%s\t?\tthe client changed: \`%s\` is gone\tre-read the client and update analysis/level1.tsv\n' "$row" "$metric" "$ev" >> "$tmp.hand1";;
+			✅) ;;
+			*) printf '%s\t%s\t%s\t%s\t%s\n' "$row" "$metric" "$lvl" "$why" "$change" >> "$tmp.hand1";;
+		esac
 	done
 fi
 vd="$ROOT/analysis/verdicts.md"
@@ -188,12 +194,14 @@ if [ -f "$vd" ]; then
 			for sec in $(printf '%s' "$secs" | tr + ' '); do
 				awk -v s="[$sec]" '$0==s{f=1;next} f&&/^\[/{exit} f&&NF{n++} END{exit(n?0:1)}' "$cl" 2>/dev/null && has=1
 			done
+			sym=''
 			case $colour in
-				none) [ "$has" = 1 ] && l=❌ || l=·;;
-				*) if [ "$metric" = memory ] && printf '%s' "$notes" | grep -q 'memory:'; then l=❌
+				none) if [ "$has" = 1 ]; then l=❌; sym="no $metric status, though the client sent data"; else l=·; fi;;
+				*) if [ "$metric" = memory ] && printf '%s' "$notes" | grep -q 'memory:'; then l=❌; sym="$colour: $notes"
 				   elif [ "$has" = 0 ]; then l=n/a
 				   else l=✅; fi;;
 			esac
+			[ -z "$sym" ] || printf '%s\t%s\t%s: %s\n' "$(lane_row "$os" "$lane")" "$metric" "$lane" "$sym" >> "$tmp.gap2"
 			printf '%s\t%s\t2\t%s\n' "$(lane_row "$os" "$lane")" "$metric" "$l" >> "$facts"
 		done
 	done
@@ -221,6 +229,42 @@ fi
 		for (i = 1; i <= j; i++) { key = r[i]; sub(/:.*/, "", key); name = r[i]; sub(/^[^:]*:/, "", name)
 			printf "| %s | %s | %s | %s | %s | %s |\n", name, cell(key, "disk"), cell(key, "inode"), cell(key, "procs"), cell(key, "ports"), cell(key, "memory") }
 	}' "$facts"
+} >> "$report"
+
+# ---- WHAT XYMON MAIN SHOULD CHANGE, per level: every gap of the matrix with
+# what the client or server does now and what it should do. Generated from the
+# same facts, so it follows xymon as the clientlogs and level1.tsv do. ----
+osname() { case $1 in linux/gnu) echo "Linux (GNU)";; linux/busybox) echo "Linux (BusyBox)";;
+	darwin) echo macOS;; freebsd) echo FreeBSD;; netbsd) echo NetBSD;; openbsd) echo OpenBSD;;
+	sunos) echo Solaris;; aix) echo AIX;; hp-ux) echo HP-UX;; *) echo "$1";; esac; }
+DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mount] (DISK/INODE rules match mount paths only, and df -P has no type); then client: send every df row (keep df -l, which avoids hanging on remote mounts)"
+{ echo
+  echo "## what xymon main should change, per level"
+  echo
+  echo "Generated from the matrix above, against the xymon commit in XYMON_SHA."
+  echo
+  echo "### level 1 — the client should send the native tool's output"
+  echo
+  echo "(A) $DFCHANGE"
+  echo
+  echo "| os | metric | now | change |"
+  echo "|---|---|---|---|"
+  { [ -f "$tmp.gap1" ] && sort -u -t "$TAB" -k1,2 "$tmp.gap1" | while IFS="$TAB" read -r row metric det; do
+	# one lane's detail, cut short: the full list is in the stage 1 vs 2 table
+	[ ${#det} -le 90 ] || det="$(printf '%s' "$det" | cut -c1-90)…"
+	printf '%s\t%s\t◐ client changes the rows (%s)\t(A)\n' "$row" "$metric" "$det"; done
+    [ -f "$tmp.hand1" ] && cat "$tmp.hand1" | while IFS="$TAB" read -r row metric lvl why change; do
+	printf '%s\t%s\t%s %s\t%s\n' "$row" "$metric" "$lvl" "$why" "$change"; done
+    true; } | sort -t "$TAB" -k1,1 -k2,2 | while IFS="$TAB" read -r row metric now change; do
+	echo "| $(osname "$row") | $metric | $now | $change |"; done
+  echo
+  echo "### level 2 — the server should get its metrics"
+  echo
+  echo "| os | metric | symptom |"
+  echo "|---|---|---|"
+  [ -f "$tmp.gap2" ] && sort -u "$tmp.gap2" | while IFS="$TAB" read -r row metric sym; do
+	echo "| $(osname "$row") | $metric | ❌ $sym |"; done
+  true
 } >> "$report"
 rm -f "$tmp" "$tmp".*
 

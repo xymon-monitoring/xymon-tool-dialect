@@ -113,6 +113,13 @@ df_flag() { # os kind(disk|inode)  -> prints the df args, or empty if unknown
 		fl=$(grep -h "emit_df $kind $label" "$f" 2>/dev/null \
 			| sed -n 's/.*emit_df '"$kind"' '"$label"' *\([^;]*\);.*/\1/p' | head -1 \
 			| tr ' \t' '\n\n' | sed -n '/^-/p' | tr '\n' ' ' | sed 's/ *$//')
+		# No flags on the call (Darwin): they live in run_df's own literal
+		# "df -P ..." line -- take that, -i for inode, the other for disk.
+		if [ -z "$fl" ]; then
+			if [ "$kind" = inode ]; then fl=$(grep -oE 'df -P -i' "$f" | head -1)
+			else fl=$(grep -oE 'df -P -[A-HJ-Za-z]+' "$f" | head -1); fi
+			fl=${fl#df }
+		fi
 		if [ "$kind" = inode ]; then
 			case " $fl " in
 				*" -i "*) ;;
