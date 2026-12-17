@@ -9,3 +9,4 @@ linux	mount	mount	util-linux	2.40.4	fedora:41
 linux	uptime	uptime	procps	4.0.4	fedora:41
 linux	ncpu	nproc	gnu-coreutils	9.5	fedora:41
 linux	memstat	cat	gnu-coreutils	9.5	fedora:41
+linux	vmstat	vmstat	procps	4.0.4	fedora:41

@@ -9,3 +9,4 @@ linux	mount	mount	util-linux	2.39.3	ubuntu:24.04
 linux	uptime	uptime	procps	4.0.4	ubuntu:24.04
 linux	ncpu	nproc	gnu-coreutils	9.4	ubuntu:24.04
 linux	memstat	cat	gnu-coreutils	9.4	ubuntu:24.04
+linux	vmstat	vmstat	procps	4.0.4	ubuntu:24.04

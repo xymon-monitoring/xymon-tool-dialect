@@ -1,16 +1,16 @@
 [date]
-Thu Dec 17 12:20:50 UTC 2026
+Thu Dec 17 15:43:25 UTC 2026
 [uname]
-Linux 1a65579f01e5 7.0.0-1018-aws x86_64
+Linux ed31c22cf85d 7.0.0-1020-azure x86_64
 [osversion]
 [uptime]
- 12:20:50 up 0 min,  0 users,  load average: 1.07, 0.29, 0.10
+ 15:43:25 up 0 min,  0 users,  load average: 0.40, 0.09, 0.02
 [who]
 [df]
 Filesystem 1024-blocks Used Available Capacity Mounted on
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/mapper/cow-root 151361008  56719208  94625416  37% /w
+/dev/root            151361008  60301844  91042780  40% /w
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -19,15 +19,15 @@ tmpfs                    65536         0     65536   0% /proc/latency_stats
 tmpfs                    65536         0     65536   0% /proc/timer_list
 [inode]
 Filesystem Inodes Used Available Capacity Mounted on
-tmpfs                  2009691        16   2009675   0% /dev
-shm                    2009691         1   2009690   0% /dev/shm
-/dev/mapper/cow-root  18690560   1036985  17653575   6% /w
+tmpfs                  2045829        16   2045813   0% /dev
+shm                    2045829         1   2045828   0% /dev/shm
+/dev/root             18690560   1037090  17653470   6% /w
 tmpfs                        1         1         0 100% /proc/acpi
-tmpfs                  2009691        16   2009675   0% /proc/interrupts
-tmpfs                  2009691        16   2009675   0% /proc/kcore
-tmpfs                  2009691        16   2009675   0% /proc/keys
-tmpfs                  2009691        16   2009675   0% /proc/latency_stats
-tmpfs                  2009691        16   2009675   0% /proc/timer_list
+tmpfs                  2045829        16   2045813   0% /proc/interrupts
+tmpfs                  2045829        16   2045813   0% /proc/kcore
+tmpfs                  2045829        16   2045813   0% /proc/keys
+tmpfs                  2045829        16   2045813   0% /proc/latency_stats
+tmpfs                  2045829        16   2045813   0% /proc/timer_list
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
@@ -37,10 +37,10 @@ sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
 cgroup on /sys/fs/cgroup type cgroup2 (ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting)
 mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
 shm on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime,size=65536k,inode64)
-/dev/mapper/cow-root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/mapper/cow-root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/mapper/cow-root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/mapper/cow-root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
 proc on /proc/bus type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/fs type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/irq type proc (ro,nosuid,nodev,noexec,relatime)
@@ -56,16 +56,16 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16077528      572424    14682016       46476      823088    15180264
+Mem:       16366632      579196    14950664       45248      836772    15455556
 Swap:       3145724           0     3145724
 [ifconfig]
-eth0      Link encap:Ethernet  HWaddr 9A:78:B2:89:4C:5E  
+eth0      Link encap:Ethernet  HWaddr 46:1C:08:2B:58:29  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:10 errors:0 dropped:0 overruns:0 frame:0
+          RX packets:11 errors:0 dropped:0 overruns:0 frame:0
           TX packets:3 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:932 (932.0 B)  TX bytes:126 (126.0 B)
+          RX bytes:1042 (1.0 KiB)  TX bytes:126 (126.0 B)
 
 lo        Link encap:Local Loopback  
           inet addr:127.0.0.1  Mask:255.0.0.0
@@ -86,13 +86,13 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address                                       Foreign Address                                     State       
 [ifstat]
-eth0      Link encap:Ethernet  HWaddr 9A:78:B2:89:4C:5E  
+eth0      Link encap:Ethernet  HWaddr 46:1C:08:2B:58:29  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:10 errors:0 dropped:0 overruns:0 frame:0
+          RX packets:11 errors:0 dropped:0 overruns:0 frame:0
           TX packets:3 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:932 (932.0 B)  TX bytes:126 (126.0 B)
+          RX bytes:1042 (1.0 KiB)  TX bytes:126 (126.0 B)
 
 lo        Link encap:Local Loopback  
           inet addr:127.0.0.1  Mask:255.0.0.0

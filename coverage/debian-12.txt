@@ -9,3 +9,4 @@ linux	mount	mount	util-linux	2.38.1	debian:12
 linux	uptime	uptime	procps	4.0.2	debian:12
 linux	ncpu	nproc	gnu-coreutils	9.1	debian:12
 linux	memstat	cat	gnu-coreutils	9.1	debian:12
+linux	vmstat	vmstat	procps	4.0.2	debian:12
