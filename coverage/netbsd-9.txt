@@ -10,3 +10,4 @@ netbsd	uptime	uptime	netbsd	9.5	netbsd-9
 netbsd	ncpu	sysctl	netbsd	9.5	netbsd-9
 netbsd	memstat	vmstat	netbsd	9.5	netbsd-9
 netbsd	physmem	sysctl	netbsd	9.5	netbsd-9
+netbsd	memcmp	sh	netbsd	9.5	netbsd-9

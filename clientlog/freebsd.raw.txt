@@ -5,6 +5,6 @@ devfs                1.0k      0B    1.0k     0%    /dev
 /dev/gpt/efiboot0     34M    668k     33M     2%    /boot/efi
 [inode]
 Filesystem        1K-blocks    Used     Avail Capacity iused    ifree %iused  Mounted on
-/dev/gpt/rootfs   208194984 3134820 188404568     2%   49888 26916126    0%   /
+/dev/gpt/rootfs   208194984 3135308 188404080     2%   50016 26915998    0%   /
 devfs                     1       0         1     0%       0        0     -   /dev
 /dev/gpt/efiboot0     32764     652     32111     2%       0        0     -   /boot/efi

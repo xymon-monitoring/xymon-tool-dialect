@@ -1,12 +1,12 @@
 [disk]
 Filesystem           1024-blocks    Used Available Capacity Mounted on
-overlay              151361008  60301180  91043444  40% /
+overlay              151361008  56719140  94625484  37% /
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/root            151361008  60301180  91043444  40% /w
-/dev/root            151361008  60301180  91043444  40% /etc/resolv.conf
-/dev/root            151361008  60301180  91043444  40% /etc/hostname
-/dev/root            151361008  60301180  91043444  40% /etc/hosts
+/dev/mapper/cow-root 151361008  56719140  94625484  37% /w
+/dev/mapper/cow-root 151361008  56719140  94625484  37% /etc/resolv.conf
+/dev/mapper/cow-root 151361008  56719140  94625484  37% /etc/hostname
+/dev/mapper/cow-root 151361008  56719140  94625484  37% /etc/hosts
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -17,18 +17,18 @@ tmpfs                    65536         0     65536   0% /proc/timer_list
 tmpfs                        4         0         4   0% /sys/firmware
 [inode]
 Filesystem              Inodes      Used Available Capacity Mounted on
-overlay               18690560   1036924  17653636   6% /
-tmpfs                  2045829        16   2045813   0% /dev
-shm                    2045829         1   2045828   0% /dev/shm
-/dev/root             18690560   1036924  17653636   6% /w
-/dev/root             18690560   1036924  17653636   6% /etc/resolv.conf
-/dev/root             18690560   1036924  17653636   6% /etc/hostname
-/dev/root             18690560   1036924  17653636   6% /etc/hosts
+overlay               18690560   1036966  17653594   6% /
+tmpfs                  2009691        16   2009675   0% /dev
+shm                    2009691         1   2009690   0% /dev/shm
+/dev/mapper/cow-root  18690560   1036966  17653594   6% /w
+/dev/mapper/cow-root  18690560   1036966  17653594   6% /etc/resolv.conf
+/dev/mapper/cow-root  18690560   1036966  17653594   6% /etc/hostname
+/dev/mapper/cow-root  18690560   1036966  17653594   6% /etc/hosts
 tmpfs                        1         1         0 100% /proc/acpi
-tmpfs                  2045829        16   2045813   0% /proc/interrupts
-tmpfs                  2045829        16   2045813   0% /proc/kcore
-tmpfs                  2045829        16   2045813   0% /proc/keys
-tmpfs                  2045829        16   2045813   0% /proc/latency_stats
+tmpfs                  2009691        16   2009675   0% /proc/interrupts
+tmpfs                  2009691        16   2009675   0% /proc/kcore
+tmpfs                  2009691        16   2009675   0% /proc/keys
+tmpfs                  2009691        16   2009675   0% /proc/latency_stats
 tmpfs                        1         1         0 100% /proc/scsi
-tmpfs                  2045829        16   2045813   0% /proc/timer_list
+tmpfs                  2009691        16   2009675   0% /proc/timer_list
 tmpfs                        1         1         0 100% /sys/firmware

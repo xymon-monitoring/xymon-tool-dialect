@@ -12,7 +12,7 @@
 | netbsd-10 | green | green | green | green | green |  |
 | netbsd-9 | green | green | green | green | green |  |
 | netbsd | green | green | green | green | green |  |
-| openbsd | green | green | green | green | green | memory: percentage out of range: -135%; memory: impossible values: used -2749M of 2031M |
+| openbsd | green | green | green | green | green | memory: percentage out of range: -77%; memory: impossible values: used -1577M of 2031M |
 | rockylinux-9 | green | red | green | green | green |  |
 | solaris-11.4 | green | clear | green | green | green |  |
 | ubuntu-24.04 | green | red | green | green | green |  |

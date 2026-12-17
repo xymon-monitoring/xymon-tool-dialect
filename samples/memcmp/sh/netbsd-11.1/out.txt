@@ -1,0 +1,105 @@
+[meminfo-1096]
+Total:6143
+Free:5728
+Actual:337
+Swaptotal:6143
+Swapused:0
+[vmstat-s]
+     4096 bytes per page
+        8 page colors
+  1518062 pages managed
+  1466787 pages free
+    24690 pages active
+        0 pages inactive
+        0 pages paging
+     4860 pages wired
+        1 reserve pagedaemon pages
+       20 reserve kernel pages
+    47443 boot kernel pages
+     9279 kernel pool pages
+    11068 anonymous pages
+    14848 cached file pages
+     4896 cached executable pages
+     1024 minimum free pages
+     1365 target free pages
+   506020 maximum wired pages
+        1 swap devices
+  1572858 swap pages
+        0 swap pages in use
+        0 swap allocations
+   280409 total faults taken
+   275573 traps
+    17080 device interrupts
+    37983 CPU context switches
+    20609 software interrupts
+   641253 system calls
+        0 pagein requests
+        0 pageout requests
+        0 pages swapped in
+        0 pages swapped out
+      723 forks total
+      109 forks blocked parent
+      109 forks shared address space with parent
+   246862 pagealloc desired color avail
+        0 pagealloc desired color not avail
+   202811 pagealloc local cpu avail
+    44051 pagealloc local cpu not avail
+        0 faults with no memory
+        0 faults with no anons
+        0 faults had to wait on pages
+        0 faults found released page
+     1446 faults relock (1446 ok)
+    46598 anon page faults
+        0 anon retry faults
+    31529 amap copy faults
+    45155 neighbour anon page faults
+   282302 neighbour object page faults
+    84172 locked pager get faults
+     1446 unlocked pager get faults
+    23804 anon faults
+    22794 anon copy on write faults
+    68418 object faults
+    15753 promote copy faults
+   147516 promote zero fill faults
+     1261 faults upgraded lock
+        1 faults couldn't upgrade lock
+        0 times daemon wokeup
+        0 revolutions of the clock hand
+        0 pages freed by daemon
+        0 pages scanned by daemon
+        0 anonymous pages scanned by daemon
+        0 object pages scanned by daemon
+        0 pages reactivated
+        0 pages found busy by daemon
+        0 total pending pageouts
+        0 pages deactivated
+      114 per-cpu stats synced
+      917 anon pages possibly dirty
+    10151 anon pages dirty
+        0 anon pages clean
+     1008 file pages possibly dirty
+      752 file pages dirty
+    17984 file pages clean
+   161470 total name lookups
+   102224 good hits
+     5737 negative hits
+     1720 bad hits
+        0 false hits
+    51789 miss
+        0 too long
+      126 pass2 hits
+      199 2passes
+      101 reverse hits
+        0 reverse miss
+        0 access denied
+          cache hits (63% pos + 3% neg) system 0% per-process
+          deletions 1%, falsehits 0%, toolong 0%
+
+[sysctl]
+hw.physmem64 = 6441902080
+[meminfo-1096-after]
+Total:6143
+Free:5728
+Actual:337
+Swaptotal:6143
+Swapused:0

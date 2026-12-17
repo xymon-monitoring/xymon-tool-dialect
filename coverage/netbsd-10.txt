@@ -10,3 +10,4 @@ netbsd	uptime	uptime	netbsd	10.2	netbsd-10
 netbsd	ncpu	sysctl	netbsd	10.2	netbsd-10
 netbsd	memstat	vmstat	netbsd	10.2	netbsd-10
 netbsd	physmem	sysctl	netbsd	10.2	netbsd-10
+netbsd	memcmp	sh	netbsd	10.2	netbsd-10
