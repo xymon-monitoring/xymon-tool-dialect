@@ -13,6 +13,7 @@ has been sent to the xymon repo.
 Not checked: the patched client scripts on the real systems (the lanes run
 xymon main's client; only the output of the commands they would run).
 `comment-1090.md`: the draft comment for xymon #1090 (NetBSD, #1096).
+`pr-*.md`: the description of each pull request, title on its first line.
 The NetBSD prototype (`../prototypes/`) predates the shared readers: a NetBSD
 pull request would use `vmstat_s_value()` and `sysctl_value()` instead.
 
