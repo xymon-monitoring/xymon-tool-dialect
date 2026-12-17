@@ -104,7 +104,10 @@ local `nc` on the XYMSRV port), and prints the SERVER's verdict:
 last captured) and prints one row per lane: the disk, inode, memory, procs
 and ports colours (PROC/PORT rules that any live host meets, so a non-green
 procs or ports means the server could not read the section), a metric-by-metric check of disk/inode (the values xymond_client
---debug says it extracted, against the client's row for that mount), `none` where the server produced no status at all (it skips a memory
+--debug says it extracted, against the client's row for that mount), and the
+same run again on each lane's native copy (`tools/native.sh`: what the client
+converts replaced by the tool's own output), so the matrix's third value asks
+whether the server would cope if the client sent native output, `none` where the server produced no status at all (it skips a memory
 report it cannot compute without a word), and any impossible memory value.
 
 So the four hops are exercised for real — tool → clientlog → `xymond_client`

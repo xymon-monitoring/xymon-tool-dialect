@@ -136,7 +136,10 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 
 ## levels — native tool (1) / server normalizes (2), per OS
 
-Each cell is level 1 / level 2. 1: ✅ the client sends the tool's output as is, ◐ trimmed
+Each cell is level 1 / level 2 / level 2 on native output. The third asks the real
+server the target question: fed the tool's own output in place of the client's
+conversion (tools/native.sh), does it still get its metrics?
+1: ✅ the client sends the tool's output as is, ◐ trimmed
 (rows or header dropped, sorted), ❌ computed or rewritten on the client. 2: ✅ the
 server gets its metrics, ❌ it cannot (both from the real xymond_client, fed each clientlog).
 · not measured (no data rows: e.g. no socket in a bare container) · n/a no such data (APFS, ZFS)
@@ -145,15 +148,15 @@ Several lanes of one OS: the worst wins. Server verdicts: xymond_client at dc22f
 
 | os | disk | inode | procs | ports | memory |
 |---|---|---|---|---|---|
-| Linux (GNU) | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ |
-| Linux (BusyBox) | ◐ / ✅ | ◐ / ✅ | ❌ / ✅ | ✅ / · | ✅ / ✅ |
-| macOS | ◐ / ❌ | · / n/a | ✅ / ✅ | ◐ / ✅ | ✅ / ✅ |
-| FreeBSD | ◐ / ❌ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ✅ |
-| NetBSD | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ✅ |
-| OpenBSD | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ❌ |
-| Solaris | ◐ / ✅ | · / n/a | ◐ / ✅ | ◐ / ✅ | ◐ / ✅ |
-| AIX | · / · | · / · | ✅ / · | ◐ / · | ◐ / · |
-| HP-UX | · / · | · / · | ✅ / · | ◐ / · | ❌ / · |
+| Linux (GNU) | ◐ / ✅ / ✅ | ◐ / ✅ / ✅ | ✅ / ✅ / ✅ | ✅ / ✅ / ✅ | ✅ / ✅ / ✅ |
+| Linux (BusyBox) | ◐ / ✅ / ✅ | ◐ / ✅ / ✅ | ❌ / ✅ / ✅ | ✅ / · / · | ✅ / ✅ / ✅ |
+| macOS | ◐ / ❌ / ❌ | · / n/a / ❌ | ✅ / ✅ / ✅ | ◐ / ✅ / ✅ | ✅ / ✅ / ✅ |
+| FreeBSD | ◐ / ❌ / ❌ | ◐ / ✅ / ✅ | ✅ / ✅ / ✅ | ◐ / ✅ / ✅ | ❌ / ✅ / ❌ |
+| NetBSD | ◐ / ✅ / ✅ | ◐ / ✅ / ✅ | ✅ / ✅ / ✅ | ◐ / ✅ / ✅ | ❌ / ✅ / ❌ |
+| OpenBSD | ✅ / ✅ / ✅ | ✅ / ✅ / ✅ | ✅ / ✅ / ✅ | ◐ / ✅ / ✅ | ❌ / ❌ / ❌ |
+| Solaris | ◐ / ✅ / ✅ | · / n/a / n/a | ◐ / ✅ / ✅ | ◐ / ✅ / ✅ | ◐ / ✅ / ❌ |
+| AIX | · / · / · | · / · / · | ✅ / · / · | ◐ / · / · | ◐ / · / · |
+| HP-UX | · / · / · | · / · / · | ✅ / · / · | ◐ / · / · | ❌ / · / · |
 
 ## what xymon main should change, per level
 
@@ -198,6 +201,18 @@ Generated from the matrix above, against the xymon commit in XYMON_SHA.
 | macOS | disk | ❌ macos-latest: green: disk: /System/Volumes/Data free read as 103 from "103G": human-readable df, the unit is dropped |
 | FreeBSD | disk | ❌ freebsd: green: disk: / free read as 193 from "193G": human-readable df, the unit is dropped;disk: /boot/efi free read as 33 from "33M": human-readable df, the unit is dropped |
 | OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -95%;memory: impossible values: used -1933M of 2031M |
+
+### level 2 on native output — what the server must read before the client can send it
+
+| os | metric | symptom |
+|---|---|---|
+| macOS | disk | ❌ macos-latest: red: disk: / free read as 103 from "103G": human-readable df, the unit is dropped;disk: /dev free read as 0 from "0B": human-readable df, the unit is dropped;disk: /System/Volumes/VM free read as 103 from "103G": human-readable df, the unit is dropped;disk: /System/Volumes/Preboot free read as 103 from "103G": human-readable df, the unit is dropped;disk: /System/Volumes/Update free read as 103 from "103G": human-readable df, the unit is dropped;disk: /System/Volumes/xarts free read as 519 from "519M": human-readable df, the unit is dropped;disk: /System/Volumes/iSCPreboot free read as 519 from "519M": human-readable df, the unit is dropped;disk: /System/Volumes/Hardware free read as 519 from "519M": human-readable df, the unit is dropped;disk: /System/Volumes/Data free read as 103 from "103G": human-readable df, the unit is dropped;disk: /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/c10eb90af2d4996616c3cd0f6bac0833eb4925fa.asset/.AssetData free read as 22 from "22M": human-readable df, the unit is dropped;disk: /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/6dd55b0d06633a00de6f57ccb910a66a5ba2409a.asset/.AssetData free read as 3150 from "3150k": human-readable df, the unit is dropped;disk: the server read no metrics for /System/Volumes/Data/home |
+| macOS | inode | ❌ macos-latest: green: inode: the server read no metrics for /System/Volumes/Data/home |
+| FreeBSD | disk | ❌ freebsd: green: disk: / free read as 193 from "193G": human-readable df, the unit is dropped;disk: /dev free read as 1 from "1.0k": human-readable df, the unit is dropped;disk: /boot/efi free read as 33 from "33M": human-readable df, the unit is dropped |
+| FreeBSD | memory | ❌ freebsd: yellow: memory: impossible values: used -5715M of 0M |
+| NetBSD | memory | ❌ netbsd: no memory status, though the client sent data |
+| OpenBSD | memory | ❌ openbsd: no memory status, though the client sent data |
+| Solaris | memory | ❌ solaris-11.4: no memory status, though the client sent data |
 
 ### the server's own stages — normalize once, then filter and judge
 

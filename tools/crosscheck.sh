@@ -177,12 +177,15 @@ if [ -f "$ROOT/analysis/level1.tsv" ]; then
 fi
 vd="$ROOT/analysis/verdicts.md"
 if [ -f "$vd" ]; then
-	sed -n 's/^| \([a-z0-9.-]*\) | \([a-z]*\) | \([a-z]*\) | \([a-z]*\) | \([a-z]*\) | \([a-z]*\) | \(.*\) |$/\1\t\2\t\3\t\4\t\5\t\6\t\7/p' "$vd" \
-	| while IFS="$TAB" read -r lane dcol icol mcol pcol ocol notes; do
-		[ "$lane" = lane ] && continue
+	# both tables: "2" the server on the client's output, "2n" on the native copy
+	awk -F'|' '/^## native/ { n = 1 }
+		/^\| [a-z0-9.-]+ \|/ { for (i = 2; i <= 8; i++) gsub(/^ +| +$/, "", $i)
+			if ($2 != "lane") print (n ? "2n" : "2") "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6 "\t" $7 "\t" $8 }' "$vd" \
+	| while IFS="$TAB" read -r tag lane dcol icol mcol pcol ocol notes; do
 		os=$(awk -F"$TAB" 'NR == 1 { print $1 }' "$ROOT/coverage/$lane.txt" 2>/dev/null || true)
 		[ -n "$os" ] || continue
 		cl="$ROOT/clientlog/$lane.txt"
+		if [ "$tag" = 2n ]; then sh "$ROOT/tools/native.sh" "$lane" "$tmp.nat" > /dev/null; cl="$tmp.nat"; fi
 		for m in disk:$dcol:df inode:$icol:inode memory:$mcol:free+meminfo+memory+freemem procs:$pcol:ps ports:$ocol:ports; do
 			metric=${m%%:*}; colour=${m#*:}; colour=${colour%%:*}; secs=${m##*:}
 			has=0
@@ -202,15 +205,18 @@ if [ -f "$vd" ]; then
 				   elif [ "$has" = 0 ]; then l=n/a
 				   else l=✅; fi;;
 			esac
-			[ -z "$sym" ] || printf '%s\t%s\t%s: %s\n' "$(lane_row "$os" "$lane")" "$metric" "$lane" "$sym" >> "$tmp.gap2"
-			printf '%s\t%s\t2\t%s\n' "$(lane_row "$os" "$lane")" "$metric" "$l" >> "$facts"
+			[ -z "$sym" ] || printf '%s\t%s\t%s: %s\n' "$(lane_row "$os" "$lane")" "$metric" "$lane" "$sym" >> "$tmp.gap$tag"
+			printf '%s\t%s\t%s\t%s\n' "$(lane_row "$os" "$lane")" "$metric" "$tag" "$l" >> "$facts"
 		done
 	done
 fi
 { echo
   echo "## levels — native tool (1) / server normalizes (2), per OS"
   echo
-  echo "Each cell is level 1 / level 2. 1: ✅ the client sends the tool's output as is, ◐ trimmed"
+  echo "Each cell is level 1 / level 2 / level 2 on native output. The third asks the real"
+  echo "server the target question: fed the tool's own output in place of the client's"
+  echo "conversion (tools/native.sh), does it still get its metrics?"
+  echo "1: ✅ the client sends the tool's output as is, ◐ trimmed"
   echo "(rows or header dropped, sorted), ❌ computed or rewritten on the client. 2: ✅ the"
   echo "server gets its metrics, ❌ it cannot (both from the real xymond_client, fed each clientlog)."
   echo "· not measured (no data rows: e.g. no socket in a bare container) · n/a no such data (APFS, ZFS)"
@@ -222,8 +228,8 @@ fi
   awk -F"$TAB" '
 	{ k = $1 SUBSEP $2 SUBSEP $3; if (!(k in v) || rank($4) < rank(v[k])) v[k] = $4 }
 	function rank(x) { return x == "?" ? 0 : x == "❌" ? 1 : x == "◐" ? 2 : x == "✅" ? 3 : x == "n/a" ? 4 : 5 }
-	function cell(r, m,   a, b) { a = ((r SUBSEP m SUBSEP 1) in v) ? v[r SUBSEP m SUBSEP 1] : "·"
-		b = ((r SUBSEP m SUBSEP 2) in v) ? v[r SUBSEP m SUBSEP 2] : "·"; return a " / " b }
+	function get(r, m, l) { return ((r SUBSEP m SUBSEP l) in v) ? v[r SUBSEP m SUBSEP l] : "·" }
+	function cell(r, m) { return get(r, m, 1) " / " get(r, m, 2) " / " get(r, m, "2n") }
 	END {
 		n = split("linux/gnu:Linux (GNU) linux/busybox:Linux (BusyBox) darwin:macOS freebsd:FreeBSD netbsd:NetBSD openbsd:OpenBSD sunos:Solaris aix:AIX hp-ux:HP-UX", rows, " ")
 		# names with a space were split: rejoin "Linux (GNU)" etc.
@@ -265,6 +271,13 @@ DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mo
   echo "| os | metric | symptom |"
   echo "|---|---|---|"
   [ -f "$tmp.gap2" ] && sort -u "$tmp.gap2" | while IFS="$TAB" read -r row metric sym; do
+	echo "| $(osname "$row") | $metric | ❌ $sym |"; done
+  echo
+  echo "### level 2 on native output — what the server must read before the client can send it"
+  echo
+  echo "| os | metric | symptom |"
+  echo "|---|---|---|"
+  [ -f "$tmp.gap2n" ] && sort -u "$tmp.gap2n" | while IFS="$TAB" read -r row metric sym; do
 	echo "| $(osname "$row") | $metric | ❌ $sym |"; done
   echo
   echo "### the server's own stages — normalize once, then filter and judge"
