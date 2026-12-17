@@ -13,3 +13,5 @@ ncpu|sysctl|sysctl -n hw.ncpu
 memstat|vmstat|vmstat -s
 # physmem: the helper's Total; vmstat -s has only the pages the kernel manages (analysis/prototypes)
 physmem|sysctl|sysctl hw.physmem64
+# memcmp: helper (#1096) and native output back to back, same moment (analysis/prototypes)
+memcmp|sh|sh tools/samemoment-netbsd-meminfo.sh
