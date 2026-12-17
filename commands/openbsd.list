@@ -11,3 +11,5 @@ uptime|uptime|uptime
 ncpu|sysctl|sysctl -n hw.ncpu
 # memstat: native memory counters, proposed for xymon (#1090/#1066); not a xymon section yet
 memstat|vmstat|vmstat -s
+# fix check (verification only): openbsd-meminfo.c with the 64-bit physmem fix NetBSD got in 2008
+memory-fix|sh|sh tools/fixcheck-openbsd-meminfo.sh

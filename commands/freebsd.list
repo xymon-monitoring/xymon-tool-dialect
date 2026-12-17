@@ -11,3 +11,5 @@ uptime|uptime|uptime
 ncpu|sysctl|sysctl -n hw.ncpu
 # memstat: native memory counters, proposed for xymon (#1090/#1066); not a xymon section yet
 memstat|sysctl|sysctl hw.physmem hw.pagesize vm.stats.vm kstat.zfs.misc.arcstats
+# fix checks (verification only, not xymon commands): the macOS-style -k fix for FreeBSD disk
+disk-k|df|df -k
