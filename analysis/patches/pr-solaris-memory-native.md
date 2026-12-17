@@ -1,12 +1,14 @@
 **Title:** Solaris: free memory from [vmstat] by its heading, in a global zone
 
+Depends-on: #1099
+
 The Solaris client runs vmstat twice: `vmstat 300 2` in the background, sent whole with its headings in `[vmstat]` for the graphs, and `vmstat 1 2` cut to its last row in `[memory]`, from which the handler takes free memory by position: the fifth number.
 
 A step of #1066 (the client sends the tools' own output, the server computes the figures): the handler now takes free memory from `[vmstat]`, its `free` column found by its heading, on the last row. Free memory is a current value, not an average over the interval, so that row is as good as `[memory]`'s. A new reader, `vmstat_column()`, does it; AIX sends the same table, and #546's per-OS positional layouts of `[vmstat]` could be read the same way. **The client does not change.**
 
 Only from a global zone, the one that sends `[swaplist]`: in a non-global zone, vmstat's free is the whole system's, and `[memory]` carries the zone's, computed by the client. Without `[vmstat]` (the first run after the client starts), or with a table it cannot read, the handler goes back to `[memory]`. Once servers have this, the client can stop running `vmstat 1 2` in a global zone. The figures do not change, so there is no release note.
 
-**Builds on #1099**, which adds the readers `vmstat_column()` sits next to; its first commit is #1099's.
+This branch is built on #1099, which adds the readers it uses, so its diff shows #1099's commit until #1099 lands.
 
 ### Pre-review
 

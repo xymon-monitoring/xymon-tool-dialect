@@ -1,10 +1,12 @@
 **Title:** NetBSD: memory from vmstat -s and sysctl hw.physmem64, with Actual
 
+Depends-on: #1099
+
 NetBSD fills free memory with the page cache, so its Real/Physical row sits near 100% on a host that has run for a while, and the memory status has no Actual/Virtual row to say what is really in use (#1090).
 
 A step of #1066 (the client sends the tools' own output, the server computes the figures): the client now also sends `vmstat -s` in `[vmstat-s]` and `sysctl hw.physmem64` in `[sysctl]`, and the NetBSD handler takes memory from them: Total from `hw.physmem64`, Real/Physical from the free pages, Actual/Virtual from the free, cached file and cached executable pages (the formula of #1096), Swap/Page from `vmstat -s`. It keeps sending the helper's `[meminfo]`, which older servers read, and the handler goes back to it when a figure is missing or cannot be true.
 
-**Builds on #1099**, which adds the readers this uses; its first commit is #1099's. Refs #1090, #1096.
+This branch is built on #1099, which adds the readers it uses, so its diff shows #1099's commit until #1099 lands.
 
 ### Pre-review
 
