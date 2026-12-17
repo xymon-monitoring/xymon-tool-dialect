@@ -11,7 +11,7 @@ One OS per pull request, from bonomani/xymon, each with its tests under
 | #1099 OpenBSD memory, native | `xymon-openbsd-memory-native.patch` | main at dc22fa9 |
 | #1100 NetBSD memory, native, with Actual | `xymon-netbsd-memory-native.patch` | #1099 |
 | #1101 FreeBSD memory total, native | `xymon-freebsd-memory-native.patch` | #1099 |
-| #1102 Solaris free memory, vmstat by heading | `xymon-solaris-memory-native.patch` | #1099 |
+| #1102 Solaris free memory from [vmstat] by heading (server only) | `xymon-solaris-memory-native.patch` | #1099 |
 
 Not done: disk, the #1066 way (the client sends every df row, the server
 filters by filesystem type with [mount]): it needs an analysis.cfg syntax

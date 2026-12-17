@@ -1,46 +1,30 @@
-diff --git a/client/xymonclient-sunos.sh b/client/xymonclient-sunos.sh
-index bd827578..5ebd1118 100755
---- a/client/xymonclient-sunos.sh
-+++ b/client/xymonclient-sunos.sh
-@@ -83,7 +83,13 @@ esac
- echo "[memory]"
- case $ZTYPE in
- global|Global)
--   vmstat 1 2 | tail -1
-+   VMSTAT12=`vmstat 1 2`
-+   echo "$VMSTAT12" | tail -1
-+   # The tool's own output (#1066): the server takes free memory from it by
-+   # its heading when it knows it, and from the line above when it does not.
-+   # A global zone only: in a non-global zone, the line above is the zone's.
-+   echo "[vmstat-1-2]"
-+   echo "$VMSTAT12"
-    ;;
- *)
-    # need to modify vmstat output in a non-global zone
 diff --git a/tests/analysis/memory-solaris-native.sh b/tests/analysis/memory-solaris-native.sh
 new file mode 100755
-index 00000000..bd75ba1b
+index 00000000..d6508c30
 --- /dev/null
 +++ b/tests/analysis/memory-solaris-native.sh
-@@ -0,0 +1,83 @@
+@@ -0,0 +1,92 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +#
 +# tests/analysis/memory-solaris-native.sh
 +#
 +# The Solaris backend takes free memory from the tool's own output (#1066):
-+# a global zone sends "vmstat 1 2" as it prints in [vmstat-1-2], next to
-+# [memory], vmstat's last row alone, which older servers read by position.
-+# The column is found by its heading, "free", on the last row of numbers.
++# [vmstat], "vmstat 300 2" as the client already sends it, headings included,
++# its "free" column found by its heading on the last row. Free memory is a
++# current value, so that row is as good as [memory], the last row of
++# "vmstat 1 2" read by position. Only from a global zone, the one that sends
++# [swaplist]: in a non-global zone vmstat's free is the whole system's, and
++# [memory] carries the zone's.
 +#
 +# Pinned here, through the real xymond_client in --local --no-update mode:
 +#
-+#   - free memory is the "free" column of [vmstat-1-2]'s last row, whatever
-+#     column it is, and wins over [memory]
-+#   - [vmstat-1-2] alone is enough, with [prtconf] and the swap sections
-+#   - a table without a "free" heading, or whose last row does not have as
-+#     many columns as the heading, is not used: back to [memory]
-+#   - a client with [memory] only is read as before
++#   - global zone: free memory is the "free" column of [vmstat]'s last row,
++#     whatever column it is, and wins over [memory]
++#   - no [swaplist] (a non-global zone): [memory], as before
++#   - no [vmstat] (the first run after the client starts), a table without a
++#     "free" heading, or a last row that does not have as many columns as the
++#     heading: back to [memory]
 +
 +set -euo pipefail
 +# shellcheck source=tests/lib/assert.sh
@@ -52,20 +36,21 @@ index 00000000..bd75ba1b
 +mkdir -p "$work/home"
 +: > "$work/analysis.cfg"
 +
-+# 6144M of memory. [vmstat-1-2]'s last row has 2097152K free (2048M), so 4096M
-+# used (66%); its first row has other figures, to show the last row is read.
-+# [memory] has 1048576K free (1024M), so 5120M used: it shows which was read.
++# 6144M of memory. [vmstat]'s last row has 2097152K free (2048M), so 4096M
++# used (66%); its first row, the averages since boot, has other figures, to
++# show the last row is read. [memory] has 1048576K free (1024M), so 5120M
++# used: it shows which was read.
 +prtconf() { printf '[prtconf]\nSystem Configuration:  Oracle Corporation  i86pc\nMemory size: 6144 Megabytes\n'; }
 +memory() { printf '[memory]\n 0 0 0 6423664 1048576 12 62 0  0  0  0  0  0  0  0  0  570  137  252  0  0 100\n'; }
-+vmstat12() {
-+	echo '[vmstat-1-2]'
++vmstat() {
++	echo '[vmstat]'
 +	echo ' kthr      memory            page            disk          faults      cpu'
 +	echo ' r b w   swap  free  re  mf pi po fr de sr b0 s0 -- --   in   sy   cs us sy id'
 +	echo ' 0 0 0 6259632 3145728 5614 19178 13 0 0 0 0 468 1 0 0 3795 102077 32046 9 15 76'
 +	echo ' 0 0 0 6434968 2097152 12 62 0  0  0  0  0 173 0  0  0  770  204  599  0  1 99'
 +}
-+swap() {
-+	printf '[swap]\ntotal: 187960k bytes allocated + 115824k reserved = 303784k used, 6424228k available\n'
++swap() { printf '[swap]\ntotal: 187960k bytes allocated + 115824k reserved = 303784k used, 6424228k available\n'; }
++swaplist() {
 +	printf '[swaplist]\nswapfile                 dev            swaplo      blocks        free encrypted\n'
 +	printf '/dev/zvol/dsk/rpool/swap 223,1               0     4194304     4194304       yes\n'
 +}
@@ -77,158 +62,50 @@ index 00000000..bd75ba1b
 +		"$XYMOND_CLIENT" --local --no-update --config="$work/analysis.cfg" \
 +		2>"$work/stderr.log" || fail "xymond_client exited non-zero: $(cat "$work/stderr.log")"
 +}
-+mem() {	# the memory status, blanks squeezed
-+	sed -n "/^status $1,test\\.memory /,/^\$/p" | tr -s ' '
++mem() {	# the memory status, blanks squeezed. In --local mode the vmstat data
++	# message ends without a newline, so the status can start mid-line.
++	awk -v s="status $1,test.memory " 'f && /^$/ { exit } { i = index($0, s) } i { $0 = substr($0, i); f = 1 } f' | tr -s ' '
 +}
 +
-+out=$( { prtconf; memory; vmstat12; swap; } | run native | mem native)
++out=$( { prtconf; memory; swap; swaplist; vmstat; } | run global | mem global)
 +assert_contains "Real/Physical 4096M 6144M" "$out" \
-+	"free memory was not taken from the last row of [vmstat-1-2] (want 4096M used of 6144M)"
++	"a global zone's free memory was not taken from the last row of [vmstat] (want 4096M used of 6144M)"
 +
-+out=$( { prtconf; vmstat12; swap; } | run vmstatonly | mem vmstatonly)
++out=$( { prtconf; swap; swaplist; vmstat; } | run vmstatonly | mem vmstatonly)
 +assert_contains "Real/Physical 4096M 6144M" "$out" \
-+	"[vmstat-1-2] without [memory] must be enough"
++	"a global zone's [vmstat] without [memory] must be enough"
 +
-+out=$( { prtconf; memory; vmstat12 | sed 's/^ r b w   swap  free /  r b w   free  swap /; s/6434968 2097152/2097152 6434968/'; swap; } | run moved | mem moved)
++out=$( { prtconf; memory; swap; vmstat; } | run zone | mem zone)
++assert_contains "Real/Physical 5120M 6144M" "$out" \
++	"without [swaplist] (a non-global zone), free memory must come from [memory], the zone's"
++
++out=$( { prtconf; memory; swap; swaplist; } | run firstrun | mem firstrun)
++assert_contains "Real/Physical 5120M 6144M" "$out" \
++	"without [vmstat] (the first run), free memory must come from [memory]"
++
++out=$( { prtconf; memory; swap; swaplist; vmstat | sed 's/^ r b w   swap  free /  r b w   free  swap /; s/6434968 2097152/2097152 6434968/'; } | run moved | mem moved)
 +assert_contains "Real/Physical 4096M 6144M" "$out" \
 +	"the free column must be found by its heading, not by its position"
 +
-+out=$( { prtconf; memory; vmstat12 | sed 's/  free / avail /'; swap; } | run noheading | mem noheading)
++out=$( { prtconf; memory; swap; swaplist; vmstat | sed 's/  free / avail /'; } | run noheading | mem noheading)
 +assert_contains "Real/Physical 5120M 6144M" "$out" \
 +	"a table without a free heading must not be used: back to [memory]"
 +
-+out=$( { prtconf; memory; vmstat12 | sed '$s/ 99$//'; swap; } | run short | mem short)
++out=$( { prtconf; memory; swap; swaplist; vmstat | sed '$s/ 99$//'; } | run short | mem short)
 +assert_contains "Real/Physical 5120M 6144M" "$out" \
 +	"a last row with fewer columns than the heading must not be used: back to [memory]"
 +
-+out=$( { prtconf; memory; swap; } | run old | mem old)
-+assert_contains "Real/Physical 5120M 6144M" "$out" \
-+	"a client with [memory] only must be read as before"
-+
-+pass "Solaris free memory comes from vmstat 1 2 by its heading, and from [memory] when it is not there"
-diff --git a/tests/client/memory-solaris-sections.sh b/tests/client/memory-solaris-sections.sh
-new file mode 100755
-index 00000000..0ce8c21a
---- /dev/null
-+++ b/tests/client/memory-solaris-sections.sh
-@@ -0,0 +1,91 @@
-+#!/usr/bin/env bash
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+#
-+# tests/client/memory-solaris-sections.sh
-+#
-+# A Solaris global zone sends "vmstat 1 2" as it prints in [vmstat-1-2]
-+# (#1066), after [memory], vmstat's last row alone, which older servers read
-+# by position. A non-global zone sends [memory] only: its free column is
-+# computed for the zone, and vmstat's own would be the whole system's. The
-+# server side is tests/analysis/memory-solaris-native.sh.
-+#
-+# The block from [memory] to [swap] is cut out of the script and run with
-+# vmstat, prtconf, swap and prstat stubbed, so it runs on any platform.
-+#
-+# Pinned here:
-+#   - global zone: [memory] is the last row of vmstat 1 2, as before, and
-+#     [vmstat-1-2] is vmstat's whole output; vmstat runs once
-+#   - non-global zone: no [vmstat-1-2]
-+
-+set -euo pipefail
-+# shellcheck source=tests/lib/assert.sh
-+. "$(dirname "$0")/../lib/assert.sh"
-+
-+ROOT=$(find_root)
-+SCRIPT="$ROOT/client/xymonclient-sunos.sh"
-+[ -f "$SCRIPT" ] || fail "missing $SCRIPT"
-+
-+work=$(mktempdir)
-+SNIPPET="$work/memory-sections.sh"
-+STUBS="$work/bin"
-+mkdir -p "$STUBS"
-+
-+# From [memory] up to, not including, [swap].
-+sed -n '/^echo "\[memory\]"/,/^echo "\[swap\]"/p' "$SCRIPT" | sed '$d' > "$SNIPPET"
-+grep -q 'echo "\[memory\]"' "$SNIPPET" || fail "could not cut the memory block out of $SCRIPT"
-+# The block calls prtconf by its full path.
-+sed -e "s#/usr/sbin/prtconf#$STUBS/prtconf#g" "$SNIPPET" > "$SNIPPET.new"
-+mv "$SNIPPET.new" "$SNIPPET"
-+
-+cat > "$STUBS/vmstat" <<'EOF'
-+#!/bin/sh
-+[ "$*" = "1 2" ] || { echo "vmstat: unexpected arguments: $*" >&2; exit 1; }
-+echo x >> "$VMSTAT_RUNS"
-+echo ' kthr      memory            page            disk          faults      cpu'
-+echo ' r b w   swap  free  re  mf pi po fr de sr b0 s0 -- --   in   sy   cs us sy id'
-+echo ' 0 0 0 6259632 3145728 5614 19178 13 0 0 0 0 468 1 0 0 3795 102077 32046 9 15 76'
-+echo ' 0 0 0 6434968 2097152 12 62 0  0  0  0  0 173 0  0  0  770  204  599  0  1 99'
-+EOF
-+cat > "$STUBS/prtconf" <<'EOF'
-+#!/bin/sh
-+echo 'Memory size: 6144 Megabytes'
-+EOF
-+cat > "$STUBS/swap" <<'EOF'
-+#!/bin/sh
-+echo 'total: 187960k bytes allocated + 115824k reserved = 303784k used, 6424228k available'
-+EOF
-+cat > "$STUBS/prstat" <<'EOF'
-+#!/bin/sh
-+printf 'ZONEID NPROC SWAP RSS MEMORY TIME CPU ZONE\n'
-+printf '     1    30 100M 512M   8.3%% 0:00:01 0.1%% myzone\n'
-+printf 'Total: 30 processes, 200 lwps, load averages: 0.01, 0.02, 0.03\n'
-+printf '     1    30 100M 512M   8.3%% 0:00:01 0.1%% myzone\n'
-+EOF
-+command -v nawk >/dev/null 2>&1 || ln -s "$(command -v awk)" "$STUBS/nawk"
-+chmod +x "$STUBS/vmstat" "$STUBS/prtconf" "$STUBS/swap" "$STUBS/prstat"
-+
-+run_block() {	# ZTYPE
-+	: > "$work/vmstat.runs"
-+	env PATH="$STUBS:$PATH" ZTYPE="$1" VMSTAT_RUNS="$work/vmstat.runs" sh "$SNIPPET" 2>"$work/stderr.log" \
-+		|| fail "the memory block failed in a $1 zone: $(cat "$work/stderr.log")"
-+}
-+
-+out=$(run_block global)
-+want='[memory]
-+ 0 0 0 6434968 2097152 12 62 0  0  0  0  0 173 0  0  0  770  204  599  0  1 99
-+[vmstat-1-2]
-+ kthr      memory            page            disk          faults      cpu
-+ r b w   swap  free  re  mf pi po fr de sr b0 s0 -- --   in   sy   cs us sy id
-+ 0 0 0 6259632 3145728 5614 19178 13 0 0 0 0 468 1 0 0 3795 102077 32046 9 15 76
-+ 0 0 0 6434968 2097152 12 62 0  0  0  0  0 173 0  0  0  770  204  599  0  1 99'
-+assert_equal "$want" "$out" \
-+	"a global zone must send vmstat's last row in [memory], then vmstat 1 2 whole in [vmstat-1-2]"
-+assert_equal 1 "$(grep -c . "$work/vmstat.runs")" \
-+	"vmstat 1 2 takes a second: a global zone must run it once for both sections"
-+
-+out=$(run_block myzone)
-+assert_contains "[memory]" "$out" "a non-global zone must still send [memory]"
-+assert_not_contains "[vmstat-1-2]" "$out" \
-+	"a non-global zone must not send [vmstat-1-2]: vmstat's free column is the whole system's"
-+
-+pass "xymonclient-sunos.sh sends vmstat 1 2 whole in [vmstat-1-2] from a global zone only, next to [memory]"
++pass "Solaris free memory comes from [vmstat] by its heading in a global zone, and from [memory] otherwise"
 diff --git a/xymond/client/solaris.c b/xymond/client/solaris.c
-index cd2d2980..90a432dd 100644
+index cd2d2980..f732e495 100644
 --- a/xymond/client/solaris.c
 +++ b/xymond/client/solaris.c
-@@ -25,6 +25,7 @@ void handle_solaris_client(char *hostname, char *clienttype, enum ostype_t os,
- 	char *topstr;
- 	char *prtconfstr;
- 	char *memorystr;
-+	char *vmstat12str;
- 	char *swapstr;
- 	char *swapliststr;
- 	char *dfstr;
-@@ -53,6 +54,7 @@ void handle_solaris_client(char *hostname, char *clienttype, enum ostype_t os,
- 	inodestr = getdata("inode");
- 	prtconfstr = getdata("prtconf");
- 	memorystr = getdata("memory");
-+	vmstat12str = getdata("vmstat-1-2");
- 	swapstr = getdata("swap");
- 	swapliststr = getdata("swaplist");
- 	msgsstr = getdata("msgs");
-@@ -80,14 +82,27 @@ void handle_solaris_client(char *hostname, char *clienttype, enum ostype_t os,
+@@ -80,14 +80,30 @@ void handle_solaris_client(char *hostname, char *clienttype, enum ostype_t os,
  	unix_ifstat_report(hostname, clienttype, os, hinfo, fromline, timestr, ifstatstr);
  	unix_vmstat_report(hostname, clienttype, os, hinfo, fromline, timestr, vmstatstr);
  
 -	if (prtconfstr && memorystr && (swapstr || swapliststr)) {
-+	if (prtconfstr && (memorystr || vmstat12str) && (swapstr || swapliststr)) {
++	if (prtconfstr && (memorystr || (vmstatstr && swapliststr)) && (swapstr || swapliststr)) {
  		long memphystotal, memphysfree, memswapused, memswapfree;
  		char *p;
  
@@ -237,14 +114,17 @@ index cd2d2980..90a432dd 100644
  		if (p && (sscanf(p, "\nMemory size: %ld Megabytes", &memphystotal) == 1)) ;
 -		if (sscanf(memorystr, "%*d %*d %*d %*d %ld", &memphysfree) == 1) memphysfree /= 1024;
 +		/*
-+		 * Free memory from the tool's own output (#1066): [vmstat-1-2] is
-+		 * "vmstat 1 2" as it prints, its column found by its heading. A
-+		 * global zone sends it next to [memory], vmstat's last row alone,
-+		 * which older servers read by position; a non-global zone sends
-+		 * [memory] only, its free column computed for the zone.
++		 * Free memory from the tool's own output (#1066): [vmstat] is
++		 * "vmstat 300 2" as it prints, headings included; free memory is a
++		 * current value, so its last row is as good as [memory]'s, vmstat's
++		 * last row of "vmstat 1 2" read by position. Only from a global zone,
++		 * the one that sends [swaplist]: in a non-global zone, vmstat's free
++		 * is the whole system's, and [memory] carries the zone's. Without
++		 * [vmstat] (the first run after the client starts) or with a table
++		 * it cannot read, back to [memory].
 +		 */
-+		if (vmstat12str) {
-+			long long kb = vmstat_column(vmstat12str, "free");
++		if (vmstatstr && swapliststr) {
++			long long kb = vmstat_column(vmstatstr, "free");
 +
 +			if (kb >= 0) memphysfree = kb / 1024;
 +		}
