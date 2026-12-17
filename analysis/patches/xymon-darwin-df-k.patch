@@ -1,0 +1,212 @@
+diff --git a/client/xymonclient-darwin.sh b/client/xymonclient-darwin.sh
+index 2ce38126..c6086ded 100755
+--- a/client/xymonclient-darwin.sh
++++ b/client/xymonclient-darwin.sh
+@@ -360,7 +360,7 @@ fs_guarded() {
+ 	_oifs=$IFS
+ 	# The two lists split differently, and the caller has already set IFS to
+ 	# newline for the mount points: taking that for the flags too would hand df
+-	# the single unknown option "-P -H", and every guarded mount would report
++	# the single unknown option "-P -k", and every guarded mount would report
+ 	# unavailable while its server was answering perfectly.
+ 	IFS=' '
+ 	# shellcheck disable=SC2086
+@@ -445,6 +445,10 @@ emit_df() {
+ # change (or a config mistake) filters everything away, the marker turns the
+ # column yellow instead of silently blanking disk monitoring.
+ if [ -n "$FILESYSTEMS" ] || [ -n "$FILESYSTEMS_REMOTE" ]; then
++	# Sizes in KB (-k), not human-readable (-H): the server reads each value
++	# as a number, so "103G" would be taken as 103 and an absolute threshold
++	# (DISK / 1000U) or the graph would be wrong. df -P -k heads the free
++	# column "Available", which darwin.c accepts.
+ 	# Render the table by probing each path; emit_df turns empty output (every
+ 	# probe failed) into a failure marker. A partial run still prints rows. The
+ 	# hard-blocking mounts are appended from the sentinel, headerless -- and
+@@ -454,16 +458,16 @@ if [ -n "$FILESYSTEMS" ] || [ -n "$FILESYSTEMS_REMOTE" ]; then
+ 	 set -f		# a mountpoint containing a glob char must not expand
+ 	 if [ -n "$FILESYSTEMS" ]; then
+ 	   set $FILESYSTEMS
+-	   df -P -H $1; shift
++	   df -P -k $1; shift
+ 	   while test $# -gt 0
+ 	   do
+-	     df -P -H $1 | tail -1 | sed 's/\([^ ]\) \([^ ]\)/\1_\2/g'
++	     df -P -k $1 | tail -1 | sed 's/\([^ ]\) \([^ ]\)/\1_\2/g'
+ 	     shift
+ 	   done
+ 	 elif [ -n "$FILESYSTEMS_REMOTE" ]; then
+-	   df -P -H / | head -1
++	   df -P -k / | head -1
+ 	 fi
+-	 fs_guarded disk "-P -H" "$FILESYSTEMS_REMOTE") | column -t -s " " | sed -e 's!Mounted *on!Mounted on!' )
++	 fs_guarded disk "-P -k" "$FILESYSTEMS_REMOTE") | column -t -s " " | sed -e 's!Mounted *on!Mounted on!' )
+ else
+ 	echo "xymonclient-darwin: no filesystems survived the mount filter; check XYMONCLIENT_FS_* settings" >&2
+ 	_out=""
+diff --git a/releasenotes.d/client-darwin-df-kb.txt b/releasenotes.d/client-darwin-df-kb.txt
+new file mode 100644
+index 00000000..ee0aa613
+--- /dev/null
++++ b/releasenotes.d/client-darwin-df-kb.txt
+@@ -0,0 +1,14 @@
++macOS client -- disk sizes are sent in KB
++-----------------------------------------
++
++The macOS client ran df -P -H, which prints sizes with a unit ("103G"). The
++server reads each value as a number and stopped at the unit, so it took 103 GB
++free as 103: a disk threshold on free space ("DISK / 1000000U") went red on a
++disk that was nowhere near full, and the disk graphs got the same truncated
++values. Percentage thresholds were not affected.
++
++The client now runs df -P -k. Absolute thresholds are in KB, as on the other
++Unix clients; check any "U" level written for macOS against the old,
++truncated figures. A server older than 4.3.32 does not know the "Available"
++heading that df -P -k prints, and reads the free space of such a client as 0:
++upgrade the server first.
+diff --git a/tests/client/fs-filter-darwin.sh b/tests/client/fs-filter-darwin.sh
+index bade021c..380dcea4 100755
+--- a/tests/client/fs-filter-darwin.sh
++++ b/tests/client/fs-filter-darwin.sh
+@@ -55,7 +55,7 @@ FSF_STUB_PARSE='for a in "$@"; do
+ 	esac
+ done'
+ 
+-FSF_ARGV_PLAIN="-P -H $FSF_LOCAL_MP"
++FSF_ARGV_PLAIN="-P -k $FSF_LOCAL_MP"
+ FSF_ARGV_EXCLUDE_PSEUDO=''	# no type filter in df: see fsf_selfcheck
+ 
+ # --- fixtures ----------------------------------------------------------------
+@@ -126,17 +126,17 @@ disk_args=$(printf ' %s ' "$(tr '\n' ' ' < "$DF_LOG")")
+ assert_contains " / " "$disk_args" "INCLUDE_TYPES=read-only surfaces the sealed root"
+ 
+ # The inode report queries every kept filesystem in inode mode -- never disk
+-# mode. The loop body once used "df -P -H" for the second filesystem onwards,
++# mode. The loop body once used disk-mode df for the second filesystem onwards,
+ # which mislabelled disk data as inode data.
+ out=$(fsf_report)
+ inode_args=$(printf ' %s ' "$(tr '\n' ' ' < "$INODE_LOG")")
+ assert_contains " -i " "$inode_args" "the inode report uses df -i"
+-assert_not_contains " -H " "$inode_args" \
+-	"the inode report must not use df -H: that mislabels disk data as inode data"
++assert_not_contains " -k " "$inode_args" \
++	"the inode report must not use df -k: that mislabels disk data as inode data"
+ assert_not_contains "$FSF_NOINODE_MP" "$inode_args" \
+ 	"apfs volumes are never queried for inodes (container-derived ifree)"
+ # Counted, not just inspected: the bad loop sent the 2nd filesystem onwards to
+-# "df -P -H", which lands in the disk log and leaves nothing wrong to see here.
++# disk-mode df, which lands in the disk log and leaves nothing wrong to see here.
+ assert_equal 2 "$(grep -c . "$INODE_LOG")" \
+ 	"every inode-capable filesystem is queried in inode mode, not just the first"
+ assert_contains "$FSF_EXTRA_MP" "$(fsf_section "$out" inode)" \
+diff --git a/tests/client/fs-sentinel-darwin.sh b/tests/client/fs-sentinel-darwin.sh
+index da81cad8..9fdc2cb2 100755
+--- a/tests/client/fs-sentinel-darwin.sh
++++ b/tests/client/fs-sentinel-darwin.sh
+@@ -51,11 +51,11 @@ echo "$*" >> "$DF_CALLS"
+ _inode=; _named=
+ for a in "$@"; do
+ 	case "$a" in
+-		-P|-H) ;;
++		-P|-k) ;;	# -H is rejected: human-readable sizes lose their unit at the server
+ 		-i) _inode=1 ;;
+ 		/*) _named="$_named $a" ;;
+ 		# Real df rejects what it does not know, and the log this stub writes
+-		# joins argv with spaces -- so "-P -H" arriving as one word looks
++		# joins argv with spaces -- so "-P -k" arriving as one word looks
+ 		# exactly like two. Rejecting it here is the only way the test can see
+ 		# the difference between the flags being split and not.
+ 		*) echo "df: illegal option -- $a" >&2; exit 1 ;;
+@@ -122,9 +122,9 @@ assert_equal '0' "$(find "$TMP/probe" -type f | awk 'END { print NR }')" \
+ # sentinel names the whole set in one. With two nfs mounts in the fixture the
+ # two are told apart -- a call naming exactly one of them is the loop reaching
+ # it (#316), and a call naming both is the sentinel doing its job.
+-assert_equal '0' "$(($(grep -c -E '^-P -[Hi] /net2?$' "$DF_CALLS")))" \
++assert_equal '0' "$(($(grep -c -E '^-P -[ki] /net2?$' "$DF_CALLS")))" \
+ 	"the per-path loop must never probe a hard-blocking mount itself"
+-assert_contains "-P -H /net /net2" "$(cat "$DF_CALLS")" \
++assert_contains "-P -k /net /net2" "$(cat "$DF_CALLS")" \
+ 	"the guarded set is probed in one call, behind the sentinel"
+ # A volume whose name ends in "type <word>" is not the NetBSD spelling. Reading
+ # it as one takes the type from the name -- here "backup" -- and the mount then
+@@ -132,7 +132,7 @@ assert_contains "-P -H /net /net2" "$(cat "$DF_CALLS")" \
+ # hangs on exactly the server the sentinel exists to survive.
+ # ... and on the guarded line, not merely somewhere in the log: an unguarded
+ # mount shows up there too, probed by the per-path loop, which is the failure.
+-assert_contains "/Volumes/archive type backup" "$(grep '^-P -H /net ' "$DF_CALLS")" \
++assert_contains "/Volumes/archive type backup" "$(grep '^-P -k /net ' "$DF_CALLS")" \
+ 	"a mount point ending in \"type WORD\" must still be recognised as nfs and guarded"
+ 
+ # --- wedged: both reports surface the mount, each under its own probe ---------
+diff --git a/tests/server/disk-darwin-kb.sh b/tests/server/disk-darwin-kb.sh
+new file mode 100755
+index 00000000..574ee50f
+--- /dev/null
++++ b/tests/server/disk-darwin-kb.sh
+@@ -0,0 +1,52 @@
++#!/usr/bin/env bash
++# SPDX-License-Identifier: GPL-2.0-or-later
++#
++# tests/server/disk-darwin-kb.sh
++#
++# The macOS client sends df -P -k: sizes in KB, the free column headed
++# "Available". Before, it sent df -P -H, whose "103G" the server read as 103 --
++# atol() stops at the unit -- so an absolute threshold ("DISK / 1000000U",
++# free space in the units df prints) went red on a disk with 103 GB free, and
++# the graph got the same truncated numbers.
++#
++# Pinned here, through the real xymond_client in --local --no-update mode: a
++# df -P -k table as macOS prints it, with a "U" threshold on two filesystems,
++# colours only the one whose free KB is under it, and names that figure.
++
++set -euo pipefail
++# shellcheck source=tests/lib/assert.sh
++. "$(dirname "$0")/../lib/assert.sh"
++
++require_bin XYMOND_CLIENT xymond/xymond_client
++
++work=$(mktempdir)
++mkdir -p "$work/home"
++cat > "$work/analysis.cfg" <<'EOF'
++HOST=%.*
++	DISK / 1000000U 500000U
++	DISK /Volumes/Data 1000000U 500000U
++EOF
++
++# / has 105467312 KB (about 100 GB) free, far over both levels; /Volumes/Data
++# has 200000 KB, under the panic level.
++out=$(printf '%s' "@@client|1755640000|127.0.0.1|mac.test|darwin|darwin|
++[df]
++Filesystem      1024-blocks      Used Available Capacity  Mounted on
++/dev/disk3s1s1    482797652  10956988 105467312      10%   /
++/dev/disk3s5      482797652 361502432 105467312      78%   /System/Volumes/Data
++/dev/disk6s1        1000000    800000    200000      80%   /Volumes/Data
++@@
++" | env \
++	XYMONHOME="$work/home" \
++	XYMONTMP="$work" \
++	"$XYMOND_CLIENT" --local --no-update --config="$work/analysis.cfg" \
++	2>"$work/stderr.log") || fail "xymond_client exited non-zero: $(cat "$work/stderr.log")"
++
++assert_contains "/Volumes/Data (200000 units free) has reached the PANIC level (500000 units)" "$out" \
++	"the free KB of /Volumes/Data was not read from the Available column of df -P -k"
++assert_not_contains "&red / (" "$out" \
++	"/ has 105467312 KB free: a U threshold of 1000000 must not colour it"
++assert_not_contains "&yellow / (" "$out" \
++	"/ has 105467312 KB free: a U threshold of 1000000 must not colour it"
++
++pass "xymond reads macOS's df -P -k in KB, so an absolute disk threshold colours only the filesystem that is short"
+diff --git a/xymond/client/darwin.c b/xymond/client/darwin.c
+index 4db17669..c36153ce 100644
+--- a/xymond/client/darwin.c
++++ b/xymond/client/darwin.c
+@@ -66,8 +66,8 @@ void handle_darwin_client(char *hostname, char *clienttype, enum ostype_t os,
+ 
+ 	unix_cpu_report(hostname, clienttype, os, hinfo, fromline, timestr, uptimestr, clockstr, msgcachestr, 
+ 			whostr, 0, psstr, 0, topstr);
+-	/* Both spellings, deliberately: the client sends "Available" since it
+-	   moved to df -P in 4.3.31, and "Avail" before that. Dropping "Avail"
++	/* Both spellings, deliberately: the client sends df -P -k, headed
++	   "Available", and before that df -P -H, headed "Avail". Dropping "Avail"
+ 	   silently loses every older client, and no test can catch it -- the suite
+ 	   only runs the client it ships with. */
+ 	unix_disk_report(hostname, clienttype, os, hinfo, fromline, timestr, "Avail|Available", "Capacity", "Mounted", dfstr);
