@@ -1,8 +1,21 @@
-# Patches for xymon, ready to open as pull requests
+# Patches for xymon, opened as pull requests
 
-Each applies to xymon main at dc22fa9 (`git apply`), one OS per pull request,
-each with its test under `tests/` and its `releasenotes.d/` entry. Nothing here
-has been sent to the xymon repo.
+One OS per pull request, from bonomani/xymon, each with its tests under
+`tests/` and a `releasenotes.d/` entry where an administrator sees a change.
+`pr-*.md` is each description, title on its first line.
+
+| pull request | patch | applies to |
+|---|---|---|
+| #1097 macOS disk in KB | `xymon-darwin-df-k.patch` | main at dc22fa9 |
+| #1098 FreeBSD disk in KB | `xymon-freebsd-df-k.patch` | main at dc22fa9 |
+| #1099 OpenBSD memory, native | `xymon-openbsd-memory-native.patch` | main at dc22fa9 |
+| #1100 NetBSD memory, native, with Actual | `xymon-netbsd-memory-native.patch` | #1099 |
+| #1101 FreeBSD memory total, native | `xymon-freebsd-memory-native.patch` | #1099 |
+| #1102 Solaris free memory, vmstat by heading | `xymon-solaris-memory-native.patch` | #1099 |
+
+Not done: disk, the #1066 way (the client sends every df row, the server
+filters by filesystem type with [mount]): it needs an analysis.cfg syntax
+and a [mount] parser per OS, decisions for the project.
 
 | patch | what | checked |
 |---|---|---|
@@ -31,3 +44,13 @@ before upgrading).
 
 Upstream, separately: `str2ll()` (lib/misc.c) tests `HAVE_STRTOLL`, but
 build/genconfig.sh defines `HAVE_STRTOLL_H`, so it never calls `strtoll()`.
+
+## Review of #1100-#1102 (Codex, another provider, 2026-12-17)
+
+Cut off by the provider's filter before its report; from its log: tests pass
+patched and fail on the previous commit, lint passes, real-sample and
+partial-section matrices as intended, NetBSD Actual equal to the #1096 helper
+at the same moment on 9.5/10.2/11.1. One bug: the NetBSD bound summed the free
+and cached counts before comparing, which can overflow; fixed by checking each
+count against what the previous ones leave, with a test that fails on the old
+bound. Not covered by it: the sentence-by-sentence check of these three.
