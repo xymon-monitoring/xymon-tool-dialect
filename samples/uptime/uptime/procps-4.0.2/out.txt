@@ -1,0 +1,1 @@
+ 06:00:12 up 0 min,  0 user,  load average: 2.18, 0.50, 0.17

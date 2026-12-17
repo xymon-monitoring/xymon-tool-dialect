@@ -1,23 +1,23 @@
 [date]
-Wed Dec 16 23:25:36 UTC 2026
+Thu Dec 17 06:00:26 UTC 2026
 [uname]
-Linux 6e82bbf32084 7.0.0-1020-azure x86_64
+Linux 57dcfb7d231e 7.0.0-1020-azure x86_64
 [osversion]
 Debian trixie/sid
 [uptime]
- 23:25:36 up 0 min,  0 user,  load average: 0.61, 0.13, 0.04
+ 06:00:26 up 8 min,  0 user,  load average: 0.31, 0.17, 0.08
 [who]
 [df]
 Filesystem     1024-blocks     Used Available Capacity Mounted on
 tmpfs                65536        0     65536       0% /dev
 shm                  65536        0     65536       0% /dev/shm
-/dev/root        151361008 60455888  90888736      40% /w
+/dev/root        151361008 60463980  90880644      40% /w
 tmpfs                    4        0         4       0% /proc/acpi
 [inode]
 Filesystem       Inodes   IUsed    IFree IUse% Mounted on
 tmpfs           2045829      16  2045813    1% /dev
 shm             2045829       1  2045828    1% /dev/shm
-/dev/root      18690560 1039655 17650905    6% /w
+/dev/root      18690560 1039860 17650700    6% /w
 tmpfs                 1       1        0  100% /proc/acpi
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/work,nouserxattr)
@@ -47,15 +47,15 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
                total        used        free      shared  buff/cache   available
-Mem:        16366632     1052476    14658044       43460      990980    15314156
+Mem:        16366632      955180    14732556       47264     1017980    15411452
 Swap:        3145724           0     3145724
 [ifconfig]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether 02:fd:f4:8a:25:4b  txqueuelen 0  (Ethernet)
-        RX packets 7662  bytes 35551641 (35.5 MB)
+        ether 8e:3f:96:bb:19:52  txqueuelen 0  (Ethernet)
+        RX packets 7679  bytes 35554316 (35.5 MB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 4186  bytes 280845 (280.8 KB)
+        TX packets 5101  bytes 341211 (341.2 KB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
@@ -75,12 +75,12 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 [netstat]
 Ip:
     Forwarding: 1
-    7650 total packets received
+    7665 total packets received
     0 forwarded
     0 incoming packets discarded
-    7650 incoming packets delivered
-    4182 requests sent out
-    OutTransmits: 4182
+    7665 incoming packets delivered
+    5096 requests sent out
+    OutTransmits: 5096
 Icmp:
     0 ICMP messages received
     0 input ICMP message failed
@@ -94,8 +94,8 @@ Tcp:
     0 failed connection attempts
     0 connection resets received
     0 connections established
-    7647 segments received
-    4180 segments sent out
+    7662 segments received
+    5094 segments sent out
     0 segments retransmitted
     0 bad segments received
     0 resets sent
@@ -109,31 +109,30 @@ Udp:
 UdpLite:
 TcpExt:
     3 TCP sockets finished time wait in fast timer
-    372 packet headers predicted
+    1 delayed acks sent
+    170 packet headers predicted
     4 acknowledgments not containing data payload received
-    4 predicted acknowledgments
-    TCPBacklogCoalesce: 1
-    TCPRcvCoalesce: 1
+    TCPRcvCoalesce: 2
     TCPOrigDataSent: 13
     TCPDelivered: 16
 IpExt:
-    InOctets: 35443457
-    OutOctets: 222129
-    InNoECTPkts: 24629
+    InOctets: 35445810
+    OutOctets: 269657
+    InNoECTPkts: 24584
 MPTcpExt:
 [ports]
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State      
-tcp        0      0 172.17.0.2:42298        91.189.91.83:80         TIME_WAIT  
-tcp        0      0 172.17.0.2:44562        91.189.91.82:80         TIME_WAIT  
-tcp        0      0 172.17.0.2:39562        185.125.190.82:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:51510        185.125.190.82:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:41978        91.189.90.12:80         TIME_WAIT  
+tcp        0      0 172.17.0.2:44758        91.189.91.81:80         TIME_WAIT  
 [ifstat]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether 02:fd:f4:8a:25:4b  txqueuelen 0  (Ethernet)
-        RX packets 7662  bytes 35551641 (35.5 MB)
+        ether 8e:3f:96:bb:19:52  txqueuelen 0  (Ethernet)
+        RX packets 7679  bytes 35554316 (35.5 MB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 4186  bytes 280845 (280.8 KB)
+        TX packets 5101  bytes 341211 (341.2 KB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
@@ -150,10 +149,10 @@ Personalities :
 unused devices: <none>
 [ps]
     PID    PPID USER      STARTED S PRI %CPU         TIME %MEM        RSZ        VSZ CMD
-      1       0 root     23:25:31 S  19  0.2     00:00:00  0.0       1980       2808 sh -c      # net-tools (netstat, ifconfig) is what the Linux client runs for     # ports/routes/ifstat, but modern glibc distros no longer ship it;     # install it on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
-    337       1 root     23:25:35 S  19  0.0     00:00:00  0.0       1824       2808 /bin/sh tools/clientlog.sh
-    348     337 root     23:25:35 S  19  0.0     00:00:00  0.0       2044       2808  \_ sh /w/xymon-client/xymonclient-linux.sh
-    378     348 root     23:25:35 R  19  0.0     00:00:00  0.0       4296       7900      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
+      1       0 root     06:00:16 S  19  0.1     00:00:00  0.0       1980       2808 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+    337       1 root     06:00:25 S  19  0.0     00:00:00  0.0       1844       2808 /bin/sh tools/clientlog.sh
+    352     337 root     06:00:25 S  19  0.0     00:00:00  0.0       2060       2808  \_ sh /w/xymon-client/xymonclient-linux.sh
+    382     352 root     06:00:25 R  19  0.0     00:00:00  0.0       4132       7900      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
 [dpkg]
 ii apt 2.8.4ubuntu0.1
 ii base-files 13ubuntu10.5

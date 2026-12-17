@@ -1,0 +1,6 @@
+    PID    PPID USER      STARTED S PRI %CPU         TIME %MEM        RSZ        VSZ CMD
+      1       0 root     06:00:09 S  19  0.4     00:00:00  0.0       1740       2592 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+    201       1 root     06:00:11 S  19  0.0     00:00:00  0.0       1736       2592 /bin/sh tools/capture.sh
+    214     201 root     06:00:11 S  19  0.0     00:00:00  0.0       1116       2592  \_ /bin/sh tools/capture.sh
+    261     214 root     06:00:11 S  19  0.0     00:00:00  0.0       1664       2592      \_ sh -c ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
+    262     261 root     06:00:11 R  19  0.0     00:00:00  0.0       4380       8104          \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd

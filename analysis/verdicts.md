@@ -5,12 +5,12 @@
 | alpine-3.18 | green | red | green |  |
 | alpine-3.20 | green | red | green |  |
 | busybox-1.36 | green | red | green |  |
-| debian-12 | green | red | none |  |
-| fedora-41 | green | red | none |  |
-| freebsd | green | green | yellow | memory: impossible values: used -5778M of 0M |
+| debian-12 | green | red | green |  |
+| fedora-41 | green | red | green |  |
+| freebsd | green | green | green |  |
 | macos-latest | green | clear | green |  |
-| netbsd | green | green | none |  |
-| openbsd | green | green | none |  |
-| rockylinux-9 | green | red | none |  |
+| netbsd | green | green | green |  |
+| openbsd | green | green | green | memory: percentage out of range: -95%; memory: impossible values: used -1933M of 2031M |
+| rockylinux-9 | green | red | green |  |
 | solaris-11.4 | green | clear | green |  |
 | ubuntu-24.04 | green | red | green |  |

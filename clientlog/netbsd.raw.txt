@@ -1,15 +1,15 @@
 [disk]
 Filesystem 512-blocks Used Available Capacity Mounted on
-/dev/dk0 400550448 2814456 377708472 1% /
-tmpfs 3145456 0 3145456 0% /tmp
+/dev/dk0 400550448 2814752 377708176 1% /
+tmpfs 3145456 48 3145408 1% /tmp
 kernfs 2 2 0 100% /kern
 ptyfs 2 2 0 100% /dev/pts
 procfs 8 8 0 100% /proc
 tmpfs 3145456 0 3145456 0% /var/shm
 [inode]
 Filesystem     512-blocks         Used        Avail %Cap      iUsed     iAvail %iCap Mounted on
-/dev/dk0        400550448      2814456    377708472   1%      35005   12485953    1% /
-tmpfs             3145456            0      3145456   0%          1    1572732    1% /tmp
+/dev/dk0        400550448      2814752    377708176   1%      35030   12485928    1% /
+tmpfs             3145456           48      3145408   1%          4    1572729    1% /tmp
 kernfs                  2            2            0 100%          0          0    0% /kern
 ptyfs                   2            2            0 100%          0          0    0% /dev/pts
 procfs                  8            8            0 100%         25       1019    3% /proc

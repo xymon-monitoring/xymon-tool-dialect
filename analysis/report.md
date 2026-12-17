@@ -8,8 +8,8 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 |---|---|---|---|---|
 | aix | disk | aix-7.3 | PASS | free/cap/mount present |
 | aix | procs | aix-7.3 | PASS | cmd col 'COMMAND' found |
-| darwin | disk | darwin-25.6.0 | MISSING | no sample |
-| darwin | inode | darwin-25.6.0 | MISSING | no sample |
+| darwin | disk | darwin-25.6.0 | PASS | free/cap/mount present |
+| darwin | inode | darwin-25.6.0 | PASS | free/cap/mount present |
 | darwin | ports | darwin-25.6.0 | PASS | state at col 5, addrs at 3/4 |
 | darwin | procs | darwin-25.6.0 | PASS | cmd col 'COMMAND' found |
 | freebsd | disk | freebsd-15.2-RELEASE | PASS | free/cap/mount present |
@@ -39,6 +39,7 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | linux | procs | alpine:3.20 | EMPTY | `ps` ran but printed nothing; no sample to check |
 | linux | procs | busybox:1.36 | EMPTY | `ps` ran but printed nothing; no sample to check |
 | linux | procs | procps-3.3.17 | PASS | cmd col 'CMD' found |
+| linux | procs | procps-4.0.2 | PASS | cmd col 'CMD' found |
 | linux | procs | procps-4.0.4 | PASS | cmd col 'CMD' found |
 | netbsd | disk | netbsd-11.1 | PASS | free/cap/mount present |
 | netbsd | inode | netbsd-11.1 | PASS | free/cap/mount present |
@@ -80,15 +81,15 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | linux | disk | debian-12 | PASS | free/cap/mount present |
 | linux | inode | debian-12 | PASS | free/cap/mount present |
 | linux | ports | debian-12 | PASS | state at col 5, addrs at 3/4 |
-| linux | procs | debian-12 | EMPTY | client sent no [ps] rows |
+| linux | procs | debian-12 | PASS | cmd col 'CMD' found |
 | linux | disk | fedora-41 | PASS | free/cap/mount present |
 | linux | inode | fedora-41 | PASS | free/cap/mount present |
 | linux | ports | fedora-41 | PASS | state at col 5, addrs at 3/4 |
-| linux | procs | fedora-41 | EMPTY | client sent no [ps] rows |
+| linux | procs | fedora-41 | PASS | cmd col 'CMD' found |
 | linux | disk | rockylinux-9 | PASS | free/cap/mount present |
 | linux | inode | rockylinux-9 | PASS | free/cap/mount present |
 | linux | ports | rockylinux-9 | PASS | state at col 5, addrs at 3/4 |
-| linux | procs | rockylinux-9 | EMPTY | client sent no [ps] rows |
+| linux | procs | rockylinux-9 | PASS | cmd col 'CMD' found |
 | linux | disk | ubuntu-24.04 | PASS | free/cap/mount present |
 | linux | inode | ubuntu-24.04 | PASS | free/cap/mount present |
 | linux | ports | ubuntu-24.04 | PASS | state at col 5, addrs at 3/4 |
@@ -110,7 +111,7 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 
 | os | section | lane | result | detail |
 |---|---|---|---|---|
-| darwin | disk | macos-latest | **CHANGED** | header: tool `Filesystem 512-blocks Used Available Capacity iused ifree %iused Mounted on` → client `Filesystem Size Used Avail Capacity Mounted on` · dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/6dd55b0d06633a00de6f57ccb910a66a5ba2409a.asset/.AssetData /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/c10eb90af2d4996616c3cd0f6bac0833eb4925fa.asset/.AssetData /System/Volumes/Data/home /System/Volumes/Hardware /System/Volumes/Preboot /System/Volumes/Update /System/Volumes/VM /System/Volumes/iSCPreboot /System/Volumes/xarts /dev |
+| darwin | disk | macos-latest | **CHANGED** | dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/6dd55b0d06633a00de6f57ccb910a66a5ba2409a.asset/.AssetData /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/c10eb90af2d4996616c3cd0f6bac0833eb4925fa.asset/.AssetData /System/Volumes/Data/home /System/Volumes/Hardware /System/Volumes/Preboot /System/Volumes/Update /System/Volumes/VM /System/Volumes/iSCPreboot /System/Volumes/xarts /dev |
 | freebsd | disk | freebsd | **CHANGED** | dropped 3→2: /dev |
 | freebsd | inode | freebsd | **CHANGED** | dropped 3→1: /boot/efi /dev |
 | linux | disk | alpine-3.18 | **CHANGED** | dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/firmware |
@@ -131,6 +132,7 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 | netbsd | inode | netbsd | **CHANGED** | dropped 6→3: /dev/pts /kern /proc |
 | openbsd | disk | openbsd | SAME | header words and mounts as the tool printed them |
 | openbsd | inode | openbsd | SAME | header words and mounts as the tool printed them |
+| sunos | disk | solaris-11.4 | **CHANGED** | added: /dev |
 
 ## levels — native tool (1) / server normalizes (2), per OS
 
@@ -145,10 +147,10 @@ Several lanes of one OS: the worst wins. Server verdicts: xymond_client at dc22f
 | Linux (GNU) | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ |
 | Linux (BusyBox) | ◐ / ✅ | ◐ / ✅ | ❌ / ✅ | ✅ / · | ✅ / ✅ |
 | macOS | ◐ / ✅ | · / n/a | ✅ / ✅ | ◐ / ✅ | ✅ / ✅ |
-| FreeBSD | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ❌ |
-| NetBSD | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / · |
-| OpenBSD | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / · |
-| Solaris | · / ✅ | · / n/a | ◐ / ✅ | ◐ / ✅ | ◐ / ✅ |
+| FreeBSD | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ✅ |
+| NetBSD | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ✅ |
+| OpenBSD | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ❌ |
+| Solaris | ◐ / ✅ | · / n/a | ◐ / ✅ | ◐ / ✅ | ◐ / ✅ |
 | AIX | · / · | · / · | ✅ / · | ◐ / · | ◐ / · |
 | HP-UX | · / · | · / · | ✅ / · | ◐ / · | ❌ / · |
 
@@ -164,7 +166,7 @@ Generated from the matrix above, against the xymon commit in XYMON_SHA.
 |---|---|---|---|
 | AIX | memory | ◐ vmstat header dropped: read by position | server first: aix.c reads vmstat's last line with its columns found by header (today sscanf by position on the one line it gets); then client: send vmstat 1 2 whole |
 | AIX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
-| macOS | disk | ◐ client changes the rows (macos-latest: header: tool `Filesystem 512-blocks Used Available Capacity iused ifree %ius…) | (A) |
+| macOS | disk | ◐ client changes the rows (macos-latest: dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore…) | (A) |
 | macOS | ports | ◐ grep keeps tcp/udp rows; the nettop fallback is rebuilt by awk | server first: ignore non-tcp/udp rows, and parse nettop's own format in darwin.c; then client: send netstat -an whole, nettop as printed |
 | FreeBSD | disk | ◐ client changes the rows (freebsd: dropped 3→2: /dev) | (A) |
 | FreeBSD | inode | ◐ client changes the rows (freebsd: dropped 3→1: /boot/efi /dev) | (A) |
@@ -172,8 +174,8 @@ Generated from the matrix above, against the xymon commit in XYMON_SHA.
 | FreeBSD | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
 | HP-UX | memory | ❌ Total/Free computed by awk and bc | server first: hpux.c computes total/free from swapinfo (today it reads Total:/Free: made by awk and bc); then client: send swapinfo as printed |
 | HP-UX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
-| Linux (BusyBox) | disk | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
-| Linux (BusyBox) | inode | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
+| Linux (BusyBox) | disk | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/fir…) | (A) |
+| Linux (BusyBox) | inode | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/fir…) | (A) |
 | Linux (BusyBox) | procs | ❌ header rewritten by sed | client only: send ps as printed (linux.c already takes COMMAND when the header has no CMD) |
 | Linux (GNU) | disk | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |
 | Linux (GNU) | inode | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |
@@ -183,6 +185,7 @@ Generated from the matrix above, against the xymon commit in XYMON_SHA.
 | NetBSD | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
 | OpenBSD | memory | ❌ xymon helper computes Total/Free | server first: openbsd.c computes total/free from vmstat -s (today it reads the helper's output); then client: send vmstat -s, drop the helper |
 | OpenBSD | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
+| Solaris | disk | ◐ client changes the rows (solaris-11.4: added: /dev) | (A) |
 | Solaris | memory | ◐ vmstat header dropped: read by position | server first: solaris.c reads vmstat's last line with its columns found by header (today sscanf by position on the one line it gets); then client: send vmstat 1 2 whole |
 | Solaris | ports | ◐ tail drops the header | server first: unix_ports_report reads every line by position, so it must ignore netstat's header lines; then client: drop the tail |
 | Solaris | procs | ◐ global zone: rows sorted | client: drop the sort, which reorders the header line with the rows |
@@ -191,4 +194,4 @@ Generated from the matrix above, against the xymon commit in XYMON_SHA.
 
 | os | metric | symptom |
 |---|---|---|
-| FreeBSD | memory | ❌ freebsd: yellow: memory: impossible values: used -5778M of 0M |
+| OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -95%; memory: impossible values: used -1933M of 2031M |

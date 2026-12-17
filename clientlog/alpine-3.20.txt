@@ -1,16 +1,16 @@
 [date]
-Wed Dec 16 23:25:38 UTC 2026
+Thu Dec 17 06:00:08 UTC 2026
 [uname]
-Linux d905466d07ab 7.0.0-1024-azure x86_64
+Linux 82e6d28a05b9 7.0.0-1020-azure x86_64
 [osversion]
 [uptime]
- 23:25:38 up 1 min,  0 users,  load average: 0.51, 0.24, 0.09
+ 06:00:08 up 2 min,  0 users,  load average: 0.26, 0.19, 0.08
 [who]
 [df]
 Filesystem 1024-blocks Used Available Capacity Mounted on
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/root            151361008  61322376  90022248  41% /w
+/dev/root            151361008  60300852  91043772  40% /w
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -19,17 +19,17 @@ tmpfs                    65536         0     65536   0% /proc/latency_stats
 tmpfs                    65536         0     65536   0% /proc/timer_list
 [inode]
 Filesystem Inodes Used Available Capacity Mounted on
-tmpfs                  2045824        16   2045808   0% /dev
-shm                    2045824         1   2045823   0% /dev/shm
-/dev/root             18690560   1074013  17616547   6% /w
+tmpfs                  2045702        16   2045686   0% /dev
+shm                    2045702         1   2045701   0% /dev/shm
+/dev/root             18690560   1036854  17653706   6% /w
 tmpfs                        1         1         0 100% /proc/acpi
-tmpfs                  2045824        16   2045808   0% /proc/interrupts
-tmpfs                  2045824        16   2045808   0% /proc/kcore
-tmpfs                  2045824        16   2045808   0% /proc/keys
-tmpfs                  2045824        16   2045808   0% /proc/latency_stats
-tmpfs                  2045824        16   2045808   0% /proc/timer_list
+tmpfs                  2045702        16   2045686   0% /proc/interrupts
+tmpfs                  2045702        16   2045686   0% /proc/kcore
+tmpfs                  2045702        16   2045686   0% /proc/keys
+tmpfs                  2045702        16   2045686   0% /proc/latency_stats
+tmpfs                  2045702        16   2045686   0% /proc/timer_list
 [mount]
-overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/91/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/work,nouserxattr)
+overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
 tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666)
@@ -56,10 +56,10 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16366596      973256    13657796       43536     1735544    15043592
+Mem:       16365620      620996    14905648       46892      838976    15410432
 Swap:       3145724           0     3145724
 [ifconfig]
-eth0      Link encap:Ethernet  HWaddr DA:F7:70:E1:55:71  
+eth0      Link encap:Ethernet  HWaddr 46:E9:86:9E:0F:A4  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:10 errors:0 dropped:0 overruns:0 frame:0
@@ -86,7 +86,7 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address                                       Foreign Address                                     State       
 [ifstat]
-eth0      Link encap:Ethernet  HWaddr DA:F7:70:E1:55:71  
+eth0      Link encap:Ethernet  HWaddr 46:E9:86:9E:0F:A4  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:10 errors:0 dropped:0 overruns:0 frame:0
@@ -108,10 +108,10 @@ Personalities :
 unused devices: <none>
 [ps]
 PID   USER     TIME  CMD
-    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) is what the Linux client runs for     # ports/routes/ifstat, but modern glibc distros no longer ship it;     # install it on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
   235 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
-  246 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
-  336 root      0:00 ps ww
-  337 root      0:00 sed -e 1s/COMMAND/CMD/
+  250 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
+  340 root      0:00 ps ww
+  341 root      0:00 sed -e 1s/COMMAND/CMD/
 [vmstat]
 sh: vmstat: not found

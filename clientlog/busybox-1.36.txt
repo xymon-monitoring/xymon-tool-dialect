@@ -1,16 +1,16 @@
 [date]
-Wed Dec 16 23:25:38 UTC 2026
+Thu Dec 17 06:00:14 UTC 2026
 [uname]
-Linux bfb34de23d1e 7.0.0-1020-azure x86_64
+Linux 46add7c3785c 7.0.0-1018-aws x86_64
 [osversion]
 [uptime]
- 23:25:38 up 0 min,  0 users,  load average: 0.67, 0.17, 0.05
+ 06:00:14 up 1 min,  0 users,  load average: 0.42, 0.19, 0.07
 [who]
 [df]
 Filesystem 1024-blocks Used Available Capacity Mounted on
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/root            151361008  60288856  91055768  40% /w
+/dev/mapper/cow-root 151361008  56713064  94631560  37% /w
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -19,15 +19,15 @@ tmpfs                    65536         0     65536   0% /proc/latency_stats
 tmpfs                    65536         0     65536   0% /proc/timer_list
 [inode]
 Filesystem Inodes Used Available Capacity Mounted on
-tmpfs                  2045829        16   2045813   0% /dev
-shm                    2045829         1   2045828   0% /dev/shm
-/dev/root             18690560   1036179  17654381   6% /w
+tmpfs                  2009691        16   2009675   0% /dev
+shm                    2009691         1   2009690   0% /dev/shm
+/dev/mapper/cow-root  18690560   1036300  17654260   6% /w
 tmpfs                        1         1         0 100% /proc/acpi
-tmpfs                  2045829        16   2045813   0% /proc/interrupts
-tmpfs                  2045829        16   2045813   0% /proc/kcore
-tmpfs                  2045829        16   2045813   0% /proc/keys
-tmpfs                  2045829        16   2045813   0% /proc/latency_stats
-tmpfs                  2045829        16   2045813   0% /proc/timer_list
+tmpfs                  2009691        16   2009675   0% /proc/interrupts
+tmpfs                  2009691        16   2009675   0% /proc/kcore
+tmpfs                  2009691        16   2009675   0% /proc/keys
+tmpfs                  2009691        16   2009675   0% /proc/latency_stats
+tmpfs                  2009691        16   2009675   0% /proc/timer_list
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/87/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/86/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/88/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
@@ -37,10 +37,10 @@ sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
 cgroup on /sys/fs/cgroup type cgroup2 (ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting)
 mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
 shm on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime,size=65536k,inode64)
-/dev/root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/mapper/cow-root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
 proc on /proc/bus type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/fs type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/irq type proc (ro,nosuid,nodev,noexec,relatime)
@@ -56,7 +56,7 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16366632      568312    14969876       46560      828444    15465044
+Mem:       16077528      567580    14694368       46356      815580    15186116
 Swap:       3145724           0     3145724
 [ifconfig]
 [route]
@@ -74,11 +74,11 @@ Personalities :
 unused devices: <none>
 [ps]
 PID   USER     TIME  CMD
-    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) is what the Linux client runs for     # ports/routes/ifstat, but modern glibc distros no longer ship it;     # install it on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
   235 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
-  246 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
-  334 root      0:00 ps ww
-  335 root      0:00 sed -e 1s/COMMAND/CMD/
+  250 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
+  338 root      0:00 ps ww
+  339 root      0:00 sed -e 1s/COMMAND/CMD/
 [dpkg]
 [vmstat]
 sh: vmstat: not found
