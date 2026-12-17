@@ -15,6 +15,12 @@ name: capture
 on:
   schedule: [{ cron: '0 3 * * 1' }]   # weekly; new builds are rare
   workflow_dispatch:
+    inputs:
+      xymon_ref:
+        # e.g. refs/pull/1096/head to try a xymon PR: same lanes and verdicts,
+        # but the result is only uploaded as an artifact, never pushed.
+        description: xymon ref to read (read-only)
+        default: refs/heads/main
 
 permissions:
   contents: read
@@ -25,8 +31,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: read xymon main (read-only), pinned to its current commit
+        env: { XYMON_REF: '${{ inputs.xymon_ref }}' }
         run: |
-          sha=$(git ls-remote https://github.com/xymon-monitoring/xymon.git refs/heads/main | cut -f1)
+          sha=$(git ls-remote https://github.com/xymon-monitoring/xymon.git "${XYMON_REF:-refs/heads/main}" | cut -f1)
           test -n "$sha"
           sh tools/read-xymon.sh "$sha"
           git status --short
@@ -246,7 +253,20 @@ jobs:
           sh tools/crosscheck.sh > /dev/null
           sed -n '/^## levels/,$p' analysis/report.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: keep a trial of another xymon ref as an artifact only
+        if: ${{ inputs.xymon_ref && inputs.xymon_ref != 'refs/heads/main' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: trial
+          path: |
+            XYMON_SHA
+            analysis
+            clientlog
+            samples
+            coverage
+
       - name: push the result to ${{ github.ref_name }}
+        if: ${{ !inputs.xymon_ref || inputs.xymon_ref == 'refs/heads/main' }}
         run: |
           paths="XYMON_SHA analysis commands xymon-client samples coverage clientlog"
           if [ -z "$(git status --porcelain $paths)" ]; then echo "nothing changed"; exit 0; fi
