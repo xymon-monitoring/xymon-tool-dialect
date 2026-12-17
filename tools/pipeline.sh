@@ -96,10 +96,28 @@ port=$(( 20000 + ($$ % 20000) )); cap="$src/_cap"
 sleep 4
 
 echo "# full chain (hops 3-4): server verdict from xymond_client at $REF"
-# the status header line for disk/inode, plus the per-filesystem reason lines
-# (&red/&yellow) that follow it -- so a non-green verdict shows WHY.
+# The status header line for disk/inode/memory, plus the lines that say WHY:
+# the &red/&yellow reasons for disk/inode, every row for memory (its numbers are
+# the point). A section with no status at all is said so: xymond_client skips
+# a memory report it cannot compute (total or used unknown) without a word.
+# A status can start mid-line: a message the server sends just before it may
+# not end in a newline (raw [ifstat] data does), so cut the line there.
 awk '
-  /^status [^ ]+\.(disk|inode) / { line=$0; sub(/ (Wed|Mon|Tue|Thu|Fri|Sat|Sun) .* - / , " - ", line); print line; inblk=1; next }
-  /^status /                     { inblk=0 }
-  inblk && /^&(red|yellow)/      { print "    " $0 }
-' "$cap" 2>/dev/null | grep . || echo "(no disk/inode status produced)"
+  match($0, /status [^ ]+\.(disk|inode|memory) /) {
+	$0 = substr($0, RSTART)
+	line = $0; sub(/ (Wed|Mon|Tue|Thu|Fri|Sat|Sun) .* - /, " - ", line); print line
+	blk = $2; sub(/.*\./, "", blk); seen[blk] = 1; next }
+  /^status /                                   { blk = "" }
+  (blk == "disk" || blk == "inode") && /^&(red|yellow)/ { print "    " $0 }
+  blk == "memory" && /^&/ {
+	print "    " $0
+	if ($0 ~ /Real\/Physical/) phys = 1
+	pct = $NF; sub(/%$/, "", pct)
+	if (pct !~ /^[0-9]+$/ || pct + 0 > 100) print "    !! memory: percentage out of range: " $NF
+	used = $(NF-2); total = $(NF-1); sub(/M$/, "", used); sub(/M$/, "", total)
+	if (used + 0 < 0 || ($0 ~ /Real\/Physical/ && total + 0 <= 0)) print "    !! memory: impossible values: used " $(NF-2) " of " $(NF-1) }
+  END {
+	n = split("disk inode memory", want, " ")
+	for (i = 1; i <= n; i++) if (!(want[i] in seen)) print "status -." want[i] " none - no status produced"
+	if (("memory" in seen) && !phys) print "    !! memory: no Real/Physical row" }
+' "$cap" 2>/dev/null

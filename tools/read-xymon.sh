@@ -151,4 +151,7 @@ echo "regenerated analysis/expected/{df,inode,ps,netstat}.tsv and df/inode comma
 # runs the matching one on each lane to capture what the client actually emits.
 mkdir -p "$ROOT/xymon-client"
 cp "$S"/xymonclient-*.sh "$ROOT/xymon-client/" 2>/dev/null || true
+# and the memory helpers the BSD/HP-UX clients run as $XYMONHOME/bin/<os>-meminfo
+# (a real install compiles them; clientlog.sh does the same)
+cp "$S"/*-meminfo.c "$ROOT/xymon-client/" 2>/dev/null || true
 echo "copied $(ls "$ROOT"/xymon-client/xymonclient-*.sh 2>/dev/null | wc -l) client scripts to xymon-client/"

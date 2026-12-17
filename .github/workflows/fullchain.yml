@@ -40,14 +40,14 @@ jobs:
         run: |
           echo "## full-chain verdict — xymon ${{ inputs.ref }}" > verdict.md
           echo "" >> verdict.md
-          echo "| lane | disk | inode |" >> verdict.md
-          echo "|---|---|---|" >> verdict.md
+          echo "| lane | disk | inode | memory |" >> verdict.md
+          echo "|---|---|---|---|" >> verdict.md
           : > details.md
           for img in ${{ inputs.images }}; do
             # hops 1-2: run the client IN the image (shell only), capture its clientlog
             docker run --rm -e REF="${{ inputs.ref }}" -e URL="${{ inputs.url }}" -v "$PWD":/w "$img" sh -c '
               (command -v apk >/dev/null && apk add --no-cache git >/dev/null 2>&1) || \
-              (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq git >/dev/null 2>&1) || true
+              (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq git procps >/dev/null 2>&1) || true
               git clone --depth 1 --branch "$REF" "$URL" /x >/dev/null 2>&1 || \
               { git clone "$URL" /x >/dev/null 2>&1 && git -C /x checkout "$REF" >/dev/null 2>&1; }
               sh /x/client/xymonclient-linux.sh > /w/cl.txt 2>/dev/null
@@ -57,15 +57,21 @@ jobs:
                   tools/pipeline.sh 2>/dev/null)
             d=$(printf '%s\n' "$out" | sed -nE 's/^status [^ ]+\.disk ([a-z]+).*/\1/p'  | head -1)
             i=$(printf '%s\n' "$out" | sed -nE 's/^status [^ ]+\.inode ([a-z]+).*/\1/p' | head -1)
-            echo "| \`$img\` | ${d:-?} | ${i:-?} |" >> verdict.md
+            m=$(printf '%s\n' "$out" | sed -nE 's/^status [^ ]+\.memory ([a-z]+).*/\1/p' | head -1)
+            echo "| \`$img\` | ${d:-?} | ${i:-?} | ${m:-?} |" >> verdict.md
             # keep the WHY: status headers + the &red/&yellow per-filesystem reasons
             { echo; echo "<details><summary><code>$img</code> — why</summary>"; echo; echo '```'
-              printf '%s\n' "$out" | grep -E '^(status [^ ]+\.(disk|inode)|    &(red|yellow))' || echo "(all green)"
+              printf '%s\n' "$out" | grep -E '^(status [^ ]+\.(disk|inode|memory)|    (&|!!))' || echo "(no status)"
               echo '```'; echo "</details>"; } >> details.md
           done
           echo "" >> verdict.md; cat details.md >> verdict.md
           cat verdict.md >> "$GITHUB_STEP_SUMMARY"
           cat verdict.md
+
+      - name: every committed clientlog (all OSes, as last captured) -> server verdict
+        run: |
+          { echo; echo "## committed clientlogs — server verdict at ${{ inputs.ref }}"; echo
+            XYMON_SRC="$PWD/srv" sh tools/verdicts.sh; } | tee -a verdict.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with: { name: fullchain-verdict, path: verdict.md, if-no-files-found: ignore }

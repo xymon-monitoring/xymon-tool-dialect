@@ -87,6 +87,11 @@ local `nc` on the XYMSRV port), and prints the SERVER's verdict:
     status host.disk red - Filesystems NOT ok
     &red /… (100% used) has reached the PANIC level (95%)
 
+`tools/verdicts.sh` runs that chain on every committed clientlog (every OS, as
+last captured) and prints one row per lane: the disk, inode and memory
+colours, `none` where the server produced no status at all (it skips a memory
+report it cannot compute without a word), and any impossible memory value.
+
 So the four hops are exercised for real — tool → clientlog → `xymond_client`
 **normalize** (`[df]` → `status host.disk`) → **filter/analyse** (thresholds,
 per-filesystem colour) — by the actual server code, not the static header proxy
