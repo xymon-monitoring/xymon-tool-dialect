@@ -93,6 +93,15 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 	echo "| $os | $section | $build | $mark | $det |" >> "$report"
 done
 
+# lane_row OS LANE -> the matrix row: Linux is split by its userland (the df
+# build the lane ran), every other OS is one row.
+lane_row() {
+	if [ "$1" = linux ]; then
+		v=$(awk -F"$TAB" '$2 == "disk" { print $4; exit }' "$ROOT/coverage/$2.txt" 2>/dev/null || true)
+		[ "$v" = busybox ] && echo linux/busybox || echo linux/gnu
+	else echo "$1"; fi
+}
+
 # ---- STAGE 2: the clientlog -- what the client ACTUALLY emits (clientlog.sh ran
 # the real xymonclient-<os>.sh). Here a PASS means the client normalised the raw
 # output to what the server parses; a FAIL is a client-side collection bug. This
@@ -103,7 +112,7 @@ done
   echo "| os | section | lane | result | detail |"
   echo "|---|---|---|---|---|"
 } >> "$report"
-tmp=$(mktemp); cmp="$tmp.cmp"; : > "$cmp"
+tmp=$(mktemp); cmp="$tmp.cmp"; : > "$cmp"; facts="$tmp.facts"; : > "$facts"
 cat "$ROOT"/coverage/*.txt 2>/dev/null \
 | awk -F"$TAB" '{ls=$6; gsub(/[\/: ]/,"-",ls); print $1 "\t" ls}' | sort -u \
 | while IFS="$TAB" read -r os lane_safe; do
@@ -112,7 +121,8 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 		sec=${pair%:*}; datum=${pair#*:}
 		awk -v s="[$sec]" '$0==s{f=1;next} f&&/^\[/{exit} f{print}' "$cl" > "$tmp"
 		if [ ! -s "$tmp" ]; then
-			echo "| $os | $datum | $lane_safe | EMPTY | client sent no [$sec] rows |" >> "$report"; continue
+			echo "| $os | $datum | $lane_safe | EMPTY | client sent no [$sec] rows |" >> "$report"
+			printf '%s\t%s\t2\t·\n' "$(lane_row "$os" "$lane_safe")" "$datum" >> "$facts"; continue
 		fi
 		case "$datum" in
 			disk)  r=$(check_cols df    "$os" "$tmp") ;;
@@ -123,6 +133,11 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 		res=${r%%|*}; det=${r#*|}
 		case $res in PASS|NO-ROWS) mark=$res;; *) mark="**$res**";; esac
 		echo "| $os | $datum | $lane_safe | $mark | $det |" >> "$report"
+		# level 2 for procs/ports is this parser check (disk/inode/memory: the real server)
+		case $datum in procs|ports)
+			case $res in PASS) l=✅;; FAIL) l=❌;; *) l=·;; esac
+			printf '%s\t%s\t2\t%s\n' "$(lane_row "$os" "$lane_safe")" "$datum" "$l" >> "$facts";;
+		esac
 		# stage 1 vs 2: the same lane's raw output, taken right after the client
 		raw="$ROOT/clientlog/$lane_safe.raw.txt"
 		case $datum in disk|inode) ;; *) continue;; esac
@@ -132,6 +147,8 @@ cat "$ROOT"/coverage/*.txt 2>/dev/null \
 		r=$(sh "$ROOT/tools/clientcmp.sh" "$tmp.raw" "$tmp"); res=${r%%|*}; det=${r#*|}
 		[ "$res" = SAME ] && mark=SAME || mark="**$res**"
 		echo "| $os | $datum | $lane_safe | $mark | $det |" >> "$cmp"
+		[ "$res" = SAME ] && l=✅ || l=◐
+		printf '%s\t%s\t1\t%s\n' "$(lane_row "$os" "$lane_safe")" "$datum" "$l" >> "$facts"
 	done
 done
 { echo
@@ -140,6 +157,70 @@ done
   echo "| os | section | lane | result | detail |"
   echo "|---|---|---|---|---|"
   cat "$cmp"
+} >> "$report"
+
+# ---- LEVELS: per OS and metric, does the chain hold? ----
+#   1 native tool: the client sends a standard tool's output as is
+#   2 server normalizes: the server turns it into the metrics it needs
+# Level 1 is measured for disk/inode (stage 1 vs 2 above) and read from
+# analysis/level1.tsv for procs/ports/memory, each row checked against its
+# evidence in the client script. Level 2 is the stage-2 parser check for
+# procs/ports and the real server's verdict (analysis/verdicts.md, written by
+# tools/verdicts.sh) for disk/inode/memory.
+if [ -f "$ROOT/analysis/level1.tsv" ]; then
+	grep -v '^#' "$ROOT/analysis/level1.tsv" | while IFS="$TAB" read -r os var metric lvl ev why; do
+		row=$os; [ "$var" = - ] || row="$os/$var"
+		grep -qF -- "$ev" "$ROOT/xymon-client/xymonclient-$os.sh" 2>/dev/null || lvl='?'
+		printf '%s\t%s\t1\t%s\n' "$row" "$metric" "$lvl" >> "$facts"
+	done
+fi
+vd="$ROOT/analysis/verdicts.md"
+if [ -f "$vd" ]; then
+	sed -n 's/^| \([a-z0-9.-]*\) | \([a-z]*\) | \([a-z]*\) | \([a-z]*\) | \(.*\) |$/\1\t\2\t\3\t\4\t\5/p' "$vd" \
+	| while IFS="$TAB" read -r lane dcol icol mcol notes; do
+		[ "$lane" = lane ] && continue
+		os=$(awk -F"$TAB" 'NR == 1 { print $1 }' "$ROOT/coverage/$lane.txt" 2>/dev/null || true)
+		[ -n "$os" ] || continue
+		cl="$ROOT/clientlog/$lane.txt"
+		for m in disk:$dcol:df inode:$icol:inode memory:$mcol:free+meminfo+memory+freemem; do
+			metric=${m%%:*}; colour=${m#*:}; colour=${colour%%:*}; secs=${m##*:}
+			has=0
+			for sec in $(printf '%s' "$secs" | tr + ' '); do
+				awk -v s="[$sec]" '$0==s{f=1;next} f&&/^\[/{exit} f&&NF{n++} END{exit(n?0:1)}' "$cl" 2>/dev/null && has=1
+			done
+			case $colour in
+				none) [ "$has" = 1 ] && l=❌ || l=·;;
+				*) if [ "$metric" = memory ] && printf '%s' "$notes" | grep -q 'memory:'; then l=❌
+				   elif [ "$has" = 0 ]; then l=n/a
+				   else l=✅; fi;;
+			esac
+			printf '%s\t%s\t2\t%s\n' "$(lane_row "$os" "$lane")" "$metric" "$l" >> "$facts"
+		done
+	done
+fi
+{ echo
+  echo "## levels — native tool (1) / server normalizes (2), per OS"
+  echo
+  echo "Each cell is level 1 / level 2. 1: ✅ the client sends the tool's output as is, ◐ trimmed"
+  echo "(rows or header dropped, sorted), ❌ computed or rewritten on the client. 2: ✅ the"
+  echo "server gets its metrics, ❌ it cannot. · not measured · n/a no such data (APFS, ZFS)"
+  echo "· ? the evidence in analysis/level1.tsv is gone from the client: re-read it."
+  echo "Several lanes of one OS: the worst wins. Server verdicts: $(head -n 1 "$vd" 2>/dev/null | sed 's/^# server verdicts: //')"
+  echo
+  echo "| os | disk | inode | procs | ports | memory |"
+  echo "|---|---|---|---|---|---|"
+  awk -F"$TAB" '
+	{ k = $1 SUBSEP $2 SUBSEP $3; if (!(k in v) || rank($4) < rank(v[k])) v[k] = $4 }
+	function rank(x) { return x == "?" ? 0 : x == "❌" ? 1 : x == "◐" ? 2 : x == "✅" ? 3 : x == "n/a" ? 4 : 5 }
+	function cell(r, m,   a, b) { a = ((r SUBSEP m SUBSEP 1) in v) ? v[r SUBSEP m SUBSEP 1] : "·"
+		b = ((r SUBSEP m SUBSEP 2) in v) ? v[r SUBSEP m SUBSEP 2] : "·"; return a " / " b }
+	END {
+		n = split("linux/gnu:Linux (GNU) linux/busybox:Linux (BusyBox) darwin:macOS freebsd:FreeBSD netbsd:NetBSD openbsd:OpenBSD sunos:Solaris aix:AIX hp-ux:HP-UX", rows, " ")
+		# names with a space were split: rejoin "Linux (GNU)" etc.
+		j = 0; for (i = 1; i <= n; i++) { if (rows[i] ~ /:/) r[++j] = rows[i]; else r[j] = r[j] " " rows[i] }
+		for (i = 1; i <= j; i++) { key = r[i]; sub(/:.*/, "", key); name = r[i]; sub(/^[^:]*:/, "", name)
+			printf "| %s | %s | %s | %s | %s | %s |\n", name, cell(key, "disk"), cell(key, "inode"), cell(key, "procs"), cell(key, "ports"), cell(key, "memory") }
+	}' "$facts"
 } >> "$report"
 rm -f "$tmp" "$tmp".*
 

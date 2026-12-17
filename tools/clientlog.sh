@@ -34,7 +34,8 @@ XYMONHOME=$xh sh "$script" > "$ROOT/clientlog/$lane_safe.txt" 2>/dev/null || tru
 # are one per build, from whichever lane captured it first.
 list="$ROOT/commands/$OS.list"
 if [ -f "$list" ]; then
-	grep -E '^(disk|inode)\|' "$list" | while IFS='|' read -r section tool cmd; do
+	# awk, not grep -E: Solaris /usr/bin/grep has no -E (portable sh, as capture.sh)
+	awk -F'|' '$1 == "disk" || $1 == "inode"' "$list" | while IFS='|' read -r section tool cmd; do
 		echo "[$section]"; sh -c "$cmd" 2>/dev/null || true
 	done > "$ROOT/clientlog/$lane_safe.raw.txt"
 fi

@@ -110,3 +110,23 @@ disk/inode=whole-token · procs=substring · ports=positional (each mirrors its 
 
 | os | section | lane | result | detail |
 |---|---|---|---|---|
+
+## levels — native tool (1) / server normalizes (2), per OS
+
+Each cell is level 1 / level 2. 1: ✅ the client sends the tool's output as is, ◐ trimmed
+(rows or header dropped, sorted), ❌ computed or rewritten on the client. 2: ✅ the
+server gets its metrics, ❌ it cannot. · not measured · n/a no such data (APFS, ZFS)
+· ? the evidence in analysis/level1.tsv is gone from the client: re-read it.
+Several lanes of one OS: the worst wins. Server verdicts: xymond_client at dc22fa91a0ec2f99df385179962ba788b4e73fa7 on the committed clientlogs, 2026-12-17
+
+| os | disk | inode | procs | ports | memory |
+|---|---|---|---|---|---|
+| Linux (GNU) | · / ✅ | · / ✅ | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ |
+| Linux (BusyBox) | · / ✅ | · / ✅ | ❌ / ✅ | ✅ / · | ✅ / ✅ |
+| macOS | · / ✅ | · / n/a | ✅ / ✅ | ◐ / ✅ | ✅ / ✅ |
+| FreeBSD | · / ✅ | · / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ❌ |
+| NetBSD | · / ✅ | · / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / · |
+| OpenBSD | · / ✅ | · / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / · |
+| Solaris | · / ✅ | · / n/a | ◐ / ✅ | ◐ / ✅ | ◐ / ✅ |
+| AIX | · / · | · / · | ✅ / · | ◐ / · | ◐ / · |
+| HP-UX | · / · | · / · | ✅ / · | ◐ / · | ❌ / · |

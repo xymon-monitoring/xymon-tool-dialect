@@ -1,0 +1,33 @@
+# Level 1 for the sections compared by hand (disk/inode are measured: clientcmp.sh).
+# Does the client send a native tool's output as is? ✅ yes · ◐ native, trimmed
+# (rows/header dropped, sorted) · ❌ computed or rewritten on the client.
+# evidence: a literal string of xymon-client/xymonclient-<os>.sh. crosscheck.sh marks
+# the row "?" when it is gone, i.e. the client changed and the row must be re-read.
+# os	variant	metric	level	evidence	reason
+linux	gnu	procs	✅	ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd	ps output as is
+linux	busybox	procs	❌	ps ww | sed -e '1s/COMMAND/CMD/'	header rewritten by sed
+linux	gnu	ports	✅	netstat -antuW	netstat output as is
+linux	busybox	ports	✅	netstat -antuW	netstat output as is
+linux	gnu	memory	✅	echo "[free]"	free output as is
+linux	busybox	memory	✅	echo "[free]"	free output as is
+darwin	-	procs	✅	ps -ax -ww -o pid,ppid,user,start,state,pri,pcpu,time,pmem,rss,vsz,command	ps output as is
+darwin	-	ports	◐	netstat -an | grep -e "^tcp" -e "^udp"	grep keeps tcp/udp rows; the nettop fallback is rebuilt by awk
+darwin	-	memory	✅	vm_stat	vm_stat and sysctl vm.swapusage as is
+freebsd	-	procs	✅	ps -axd -ww -o pid	ps output as is
+freebsd	-	ports	◐	(netstat -Wna -f inet; netstat -Wna -f inet6) | grep "^tcp"	grep drops the header and udp
+freebsd	-	memory	❌	$XYMONHOME/bin/freebsd-meminfo	xymon helper computes Total/Free
+netbsd	-	procs	✅	ps -ax -ww -o pid	ps output as is
+netbsd	-	ports	◐	(netstat -na -f inet; netstat -na -f inet6) | grep "^tcp"	grep drops the header and udp
+netbsd	-	memory	❌	$XYMONHOME/bin/netbsd-meminfo	xymon helper computes Total/Free
+openbsd	-	procs	✅	ps -ax -ww -o pid	ps output as is
+openbsd	-	ports	◐	(netstat -na -f inet; netstat -na -f inet6) | grep "^tcp"	grep drops the header and udp
+openbsd	-	memory	❌	$XYMONHOME/bin/openbsd-meminfo	xymon helper computes Total/Free
+sunos	-	procs	◐	vsz,args | sort	global zone: rows sorted
+sunos	-	ports	◐	netstat -na -f inet -P tcp | tail +3	tail drops the header
+sunos	-	memory	◐	vmstat 1 2 | tail -1	vmstat header dropped: read by position
+aix	-	procs	✅	ps -A -k -f -l -o pid	ps output as is
+aix	-	ports	◐	netstat -an | grep "^tcp"	grep drops the header and udp
+aix	-	memory	◐	vmstat 1 2 | tail -1	vmstat header dropped: read by position
+hp-ux	-	procs	✅	UNIX95=1 ps -Ax -o pid	ps output as is
+hp-ux	-	ports	◐	netstat -an | grep "^tcp"	grep drops the header and udp
+hp-ux	-	memory	❌	/usr/bin/bc	Total/Free computed by awk and bc

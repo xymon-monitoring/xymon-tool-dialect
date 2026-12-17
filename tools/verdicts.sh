@@ -5,8 +5,12 @@
 # colours, "none" where the server produced no status, and pipeline.sh's "!!"
 # notes (impossible memory values). Each lane's OS is read from its coverage
 # file. Reuse a built tree with XYMON_SRC=<dir>; pipeline.sh builds one if not.
+# crosscheck.sh reads the committed result for its level-2 matrix:
+#   XYMON_SRC=<dir> sh tools/verdicts.sh > analysis/verdicts.md
 set -eu
 ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
+echo "# server verdicts: xymond_client at $(cat "$ROOT/XYMON_SHA" 2>/dev/null || echo '?') on the committed clientlogs, $(date -u +%F)"
+echo
 echo "| lane | disk | inode | memory | notes |"
 echo "|---|---|---|---|---|"
 for cl in "$ROOT"/clientlog/*.txt; do

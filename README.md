@@ -24,6 +24,13 @@ xymon as a normal issue/PR — that is the only interaction, and it is manual.
    with the tool's own output taken right after it (`clientlog/<lane>.raw.txt`):
    a **CHANGED** row is where the client did not send the tool's true output
    (rows dropped, header rewritten).
+   It ends with a **levels** matrix, per OS and metric (disk, inode, procs,
+   ports, memory): level 1, does the client send a native tool's output as is;
+   level 2, does the server get its metrics from it. Level 1 is measured for
+   disk/inode and read from `analysis/level1.tsv` for the rest (each row cites
+   its evidence in the client script, and turns `?` when that is gone); level 2
+   comes from the parser checks and from the real server's verdicts, committed
+   in `analysis/verdicts.md` by `tools/verdicts.sh`.
 
 ## Key idea: one sample per build, not per run
 
