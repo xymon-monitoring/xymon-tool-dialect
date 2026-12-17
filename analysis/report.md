@@ -147,8 +147,8 @@ Several lanes of one OS: the worst wins. Server verdicts: xymond_client at dc22f
 |---|---|---|---|---|---|
 | Linux (GNU) | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ |
 | Linux (BusyBox) | ◐ / ✅ | ◐ / ✅ | ❌ / ✅ | ✅ / · | ✅ / ✅ |
-| macOS | ◐ / ✅ | · / n/a | ✅ / ✅ | ◐ / ✅ | ✅ / ✅ |
-| FreeBSD | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ✅ |
+| macOS | ◐ / ❌ | · / n/a | ✅ / ✅ | ◐ / ✅ | ✅ / ✅ |
+| FreeBSD | ◐ / ❌ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ✅ |
 | NetBSD | ◐ / ✅ | ◐ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ✅ |
 | OpenBSD | ✅ / ✅ | ✅ / ✅ | ✅ / ✅ | ◐ / ✅ | ❌ / ❌ |
 | Solaris | ◐ / ✅ | · / n/a | ◐ / ✅ | ◐ / ✅ | ◐ / ✅ |
@@ -195,4 +195,31 @@ Generated from the matrix above, against the xymon commit in XYMON_SHA.
 
 | os | metric | symptom |
 |---|---|---|
+| macOS | disk | ❌ macos-latest: green: disk: /System/Volumes/Data free read as 103 from "103G": human-readable df, the unit is dropped |
+| FreeBSD | disk | ❌ freebsd: green: disk: / free read as 193 from "193G": human-readable df, the unit is dropped;disk: /boot/efi free read as 33 from "33M": human-readable df, the unit is dropped |
 | OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -95%;memory: impossible values: used -1933M of 2031M |
+
+### the server's own stages — normalize once, then filter and judge
+
+Read in xymond/ at dc22fa9 (written by hand: re-read when XYMON_SHA moves past it).
+The intended server is (1) parse each section once into metrics, (2) apply IGNORE
+and thresholds to those metrics, (3) let the status and the graphs read the same
+metrics. Today:
+
+1. **No normalize stage.** unix_disk_report()/unix_inode_report() read the mount, look
+   up its rules (IGNORE included), read the values and judge, row by row in one pass;
+   the values are kept nowhere and sent nowhere (the status is the df text pasted
+   back; only --debug prints them).
+2. **Two parsers for one section.** xymond_client reads [df] by header name for the
+   status; xymond_rrd (rrd/do_disk.c) reads it again by column position for the graphs.
+3. **Units are not normalized.** atol() reads "193G" as 193: a human-readable df
+   (FreeBSD's -H, macOS's -P -H) gives a free value without its unit, so absolute
+   thresholds (DISK /x 1024U) and the graphed used value are wrong there.
+4. **A malformed row vanishes silently.** A row shorter than its header has no mount
+   column, so the row is skipped: no metric, no status line, no warning.
+5. **Memory is read, not computed, on the BSDs and HP-UX:** the server takes the
+   Total:/Free: the client computed; it cannot read the native sysctl or vmstat -s.
+
+Change: one parse per section into records (mount, type from [mount], size, used,
+free in one unit, %), checked for shape (a malformed row is reported, not skipped);
+then IGNORE and thresholds on the records; status and graphs both from them.

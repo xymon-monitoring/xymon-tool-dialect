@@ -266,6 +266,31 @@ DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mo
   echo "|---|---|---|"
   [ -f "$tmp.gap2" ] && sort -u "$tmp.gap2" | while IFS="$TAB" read -r row metric sym; do
 	echo "| $(osname "$row") | $metric | ❌ $sym |"; done
+  echo
+  echo "### the server's own stages — normalize once, then filter and judge"
+  echo
+  echo "Read in xymond/ at dc22fa9 (written by hand: re-read when XYMON_SHA moves past it)."
+  echo "The intended server is (1) parse each section once into metrics, (2) apply IGNORE"
+  echo "and thresholds to those metrics, (3) let the status and the graphs read the same"
+  echo "metrics. Today:"
+  echo
+  echo "1. **No normalize stage.** unix_disk_report()/unix_inode_report() read the mount, look"
+  echo "   up its rules (IGNORE included), read the values and judge, row by row in one pass;"
+  echo "   the values are kept nowhere and sent nowhere (the status is the df text pasted"
+  echo "   back; only --debug prints them)."
+  echo "2. **Two parsers for one section.** xymond_client reads [df] by header name for the"
+  echo "   status; xymond_rrd (rrd/do_disk.c) reads it again by column position for the graphs."
+  echo "3. **Units are not normalized.** atol() reads \"193G\" as 193: a human-readable df"
+  echo "   (FreeBSD's -H, macOS's -P -H) gives a free value without its unit, so absolute"
+  echo "   thresholds (DISK /x 1024U) and the graphed used value are wrong there."
+  echo "4. **A malformed row vanishes silently.** A row shorter than its header has no mount"
+  echo "   column, so the row is skipped: no metric, no status line, no warning."
+  echo "5. **Memory is read, not computed, on the BSDs and HP-UX:** the server takes the"
+  echo "   Total:/Free: the client computed; it cannot read the native sysctl or vmstat -s."
+  echo
+  echo "Change: one parse per section into records (mount, type from [mount], size, used,"
+  echo "free in one unit, %), checked for shape (a malformed row is reported, not skipped);"
+  echo "then IGNORE and thresholds on the records; status and graphs both from them."
   true
 } >> "$report"
 rm -f "$tmp" "$tmp".*

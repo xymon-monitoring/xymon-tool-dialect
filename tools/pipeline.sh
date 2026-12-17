@@ -88,13 +88,14 @@ fi
 port=$(( 20000 + ($$ % 20000) )); cap="$src/_cap"
 ( nc -l -w 4 127.0.0.1 "$port" > "$cap" 2>/dev/null & ) 2>/dev/null; sleep 0.5
 
+sections > "$src/_in"   # kept: the metric check below reads the rows the server got
 { echo "@@client#1|1|127.0.0.1|obs.$cos|$cos"
   echo "client obs.$cos $cclass"
-  sections
+  cat "$src/_in"
   echo "[clientversion]"; echo "obs-pipeline"
   echo "@@"
 } | XYMONHOME="$xh" XYMSRV=127.0.0.1 XYMONDPORTNUMBER="$port" XYMONDPORT="$port" \
-    "$XC" --local --config="$cfg" >/dev/null 2>&1
+    "$XC" --local --debug --config="$cfg" > "$src/_dbg" 2>&1   # --debug: the metrics it extracts
 sleep 4
 
 echo "# full chain (hops 3-4): server verdict from xymond_client at $REF"
@@ -128,3 +129,34 @@ awk '
 	for (i = 1; i <= n; i++) if (!(want[i] in seen)) print "status -." want[i] " none - no status produced"
 	if (("memory" in seen) && !phys) print "    !! memory: no Real/Physical row" }
 ' "$cap" 2>/dev/null
+
+# Level 2, metric by metric: the disk/inode values xymond_client extracted --
+# its --debug lines "Disk check: FS='/w' level 40%/90848712U" -- against the
+# client's own row for that mount: the % must be one of the row's % fields, the
+# free value one of its numbers ("-" counts as 0). Header-free on purpose: it
+# checks what the server read, not a copy of the server's column logic.
+awk -v q="'" '
+  FNR == NR {
+	kind = ($0 ~ /Disk check: FS=/) ? "disk" : ($0 ~ /Inode check: FS=/) ? "inode" : ""
+	if (kind == "" || index($0, " level ") == 0) next
+	r = substr($0, index($0, "FS=") + 4); fs = substr(r, 1, index(r, q) - 1)
+	v = substr(r, index(r, " level ") + 7); split(v, b, /[%\/U ]+/)
+	srv[kind SUBSEP fs] = b[1] SUBSEP b[2]; next }
+  /^\[/ { sec = ($0 == "[df]") ? "disk" : ($0 == "[inode]") ? "inode" : ""; hdr = 1; next }
+  sec != "" {
+	if (hdr) { hdr = 0; next }
+	mnt = $NF; if (mnt !~ /^\//) next
+	rows[sec]++; k = sec SUBSEP mnt
+	if (!(k in srv)) { print "    !! " sec ": the server read no metrics for " mnt; bad[sec]++; next }
+	split(srv[k], a, SUBSEP); okp = 0; okf = 0
+	for (i = 1; i < NF; i++) {
+		f = $i
+		if (f ~ /%$/) { g = f; sub(/%$/, "", g); if (g + 0 == a[1] + 0) okp = 1 }
+		if (f == "-") { if (a[1] + 0 == 0) okp = 1; if (a[2] + 0 == 0) okf = 1 }
+		if (f ~ /^[0-9]+$/ && f + 0 == a[2] + 0) okf = 1 }
+	if (okp && !okf) for (i = 1; i < NF; i++)        # "193G" read as 193: unit dropped
+		if ($i ~ /^[0-9.]+[KMGTPkmgtpBb]i?$/ && $i + 0 == a[2] + 0) { unit = $i; break }
+	if (okp && !okf && unit != "") { print "    !! " sec ": " mnt " free read as " a[2] " from \"" unit "\": human-readable df, the unit is dropped"; bad[sec]++; unit = ""; next }
+	if (!okp || !okf) { print "    !! " sec ": " mnt " read as " a[1] "% used, " a[2] " free -- not what its row says: " $0; bad[sec]++ } }
+  END { for (s in rows) print "    metrics " s ": " rows[s] - bad[s] "/" rows[s] " rows read as the tool printed them" }
+' "$src/_dbg" "$src/_in" 2>/dev/null
