@@ -7,22 +7,22 @@ devfs             202k    202k      0B   100%    /dev
 /dev/disk2s4      343G     36M    103G     1%    /System/Volumes/Update
 /dev/disk1s2      524M     20k    519M     1%    /System/Volumes/xarts
 /dev/disk1s1      524M    119k    519M     1%    /System/Volumes/iSCPreboot
-/dev/disk1s3      524M    246k    519M     1%    /System/Volumes/Hardware
-/dev/disk2s5      343G    219G    103G    69%    /System/Volumes/Data
+/dev/disk1s3      524M    238k    519M     1%    /System/Volumes/Hardware
+/dev/disk2s5      343G    218G    103G    68%    /System/Volumes/Data
 /dev/disk4s1      545M    520M     22M    96%    /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/c10eb90af2d4996616c3cd0f6bac0833eb4925fa.asset/.AssetData
 /dev/disk6s1     4194k    692k   3150k    19%    /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/6dd55b0d06633a00de6f57ccb910a66a5ba2409a.asset/.AssetData
 map auto_home       0B      0B      0B   100%    /System/Volumes/Data/home
 [inode]
 Filesystem     512-blocks      Used Available Capacity iused      ifree %iused  Mounted on
-/dev/disk2s1s1  670064640  24696768 200358880    11%  458731 1001794400    0%   /
+/dev/disk2s1s1  670064640  24696776 201280856    11%  458731 1006404280    0%   /
 devfs                 395       395         0   100%     684          0  100%   /dev
-/dev/disk2s6    670064640        40 200358880     1%       0 1001794400    0%   /System/Volumes/VM
-/dev/disk2s2    670064640  14854080 200358880     7%     774 1001794400    0%   /System/Volumes/Preboot
-/dev/disk2s4    670064640     70992 200358880     1%      61 1001794400    0%   /System/Volumes/Update
-/dev/disk1s2      1024000        40   1013528     1%       0    5067640    0%   /System/Volumes/xarts
-/dev/disk1s1      1024000       232   1013528     1%      26    5067640    0%   /System/Volumes/iSCPreboot
-/dev/disk1s3      1024000       480   1013528     1%      18    5067640    0%   /System/Volumes/Hardware
-/dev/disk2s5    670064640 427340056 200358880    69% 1917310 1001794400    0%   /System/Volumes/Data
+/dev/disk2s6    670064640        40 201280856     1%       0 1006404280    0%   /System/Volumes/VM
+/dev/disk2s2    670064640  14854104 201280856     7%     774 1006404280    0%   /System/Volumes/Preboot
+/dev/disk2s4    670064640     70984 201280856     1%      59 1006404280    0%   /System/Volumes/Update
+/dev/disk1s2      1024000        40   1013544     1%       0    5067720    0%   /System/Volumes/xarts
+/dev/disk1s1      1024000       232   1013544     1%      26    5067720    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3      1024000       464   1013544     1%      18    5067720    0%   /System/Volumes/Hardware
+/dev/disk2s5    670064640 426418048 201280856    68% 1922038 1006404280    0%   /System/Volumes/Data
 /dev/disk4s1      1064960   1015960     43416    96%     426     217080    0%   /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/c10eb90af2d4996616c3cd0f6bac0833eb4925fa.asset/.AssetData
 /dev/disk6s1         8192      1352      6152    19%      18      30760    0%   /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/6dd55b0d06633a00de6f57ccb910a66a5ba2409a.asset/.AssetData
 map auto_home           0         0         0   100%       0          0     -   /System/Volumes/Data/home

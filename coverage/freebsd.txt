@@ -9,3 +9,4 @@ freebsd	mount	mount	freebsd	15.2-RELEASE	freebsd
 freebsd	uptime	uptime	freebsd	15.2-RELEASE	freebsd
 freebsd	ncpu	sysctl	freebsd	15.2-RELEASE	freebsd
 freebsd	memstat	sysctl	freebsd	15.2-RELEASE	freebsd
+freebsd	disk-k	df	freebsd	15.2-RELEASE	freebsd

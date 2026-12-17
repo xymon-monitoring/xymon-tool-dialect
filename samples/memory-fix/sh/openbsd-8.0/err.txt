@@ -1,0 +1,5 @@
+/tmp/tmp.s2efbdB4CG/m.c:68:23: warning: format specifies type 'int' but the argument has type 'int64_t' (aka 'long long') [-Wformat]
+   68 |         printf("Total:%d\n", (physmem / (1024 * 1024)));
+      |                       ~~     ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |                       %lld
+1 warning generated.

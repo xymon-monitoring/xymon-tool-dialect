@@ -51,7 +51,7 @@ only once tested; a defect without a row is "cause not analysed yet").
 |---|---|---|---|---|---|
 | macOS | disk | ❌ macos-latest: green: disk: /System/Volumes/Data free read as 103 from "103G": human-readable df, the unit is dropped | the client runs `df -P -H` (human-readable); the server's atol() reads "103G" as 103 and drops the unit, so absolute thresholds (DISK /x 1024U) and the graphed used value are wrong | 2015 (24691c29) | client: df -P -k instead of df -P -H in xymonclient-darwin.sh (the df lines and fs_guarded disk "-P -H"). Verified on real macOS df -P -k output through xymond_client: at main (4.3.32) every row is read as printed, in KB, and a 1000U/500U threshold is right; a 4.3.31 server finds no Avail column, reads % right but free as 0, so an absolute threshold goes falsely red -- as it already does with -H on every server. Never worse; ship with or after 4.3.32 servers. Also: darwin.c's comment saying the client sends Available since 4.3.31 is wrong. |
 | FreeBSD | disk | ❌ freebsd: green: disk: / free read as 193 from "193G": human-readable df, the unit is dropped;disk: /boot/efi free read a… | the client runs `df -H` (`emit_df disk Disk -H`); the server's atol() reads "193G" as 193 and drops the unit, so absolute thresholds and the graphed used value are wrong | ≤ 4.3.0, 2011 | not worked out yet |
-| OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -95%;memory: impossible values: used -1933M of 2031M | openbsd-meminfo.c reads HW_PHYSMEM into a 32-bit unsigned int, so physical memory wraps above 4 GiB (NetBSD's helper uses HW_PHYSMEM64 since 2008, f2aa7ebf); the server then shows the negative % as green, as unix_memory_report() only colours a % up to 100 | helper 2015 (30aaa45e); server check 4.3.0, 2011 | not worked out yet |
+| OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -128%;memory: impossible values: used -2601M of 2031M | openbsd-meminfo.c reads HW_PHYSMEM into a 32-bit unsigned int, so physical memory wraps above 4 GiB (NetBSD's helper uses HW_PHYSMEM64 since 2008, f2aa7ebf); the server then shows the negative % as green, as unix_memory_report() only colours a % up to 100 | helper 2015 (30aaa45e); server check 4.3.0, 2011 | not worked out yet |
 
 Latent: no lane hits them now, read in xymond/ at dc22fa9 (re-read when XYMON_SHA moves):
 
@@ -88,7 +88,7 @@ by the client. Here every dropped row counts as a level-1 gap (◐) until it dec
 |---|---|---|---|
 | AIX | memory | ◐ vmstat header dropped: read by position | server first: aix.c reads vmstat's last line with its columns found by header (today sscanf by position on the one line it gets); then client: send vmstat 1 2 whole |
 | AIX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
-| macOS | disk | ◐ client changes the rows (macos-latest: dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustSto…) | (A) |
+| macOS | disk | ◐ client changes the rows (macos-latest: dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore…) | (A) |
 | macOS | ports | ◐ grep keeps tcp/udp rows; the nettop fallback is rebuilt by awk | server first: ignore non-tcp/udp rows, and parse nettop's own format in darwin.c; then client: send netstat -an whole, nettop as printed |
 | FreeBSD | disk | ◐ client changes the rows (freebsd: dropped 3→2: /dev) | (A) |
 | FreeBSD | inode | ◐ client changes the rows (freebsd: dropped 3→1: /boot/efi /dev) | (A) |
@@ -96,8 +96,8 @@ by the client. Here every dropped row counts as a level-1 gap (◐) until it dec
 | FreeBSD | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
 | HP-UX | memory | ❌ Total/Free computed by awk and bc | server first: hpux.c computes total/free from swapinfo (today it reads Total:/Free: made by awk and bc); then client: send swapinfo as printed |
 | HP-UX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
-| Linux (BusyBox) | disk | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
-| Linux (BusyBox) | inode | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
+| Linux (BusyBox) | disk | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/fir…) | (A) |
+| Linux (BusyBox) | inode | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/fir…) | (A) |
 | Linux (BusyBox) | procs | ❌ header rewritten by sed | client only: send ps as printed (linux.c already takes COMMAND when the header has no CMD) |
 | Linux (GNU) | disk | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |
 | Linux (GNU) | inode | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |
@@ -119,7 +119,7 @@ by the client. Here every dropped row counts as a level-1 gap (◐) until it dec
 | macOS | disk | ❌ macos-latest: red: disk: / free read as 103 from "103G": human-readable df, the unit is dropped;disk: /dev free read as 0 from "0B": human-r… |
 | macOS | inode | ❌ macos-latest: green: inode: the server read no metrics for /System/Volumes/Data/home |
 | FreeBSD | disk | ❌ freebsd: green: disk: / free read as 193 from "193G": human-readable df, the unit is dropped;disk: /dev free read as 1 from "1.0k": human-re… |
-| FreeBSD | memory | ❌ freebsd: yellow: memory: impossible values: used -5715M of 0M |
+| FreeBSD | memory | ❌ freebsd: yellow: memory: impossible values: used -5719M of 0M |
 | NetBSD | memory | ❌ netbsd: no memory status, though the client sent data |
 | OpenBSD | memory | ❌ openbsd: no memory status, though the client sent data |
 | Solaris | memory | ❌ solaris-11.4: no memory status, though the client sent data |

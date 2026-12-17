@@ -1,0 +1,4 @@
+Filesystem        1024-blocks    Used     Avail Capacity  Mounted on
+/dev/gpt/rootfs     208194984 3134664 188404724     2%    /
+devfs                       1       0         1     0%    /dev
+/dev/gpt/efiboot0       32764     652     32111     2%    /boot/efi
