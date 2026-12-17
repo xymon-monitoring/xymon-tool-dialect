@@ -162,9 +162,19 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: samples-openbsd, path: _out/openbsd.tgz, if-no-files-found: ignore }
 
+  # NetBSD: the default release (no version in the lane name, as above) and the
+  # newest 9.x and 10.x, pinned by major ("9" = newest 9.x) -- memory counters and
+  # the helper differ by release. amd64 only: the sample key has no arch.
   capture-netbsd:
     needs: sync
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lane: netbsd,    release: '' }
+          - { lane: netbsd-10, release: '10' }
+          - { lane: netbsd-9,  release: '9' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -174,16 +184,17 @@ jobs:
       - name: capture native NetBSD tools
         uses: vmactions/netbsd-vm@v1
         with:
+          release: ${{ matrix.release }}
           usesh: true
-          run: LANE="netbsd" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
+          run: LANE="${{ matrix.lane }}" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
       - name: keep only new/changed samples
         run: |
           mkdir -p _out
           git add -A samples coverage clientlog 2>/dev/null || true
           git diff --cached --name-only > _out/changed.txt || true
-          tar czf _out/netbsd.tgz -T _out/changed.txt 2>/dev/null || true
+          tar czf "_out/${{ matrix.lane }}.tgz" -T _out/changed.txt 2>/dev/null || true
       - uses: actions/upload-artifact@v4
-        with: { name: samples-netbsd, path: _out/netbsd.tgz, if-no-files-found: ignore }
+        with: { name: 'samples-${{ matrix.lane }}', path: '_out/${{ matrix.lane }}.tgz', if-no-files-found: ignore }
 
   # Solaris 11.4 in a QEMU VM. ROOTFSTYPE is the one client variable the df
   # disk/inode commands interpolate (the Solaris root is zfs); set it so df -F
