@@ -4,6 +4,7 @@
 # a [meminfo] without "bytes per page" keeps the old Total:/Free: path.
 # Base: xymon PR #1096 (71a0e16). Tested with tools/pipeline.sh on the netbsd
 # clientlog, its native.sh copy, and the #1096 trial clientlog (2026-12-17).
+# Test: netbsd-vmstat-s.test.sh (fails without the patch).
 # Not in xymon; not tested on NetBSD 9/10 output.
 diff --git a/xymond/client/netbsd.c b/xymond/client/netbsd.c
 index 5da6c0ac..06a7f53f 100644
