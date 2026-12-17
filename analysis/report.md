@@ -1,5 +1,5 @@
 # cross-check: real tool output vs parser expectations
-xymon dc22fa91a0ec2f99df385179962ba788b4e73fa7 · 2026-12-17
+xymon dc22fa91a0ec2f99df385179962ba788b4e73fa7
 disk/inode=whole-token · procs=substring · ports=positional (each mirrors its parser)
 
 ## stage 1 — raw tool output (capture.sh runs the command directly)
@@ -138,7 +138,7 @@ Each cell is level 1 / level 2. 1: ✅ the client sends the tool's output as is,
 (rows or header dropped, sorted), ❌ computed or rewritten on the client. 2: ✅ the
 server gets its metrics, ❌ it cannot. · not measured · n/a no such data (APFS, ZFS)
 · ? the evidence in analysis/level1.tsv is gone from the client: re-read it.
-Several lanes of one OS: the worst wins. Server verdicts: xymond_client at dc22fa91a0ec2f99df385179962ba788b4e73fa7 on the committed clientlogs, 2026-12-17
+Several lanes of one OS: the worst wins. Server verdicts: xymond_client at dc22fa91a0ec2f99df385179962ba788b4e73fa7 on the committed clientlogs
 
 | os | disk | inode | procs | ports | memory |
 |---|---|---|---|---|---|

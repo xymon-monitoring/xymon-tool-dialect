@@ -9,6 +9,12 @@ xymon as a normal issue/PR — that is the only interaction, and it is manual.
 
 ## What it does
 
+The weekly `capture` workflow keeps this repo in sync with xymon `main`: it
+pins the commit `main` points to, runs the three steps below against it (the
+client and expectations of that commit, the server built from it), and pushes
+the result -- samples, clientlogs, verdicts, report -- to this repo's `main`.
+It only reads xymon; nothing is written there.
+
 1. **Static** (`tools/read-xymon.sh`): clone `main` at a pinned SHA, extract per
    OS the `section -> tool -> command` list and the columns the parser expects,
    write `commands/<os>.list` and `analysis/expected/<tool>.md`, stamp the SHA in

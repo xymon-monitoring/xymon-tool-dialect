@@ -9,7 +9,7 @@
 #   XYMON_SRC=<dir> sh tools/verdicts.sh > analysis/verdicts.md
 set -eu
 ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
-echo "# server verdicts: xymond_client at $(cat "$ROOT/XYMON_SHA" 2>/dev/null || echo '?') on the committed clientlogs, $(date -u +%F)"
+echo "# server verdicts: xymond_client at $(cat "$ROOT/XYMON_SHA" 2>/dev/null || echo '?') on the committed clientlogs"
 echo
 echo "| lane | disk | inode | memory | notes |"
 echo "|---|---|---|---|---|"

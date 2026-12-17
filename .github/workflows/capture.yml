@@ -1,11 +1,16 @@
-# Independent capture matrix. Each lane is a container whose NATIVE tools we
-# sample (busybox on alpine/busybox, GNU coreutils/procps on debian/ubuntu/
-# fedora/rocky). Checkout runs on the host; capture runs INSIDE the target image
-# via `docker run` (so we never need node/git inside a minimal container). Each
-# lane uploads only its NEW samples as an artifact; a final job collects them
-# and opens ONE pull request if a new build appeared. Exotic Unix
-# (AIX/HP-UX/Solaris) is captured out-of-band and added by hand. macOS runs on
-# a native runner; FreeBSD in a vmactions VM.
+# Weekly sync with xymon main, in three phases:
+#   sync      read xymon main (read-only) at the commit it points to now:
+#             read-xymon.sh writes the expectations, the df commands and the
+#             client scripts of that commit, handed to every lane.
+#   capture   each lane runs its NATIVE tools and that client: busybox on
+#             alpine/busybox, GNU on debian/ubuntu/fedora/rocky (in docker, so
+#             no node/git is needed inside a minimal image), macOS on a native
+#             runner, the BSDs and Solaris in vmactions VMs. AIX and HP-UX have
+#             no lane. Each lane uploads only what changed.
+#   aggregate builds xymond_client at the same commit, has it judge every
+#             clientlog (verdicts.sh), regenerates the report (crosscheck.sh)
+#             and pushes it all to the branch the run started from -- main for
+#             the weekly run. Nothing is ever written to the xymon repo.
 name: capture
 on:
   schedule: [{ cron: '0 3 * * 1' }]   # weekly; new builds are rare
@@ -15,7 +20,22 @@ permissions:
   contents: read
 
 jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: read xymon main (read-only), pinned to its current commit
+        run: |
+          sha=$(git ls-remote https://github.com/xymon-monitoring/xymon.git refs/heads/main | cut -f1)
+          test -n "$sha"
+          sh tools/read-xymon.sh "$sha"
+          git status --short
+          tar czf sync.tgz XYMON_SHA analysis/expected commands xymon-client
+      - uses: actions/upload-artifact@v4
+        with: { name: sync, path: sync.tgz }
+
   capture:
+    needs: sync
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -30,6 +50,10 @@ jobs:
           - { name: rocky-9,      image: 'rockylinux:9' }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sync, path: _sync }
+      - name: use the client and commands of xymon main (from the sync job)
+        run: tar xzf _sync/sync.tgz
       - name: capture native tools of ${{ matrix.image }}
         run: |
           docker run --rm -e LANE="${{ matrix.image }}" -v "$GITHUB_WORKSPACE":/w -w /w "${{ matrix.image }}" \
@@ -57,12 +81,17 @@ jobs:
 
   # macOS: a native runner (no container) — captures Darwin's own df/ps/netstat.
   capture-macos:
+    needs: sync
     runs-on: macos-latest
     # macOS runners are capacity-constrained; a missed week must not fail the run.
     continue-on-error: true
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sync, path: _sync }
+      - name: use the client and commands of xymon main (from the sync job)
+        run: tar xzf _sync/sync.tgz
       - name: capture native macOS tools
         run: LANE="macos-latest" sh -c 'tools/capture.sh; tools/clientlog.sh' || true
       - name: keep only new/changed samples
@@ -80,9 +109,14 @@ jobs:
   # FreeBSD: run capture inside a VM; vmactions rsyncs the workspace back to the
   # host, so the keep-new/upload steps below see the samples it wrote.
   capture-freebsd:
+    needs: sync
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sync, path: _sync }
+      - name: use the client and commands of xymon main (from the sync job)
+        run: tar xzf _sync/sync.tgz
       - name: capture native FreeBSD tools
         uses: vmactions/freebsd-vm@v1
         with:
@@ -99,9 +133,14 @@ jobs:
         with: { name: samples-freebsd, path: _out/freebsd.tgz, if-no-files-found: ignore }
 
   capture-openbsd:
+    needs: sync
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sync, path: _sync }
+      - name: use the client and commands of xymon main (from the sync job)
+        run: tar xzf _sync/sync.tgz
       - name: capture native OpenBSD tools
         uses: vmactions/openbsd-vm@v1
         with:
@@ -117,9 +156,14 @@ jobs:
         with: { name: samples-openbsd, path: _out/openbsd.tgz, if-no-files-found: ignore }
 
   capture-netbsd:
+    needs: sync
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sync, path: _sync }
+      - name: use the client and commands of xymon main (from the sync job)
+        run: tar xzf _sync/sync.tgz
       - name: capture native NetBSD tools
         uses: vmactions/netbsd-vm@v1
         with:
@@ -138,9 +182,14 @@ jobs:
   # disk/inode commands interpolate (the Solaris root is zfs); set it so df -F
   # has its type and the inode section is sampled, not just disk.
   capture-solaris:
+    needs: sync
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sync, path: _sync }
+      - name: use the client and commands of xymon main (from the sync job)
+        run: tar xzf _sync/sync.tgz
       - name: capture native Solaris tools
         uses: vmactions/solaris-vm@v1
         with:
@@ -155,35 +204,57 @@ jobs:
         with: { name: samples-solaris, path: _out/solaris.tgz, if-no-files-found: ignore }
 
   aggregate:
-    needs: [capture, capture-freebsd, capture-openbsd, capture-netbsd, capture-solaris, capture-macos]
-    if: ${{ always() }}   # run even if a lane flaked or was cancelled; waits for macOS so its samples are not raced out
+    needs: [sync, capture, capture-freebsd, capture-openbsd, capture-netbsd, capture-solaris, capture-macos]
+    # Run even if a lane flaked or was cancelled (it waits for macOS, so its
+    # samples are not raced out) -- but never without the sync it judges against.
+    if: ${{ always() && needs.sync.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # the push below rebases on whatever landed meanwhile
+      - uses: actions/download-artifact@v4
+        with: { name: sync, path: _sync }
       - uses: actions/download-artifact@v4
         with: { path: _in, pattern: 'samples-*', merge-multiple: true }
-      - name: unpack and open one PR if anything is new
+      - name: unpack the sync and the lanes' new captures
         run: |
-          set -e
+          tar xzf _sync/sync.tgz
           find _in -name '*.tgz' -exec tar xzf {} \; 2>/dev/null || true
-          if [ -z "$(git status --porcelain samples coverage clientlog)" ]; then
-            echo "no new builds this run"; exit 0
+
+      - name: build xymond_client at the synced xymon commit
+        id: build
+        continue-on-error: true   # a broken upstream build must not lose the week's captures
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq \
+            build-essential libtirpc-dev libpcre2-dev libssl-dev netcat-openbsd >/dev/null
+          git init -q srv
+          git -C srv fetch -q --depth 1 https://github.com/xymon-monitoring/xymon.git "$(cat XYMON_SHA)"
+          git -C srv checkout -q FETCH_HEAD
+          XYMON_SRC="$PWD/srv" CLIENTLOG=/dev/null CLIENTOS=linux sh tools/pipeline.sh >/dev/null 2>&1 || true
+          test -x srv/client/xymond_client
+
+      - name: judge -- server verdicts, cross-check, report
+        run: |
+          sh tools/selftest.sh
+          if [ "${{ steps.build.outcome }}" = success ]; then
+            XYMON_SRC="$PWD/srv" sh tools/verdicts.sh > analysis/verdicts.md
+          else
+            echo "::warning::xymond_client did not build at $(cat XYMON_SHA); analysis/verdicts.md keeps its last verdicts"
           fi
+          sh tools/crosscheck.sh > /dev/null
+          sed -n '/^## levels/,$p' analysis/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: push the result to ${{ github.ref_name }}
+        run: |
+          paths="XYMON_SHA analysis commands xymon-client samples coverage clientlog"
+          if [ -z "$(git status --porcelain $paths)" ]; then echo "nothing changed"; exit 0; fi
           git config user.name  "tool-dialect-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          br="capture/$(date -u +%Y%m%d-%H%M)"
-          git checkout -b "$br"
-          git add samples coverage clientlog
-          msg="capture: new client-tool builds ($(date -u +%F))"
-          git commit -m "$msg"
-          git push -u origin "$br"
-          # explicit title/body, not --fill: --fill diffs against origin/main,
-          # which a run on another branch has not fetched (checkout is depth 1).
-          gh pr create --base main --head "$br" --title "$msg" \
-            --body "Samples, coverage and clientlogs from run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (ref \`$GITHUB_REF_NAME\`)." \
-            || echo "PR not created (see the gh error above); branch pushed: $br"
-        env:
-          GH_TOKEN: ${{ github.token }}
+          git add -A $paths
+          git commit -q -m "sync: xymon $(cut -c1-7 XYMON_SHA), captures and report ($(date -u +%F))" \
+            -m "Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"   # the branch may have moved during the run
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
+          git log --oneline -1

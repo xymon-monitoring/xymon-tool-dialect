@@ -60,7 +60,7 @@ check_ports() { # os out
 
 {
 	echo "# cross-check: real tool output vs parser expectations"
-	echo "xymon $(cat "$ROOT/XYMON_SHA" 2>/dev/null || echo '?') · $(date -u +%F)"
+	echo "xymon $(cat "$ROOT/XYMON_SHA" 2>/dev/null || echo '?')"
 	echo "disk/inode=whole-token · procs=substring · ports=positional (each mirrors its parser)"
 	echo
 	echo "## stage 1 — raw tool output (capture.sh runs the command directly)"

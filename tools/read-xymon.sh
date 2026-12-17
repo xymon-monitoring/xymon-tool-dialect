@@ -13,7 +13,11 @@ REPO=${XYMON_URL:-https://github.com/xymon-monitoring/xymon.git}
 REF=${1:-main}
 ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
-git clone --depth 1 --branch "$REF" "$REPO" "$work/xymon" >/dev/null 2>&1
+# fetch, not clone --branch: REF may be a branch or an exact commit (the capture
+# workflow pins the one xymon main pointed to when its run started)
+git init -q "$work/xymon"
+git -C "$work/xymon" fetch -q --depth 1 "$REPO" "$REF"
+git -C "$work/xymon" checkout -q FETCH_HEAD
 sha=$(git -C "$work/xymon" rev-parse HEAD); echo "$sha" > "$ROOT/XYMON_SHA"
 echo "read xymon $REF @ $sha"
 C="$work/xymon/xymond/client"; S="$work/xymon/client"
