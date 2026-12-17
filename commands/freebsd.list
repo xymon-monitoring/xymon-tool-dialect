@@ -13,3 +13,5 @@ ncpu|sysctl|sysctl -n hw.ncpu
 memstat|sysctl|sysctl hw.physmem hw.pagesize vm.stats.vm kstat.zfs.misc.arcstats
 # fix checks (verification only, not xymon commands): the macOS-style -k fix for FreeBSD disk
 disk-k|df|df -k
+# vmstat: the columns of the [vmstat] section (the client runs vmstat 300 2), over 1 s; for #546
+vmstat|vmstat|vmstat 1 2

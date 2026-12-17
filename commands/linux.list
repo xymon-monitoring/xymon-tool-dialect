@@ -12,3 +12,5 @@ uptime|uptime|uptime
 ncpu|nproc|nproc --all
 # memstat: native memory counters, proposed for xymon (#1090/#1091); not a xymon section yet
 memstat|cat|cat /proc/pressure/memory
+# vmstat: the columns of the [vmstat] section (the client runs vmstat 300 2), over 1 s; for #546
+vmstat|vmstat|vmstat 1 2
