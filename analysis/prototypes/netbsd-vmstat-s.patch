@@ -1,0 +1,68 @@
+# Prototype for xymon #1066, step 1 (server first), NetBSD memory.
+# xymond/client/netbsd.c reads native "vmstat -s" (+ "sysctl hw.physmem64")
+# from [meminfo] and computes what netbsd-meminfo computes, Actual included;
+# a [meminfo] without "bytes per page" keeps the old Total:/Free: path.
+# Base: xymon PR #1096 (71a0e16). Tested with tools/pipeline.sh on the netbsd
+# clientlog, its native.sh copy, and the #1096 trial clientlog (2026-12-17).
+# Not in xymon; not tested on NetBSD 9/10 output.
+diff --git a/xymond/client/netbsd.c b/xymond/client/netbsd.c
+index 5da6c0ac..06a7f53f 100644
+--- a/xymond/client/netbsd.c
++++ b/xymond/client/netbsd.c
+@@ -12,6 +12,22 @@
+ 
+ static char netbsd_rcsid[] = "$Id$";
+ 
++/* One counter of native "vmstat -s": a line "<number> <label>", the label
++   matched whole ("pages free" is not "pages freed by daemon"). -1 if absent. */
++static long long vmstat_s(char *s, const char *label)
++{
++	char *ln = s;
++	while (ln && *ln) {
++		long long v; int n;
++		if (sscanf(ln, " %lld %n", &v, &n) == 1) {
++			size_t l = strlen(label);
++			if (strncmp(ln + n, label, l) == 0 && (ln[n+l] == '\n' || ln[n+l] == '\r' || ln[n+l] == '\0')) return v;
++		}
++		ln = strchr(ln, '\n'); if (ln) ln++;
++	}
++	return -1;
++}
++
+ void handle_netbsd_client(char *hostname, char *clienttype, enum ostype_t os, 
+ 			  void *hinfo, char *sender, time_t timestamp, 
+ 			  char *clientdata)
+@@ -75,7 +91,32 @@ void handle_netbsd_client(char *hostname, char *clienttype, enum ostype_t os,
+ 	unix_ifstat_report(hostname, clienttype, os, hinfo, fromline, timestr, ifstatstr);
+ 	unix_vmstat_report(hostname, clienttype, os, hinfo, fromline, timestr, vmstatstr);
+ 
+-	if (meminfostr) {
++	if (meminfostr && strstr(meminfostr, " bytes per page")) {
++		/* #1066 prototype: the client sent native "vmstat -s" (and
++		   "sysctl hw.physmem64"); the server computes what netbsd-meminfo
++		   computes, with the same formulas, in MB. */
++		long long pg = vmstat_s(meminfostr, "bytes per page");
++		long long fr = vmstat_s(meminfostr, "pages free");
++		long long fp = vmstat_s(meminfostr, "cached file pages");
++		long long ep = vmstat_s(meminfostr, "cached executable pages");
++		long long st = vmstat_s(meminfostr, "swap pages");
++		long long su = vmstat_s(meminfostr, "swap pages in use");
++		long long tot = -1, act = -1;
++		char *pm = strstr(meminfostr, "hw.physmem64 = ");
++
++		/* Total as the helper: physmem. Without it, the pages the kernel
++		   manages, a few % less. */
++		if (pm) tot = atoll(pm + 15) / (1024*1024);
++		else if (vmstat_s(meminfostr, "pages managed") >= 0) tot = vmstat_s(meminfostr, "pages managed") * pg / (1024*1024);
++		if ((fp >= 0) && (ep >= 0)) act = tot - (fr + fp + ep) * pg / (1024*1024);
++
++		if ((pg > 0) && (fr >= 0) && (tot > 0) && (st >= 0) && (su >= 0)) {
++			unix_memory_report(hostname, clienttype, os, hinfo, fromline, timestr,
++				   tot, tot - fr * pg / (1024*1024), tot, act,
++				   st * pg / (1024*1024), su * pg / (1024*1024));
++		}
++	}
++	else if (meminfostr) {
+ 		unsigned long memphystotal, memphysfree, memphysused;
+ 		unsigned long memswaptotal, memswapfree, memswapused;
+ 		long memphysactual = -1;

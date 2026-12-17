@@ -11,3 +11,5 @@ uptime|uptime|uptime
 ncpu|sysctl|sysctl -n hw.ncpu
 # memstat: native memory counters, proposed for xymon (#1090/#1066); not a xymon section yet
 memstat|vmstat|vmstat -s
+# physmem: the helper's Total; vmstat -s has only the pages the kernel manages (analysis/prototypes)
+physmem|sysctl|sysctl hw.physmem64

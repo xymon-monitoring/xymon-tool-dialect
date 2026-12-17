@@ -8,7 +8,8 @@
 #   [ports]       <- the netstat -an sample (BSD, macOS: the client greps it)
 #   [ps]          <- BusyBox: its header as ps prints it (the client seds CMD in);
 #                    Solaris: the ps sample, unsorted
-#   [meminfo]     <- BSD: the sysctl / vmstat -s sample, in place of the output
+#   [meminfo]     <- BSD: the sysctl / vmstat -s sample (NetBSD: after its
+#                    sysctl hw.physmem64 sample), in place of the output
 #                    of the xymon helper the client runs
 #   [memory]      <- Solaris: vmstat 1 2 whole (the client keeps its last line)
 # Samples are one per build, from another moment than the clientlog: that does
@@ -42,7 +43,9 @@ case $os in freebsd|netbsd|openbsd|darwin)
 	f=$(sample ports netstat); [ -z "$f" ] || swap ports "$f" "netstat -an, whole";;
 esac
 case $os in freebsd) f=$(sample memstat sysctl); [ -z "$f" ] || swap meminfo "$f" "native sysctl, not the helper";;
-	netbsd|openbsd) f=$(sample memstat vmstat); [ -z "$f" ] || swap meminfo "$f" "native vmstat -s, not the helper";;
+	netbsd) f=$(sample memstat vmstat); m=$(sample physmem sysctl)   # physmem: the helper's Total
+		[ -z "$f" ] || { cat $m "$f" > "$t/mem"; swap meminfo "$t/mem" "native ${m:+sysctl hw.physmem64 + }vmstat -s, not the helper"; };;
+	openbsd) f=$(sample memstat vmstat); [ -z "$f" ] || swap meminfo "$f" "native vmstat -s, not the helper";;
 	sunos) f=$(sample procs ps);     [ -z "$f" ] || swap ps     "$f" "ps, unsorted"
 	       f=$(sample memory vmstat); [ -z "$f" ] || swap memory "$f" "vmstat 1 2, whole";;
 esac
