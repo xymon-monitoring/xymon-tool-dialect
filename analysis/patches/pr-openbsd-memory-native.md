@@ -13,9 +13,9 @@ A step of #1066 (the client sends the tools' own output, the server computes the
 | old/new client x old/new server | the VM's real output, the four combinations | only new client + new server changes the figures; the other three show what they show today. A client sending only some of the new sections gets the helper's figures |
 | the handler | `tests/analysis/memory-openbsd-native.sh` (new): the native sections win over `[meminfo]`; no Actual row (OpenBSD's `vmstat -s` has no page-cache counter); back to `[meminfo]` without `[sysctl]`, with a counter missing, a number and its label on two lines, a value with trailing characters, more free pages than memory, more swap in use than swap, or a counter too large to multiply; a `[meminfo]`-only client unchanged | passes; fails on main; removing each guard in turn makes it fail |
 | the client | `tests/client/memory-openbsd-sections.sh` (new): the block from `[meminfo]` to `[swapctl]`, with the helper, vmstat and sysctl stubbed | the three sections in order, each as its tool prints it; fails with the two new sections removed |
-| the readers on formatting variation | the reviewer's harness around the two functions, under ASan and UBSan: CR/LF, blank lines, no final newline, tabs, repeated and prefix names, numbers over 64 bits | expected result on each, no sanitizer report |
-| independent review | two passes by another provider's model (Codex) | its findings are fixed, except two: `strtoll()` is already required (`lib/timefunc.c`, linked into every build), and the release note stays (see below) |
+| the readers on formatting variation | a harness around the two functions, under ASan and UBSan: CR/LF, blank lines, no final newline, tabs, repeated and prefix names, numbers over 64 bits | expected result on each, no sanitizer report |
 | the area tests | `tests/testsuite 'analysis/*'`, the OpenBSD client tests, `test-suite-lint.sh`, `build/releasenotes.sh --check` | pass |
+| `strtoll()` in the readers | `lib/timefunc.c` already calls it, and `timefunc.o` is in both library object lists (`lib/Makefile`) | no new requirement: every build already needs it |
 
 **Not checked:**
 - The patched client and server running on OpenBSD itself: the VM's real output was replayed through a Linux build.
