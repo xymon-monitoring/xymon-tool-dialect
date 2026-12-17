@@ -9,3 +9,4 @@ netbsd	mount	mount	netbsd	11.1	netbsd
 netbsd	uptime	uptime	netbsd	11.1	netbsd
 netbsd	ncpu	sysctl	netbsd	11.1	netbsd
 netbsd	memstat	vmstat	netbsd	11.1	netbsd
+netbsd	physmem	sysctl	netbsd	11.1	netbsd
