@@ -1,0 +1,517 @@
+diff --git a/releasenotes.d/rrd-vmstat-by-heading.txt b/releasenotes.d/rrd-vmstat-by-heading.txt
+new file mode 100644
+index 00000000..9057ba44
+--- /dev/null
++++ b/releasenotes.d/rrd-vmstat-by-heading.txt
+@@ -0,0 +1,12 @@
++vmstat graphs -- NetBSD, OpenBSD and FreeBSD values from the right columns
++--------------------------------------------------------------------------
++
++A NetBSD, OpenBSD or FreeBSD host with vmstat graphs is concerned. Their
++values were taken from fixed columns that current releases no longer print
++in that order, so the CPU graph showed the idle time as user time and no idle
++time at all, and the memory graph showed page faults as free memory; on
++FreeBSD the memory values overflowed. With the server upgraded, each value is
++taken from the column of its name and memory is in KB, so these graphs change
++from the upgrade on: the history before it is wrong and stays so. A DS rule
++on vmstat.rrd for these hosts now sees the real figures: check its levels.
++Linux and Solaris graphs do not change, nor do those of other systems.
+diff --git a/tests/analysis/vmstat-heading-forwarded.sh b/tests/analysis/vmstat-heading-forwarded.sh
+new file mode 100755
+index 00000000..efc1152b
+--- /dev/null
++++ b/tests/analysis/vmstat-heading-forwarded.sh
+@@ -0,0 +1,69 @@
++#!/usr/bin/env bash
++# SPDX-License-Identifier: GPL-2.0-or-later
++#
++# tests/analysis/vmstat-heading-forwarded.sh
++#
++# The client sends vmstat's whole output in [vmstat], headings included;
++# xymond_client forwards its last row to xymond_rrd as "data HOST.vmstat".
++# It now forwards vmstat's column headings too (#546), on the line after the
++# row: an older xymond_rrd reads the line after the OS name and stops at its
++# end, so the heading has to come after it. tests/rrd/vmstat-by-heading.sh is
++# the reading side.
++#
++# Pinned here, through the real xymond_client in --local --no-update mode:
++#   - the data message is the OS name, the last row, then the heading line
++#   - the heading is the line of column names: the last line above the row
++#     that does not start with a number, under the group line (and, on AIX,
++#     under a row of dashes)
++
++set -euo pipefail
++# shellcheck source=tests/lib/assert.sh
++. "$(dirname "$0")/../lib/assert.sh"
++
++require_bin XYMOND_CLIENT xymond/xymond_client
++
++work=$(mktempdir)
++mkdir -p "$work/home"
++: > "$work/analysis.cfg"
++
++data_message() {	# HOST OS, then the [vmstat] body on stdin
++	{ echo "@@client|1755640000|127.0.0.1|$1.test|$2|$2|"; echo '[vmstat]'; cat; echo '@@'; } | env \
++		XYMONHOME="$work/home" \
++		XYMONTMP="$work" \
++		"$XYMOND_CLIENT" --local --no-update --config="$work/analysis.cfg" \
++		2>"$work/stderr.log" | sed -n "/^data $1,test\\.vmstat\$/,+3p" \
++		|| fail "xymond_client exited non-zero: $(cat "$work/stderr.log")"
++}
++
++out=$(data_message lx linux <<'EOF'
++procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
++ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
++ 0  0      0 14418904  44048 1232500    0    0 22988 36416 8800   25 12  9 73  6  0  0
++ 0  0      0 14421588  44048 1232532    0    0     0 23520  672  610  0  0 98  2  0  0
++EOF
++)
++want='data lx,test.vmstat
++linux
++ 0  0      0 14421588  44048 1232532    0    0     0 23520  672  610  0  0 98  2  0  0
++ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu'
++assert_equal "$want" "$out" \
++	"the vmstat data message must be the OS, the last row, then the column headings"
++
++out=$(data_message ax aix <<'EOF'
++
++System configuration: lcpu=4 mem=8192MB
++
++kthr    memory              page              faults        cpu
++----- ----------- ------------------------ ------------ -----------
++ r  b   avm   fre  re  pi  po  fr   sr  cy  in   sy  cs us sy id wa
++ 1  1 1006403  15318   0   0   0   0    0   0  20   597  396  0  0 99  0
++EOF
++)
++want='data ax,test.vmstat
++aix
++ 1  1 1006403  15318   0   0   0   0    0   0  20   597  396  0  0 99  0
++ r  b   avm   fre  re  pi  po  fr   sr  cy  in   sy  cs us sy id wa'
++assert_equal "$want" "$out" \
++	"the heading is the line of column names, under the group line and AIX's row of dashes"
++
++pass "xymond_client forwards vmstat's column headings after the data row"
+diff --git a/tests/rrd/vmstat-by-heading-harness.c b/tests/rrd/vmstat-by-heading-harness.c
+new file mode 100644
+index 00000000..dd9516f5
+--- /dev/null
++++ b/tests/rrd/vmstat-by-heading-harness.c
+@@ -0,0 +1,72 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later                                  */
++/*
++ * tests/rrd/vmstat-by-heading-harness.c
++ *
++ * Drives the REAL do_vmstat.c the way xymond/do_rrd.c #includes it, with the
++ * RRD plumbing stubbed, and prints what would be written to vmstat.rrd: one
++ * "dataset=value" per line, for a "data HOST.vmstat" message given on stdin.
++ * tests/rrd/vmstat-by-heading.sh feeds it real vmstat output and checks the
++ * lines.
++ */
++
++#define _GNU_SOURCE
++#include <stdio.h>
++#include <string.h>
++#include <stdlib.h>
++#include <ctype.h>
++#include <time.h>
++
++typedef struct strbuffer_t strbuffer_t;	/* misc.h names it; nothing here uses it */
++#include "../../lib/misc.h"
++
++char rrdvalues[8192];
++static char *names[64];
++static int nnames;
++
++enum ostype_t get_ostype(char *osname)
++{
++	static const struct { const char *n; enum ostype_t o; } t[] = {
++		{ "linux", OS_LINUX }, { "freebsd", OS_FREEBSD }, { "netbsd", OS_NETBSD },
++		{ "openbsd", OS_OPENBSD }, { "solaris", OS_SOLARIS }, { "aix", OS_AIX }, { NULL, OS_UNKNOWN }
++	};
++	int i;
++	size_t l = strcspn(osname, " \t\r\n");
++
++	for (i = 0; t[i].n; i++) if ((strlen(t[i].n) == l) && (strncmp(osname, t[i].n, l) == 0)) return t[i].o;
++	return OS_UNKNOWN;
++}
++static void setupfn(char *f, char *p) { (void)f; (void)p; }
++static int rrddatasets(char *h, char ***n) { (void)h; *n = NULL; return 0; }
++static void errprintf(const char *fmt, ...) { (void)fmt; }
++static int create_and_update_rrd(char *h, char *t, char *c, char *pp, char *cp[], void *tpl)
++{
++	(void)h; (void)t; (void)c; (void)pp; (void)tpl;
++	for (nnames = 0; cp[nnames] && (nnames < 64); nnames++) {
++		/* "DS:name:GAUGE:..." */
++		char *s = cp[nnames] + 3;
++		names[nnames] = strndup(s, strcspn(s, ":"));
++	}
++
++	return 0;
++}
++#define xfree free
++
++#include "../../xymond/rrd/do_vmstat.c"
++
++int main(void)
++{
++	static char msg[16384];
++	size_t n = fread(msg, 1, sizeof(msg) - 1, stdin);
++	char *v, *tok;
++	int i = -1;
++
++	msg[n] = '\0';
++	if (do_vmstat_rrd("host", "vmstat", "", "", msg, (time_t)1000) != 0) { printf("no update\n"); return 0; }
++
++	/* rrdvalues is "timestamp:v1:v2:...", in the order of names[] */
++	v = strdup(rrdvalues);
++	for (tok = strtok(v, ":"); tok; tok = strtok(NULL, ":"), i++) {
++		if (i >= 0 && i < nnames) printf("%s=%s\n", names[i], tok);
++	}
++	return 0;
++}
+diff --git a/tests/rrd/vmstat-by-heading.sh b/tests/rrd/vmstat-by-heading.sh
+new file mode 100755
+index 00000000..73f84592
+--- /dev/null
++++ b/tests/rrd/vmstat-by-heading.sh
+@@ -0,0 +1,101 @@
++#!/usr/bin/env bash
++# SPDX-License-Identifier: GPL-2.0-or-later
++#
++# tests/rrd/vmstat-by-heading.sh
++#
++# do_vmstat.c took each vmstat.rrd dataset from a fixed column, one table per
++# platform (#546). Current NetBSD and OpenBSD print no "w" column, and the
++# disk columns follow the host's disks, so every column after them shifted:
++# cpu_usr got the idle percentage, cpu_idl nothing, mem_free the page faults.
++# FreeBSD 15 prints memory in bytes, which overflowed the int it was read into;
++# OpenBSD prints it with a unit ("4860M").
++#
++# xymond_client now sends vmstat's heading line after the data line, and
++# do_vmstat.c takes each dataset from the column of its name, memory in KB, on
++# the platforms whose output this was checked against. The rows below are real
++# vmstat output from NetBSD 11.1, OpenBSD 8.0, FreeBSD 15.2, Solaris 11.4 and
++# Linux (procps 4.0.4).
++#
++# Pinned here, with do_vmstat.c built into a harness that prints what would be
++# written to vmstat.rrd:
++#   - NetBSD, OpenBSD, FreeBSD: each dataset from its column, memory in KB,
++#     a value with a fraction and a unit ("1.5G") included
++#   - Solaris and Linux: the same values as before, dataset for dataset
++#   - no heading (an older xymond_client), a heading of another width, or a
++#     platform this was not checked on (AIX): the fixed columns, as before
++
++set -euo pipefail
++
++here=$(cd "$(dirname "$0")" && pwd)
++# shellcheck source=tests/lib/assert.sh
++. "$here/../lib/assert.sh"
++
++require_cc
++
++work=$(mktempdir)
++harness="$work/vmstat-by-heading"
++if ! asan_usable || ! "$CC" -g -O1 -fsanitize=address,undefined -o "$harness" \
++		"$here/vmstat-by-heading-harness.c" 2>"$work/cc-asan.log"; then
++	"$CC" -g -O1 -o "$harness" "$here/vmstat-by-heading-harness.c" 2>"$work/cc.log" \
++		|| { cat "$work/cc.log" >&2; fail "harness does not compile"; }
++fi
++
++run() {	# OS DATA [HEADING]: what vmstat.rrd would get, one dataset=value a line
++	if [ $# -ge 3 ]; then
++		printf 'data host.vmstat\n%s\n%s\n%s\n' "$1" "$2" "$3"
++	else
++		printf 'data host.vmstat\n%s\n%s\n' "$1" "$2"
++	fi | ASAN_OPTIONS="detect_leaks=0${ASAN_OPTIONS:+:$ASAN_OPTIONS}" "$harness" \
++		|| fail "the harness failed on $1"
++}
++has() {	# OUTPUT CASE dataset=value...
++	out=$1 case=$2; shift 2
++	for want in "$@"; do
++		grep -qx -- "$want" <<<"$out" || fail "$case: want $want, got: $(printf '%s' "$out" | tr '\n' ' ')"
++	done
++}
++
++nb_head=' r b      avm    fre  flt  re  pi   po   fr   sr l0 d0   in   sy  cs us sy id'
++nb_data=' 0 0    71612 5901624 4388  0   0    0    0    0 94 93  193 10747 468 1  2 98'
++out=$(run netbsd "$nb_data" "$nb_head")
++has "$out" "NetBSD 11.1" cpu_usr=1 cpu_sys=2 cpu_idl=98 cpu_w=U mem_avm=71612 mem_free=5901624 \
++	cpu_int=193 cpu_syc=10747 cpu_csw=468 dsk_f0=94 dsk_m0=93 dsk_w0=U
++
++out=$(run netbsd "$nb_data")
++has "$out" "NetBSD 11.1 without a heading (an older xymond_client)" cpu_usr=98 cpu_idl=U
++
++out=$(run netbsd "$nb_data" "${nb_head% id}")
++has "$out" "NetBSD 11.1 with a heading of another width" cpu_usr=98 cpu_idl=U
++
++ob_head=' r   s   avm     fre  flt  re  pi  po  fr  sr cd0 sd0  int   sys   cs us sy id'
++ob_data=' 3  68  422M   4860M 47950   0   0   0   0   0   0 3712 3018 63975 8234  6 30 64'
++out=$(run openbsd "$ob_data" "$ob_head")
++has "$out" "OpenBSD 8.0" cpu_usr=6 cpu_sys=30 cpu_idl=64 cpu_b=U cpu_w=U \
++	mem_avm=432128 mem_free=4976640 cpu_int=3018 cpu_syc=63975 cpu_csw=8234
++
++# A value with a fraction and a unit, as OpenBSD can print one: read whole,
++# and not through the old loop's strcpy() over itself (undefined behaviour).
++out=$(run openbsd "${ob_data/4860M/1.5G}" "$ob_head")
++has "$out" "OpenBSD 8.0, free memory 1.5G" mem_free=1572864
++
++fb_head=' r  b  w  avm  fre  flt  re  pi  po   fr   sr vtb0  cd0   in   sy   cs us sy id'
++fb_data=' 0  0  0 4949305114624 6061064192    2   0   0   0    0    5    0    0    2   67   91  0  0 100'
++out=$(run freebsd "$fb_data" "$fb_head")
++has "$out" "FreeBSD 15.2" cpu_idl=100 cpu_syc=67 cpu_csw=91 mem_avm=4833305776 mem_free=5919008 \
++	dsk_da0=0 dsk_pa0=0
++
++same() {	# CASE OS DATA HEADING: the heading changes nothing
++	old=$(run "$2" "$3"); new=$(run "$2" "$3" "$4")
++	[ "$old" = "$new" ] || fail "$1: the heading changed the values: $(diff <(printf '%s\n' "$old") <(printf '%s\n' "$new") | tr '\n' ' ')"
++}
++same "Solaris 11.4" solaris \
++	' 0 0 0 6434968 4492348 12 62 0  0  0  0  0 173 0  0  0  770  204  599  0  1 99' \
++	' r b w   swap  free  re  mf pi po fr de sr b0 s0 -- --   in   sy   cs us sy id'
++same "Linux, procps 4.0.4" linux \
++	' 0  0      0 14421588  44048 1232532    0    0     0 23520  672  610  0  0 98  2  0  0' \
++	' r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu'
++same "AIX, not read by heading" aix \
++	' 1  1 1006403  15318   0   0   0   0    0   0  20   597  396  0  0 99  0' \
++	' r  b   avm   fre  re  pi  po  fr   sr  cy  in   sy  cs us sy id wa'
++
++pass "do_vmstat.c reads vmstat's columns by their heading on NetBSD, OpenBSD and FreeBSD, and as before elsewhere"
+diff --git a/xymond/rrd/do_vmstat.c b/xymond/rrd/do_vmstat.c
+index a9a1a9c7..33d074aa 100644
+--- a/xymond/rrd/do_vmstat.c
++++ b/xymond/rrd/do_vmstat.c
+@@ -254,12 +254,96 @@ static vmstat_layout_t vmstat_linux22_layout[] = {
+ 
+ #define MAX_VMSTAT_VALUES 30
+ 
++/*
++ * Reading the columns by their heading (#546). xymond_client sends vmstat's
++ * heading line after the data line; where it is there, and on the platforms
++ * whose vmstat output this was checked against, each dataset is taken from
++ * the column of its name instead of from a fixed position, so a column the
++ * layout above does not expect (NetBSD and OpenBSD print no "w"; the number
++ * of disk columns follows the host's disks) no longer shifts the ones after it.
++ * The dataset names, and so the RRD files and graphs, stay as they are.
++ */
++static struct { char *ds; char *heading; } vmstat_headings[] = {
++	{ "cpu_r", "r" }, { "cpu_b", "b" }, { "cpu_w", "w" },
++	{ "mem_avm", "avm" }, { "mem_free", "free" }, { "mem_free", "fre" },
++	{ "mem_swap", "swap" }, { "mem_swpd", "swpd" }, { "mem_buff", "buff" }, { "mem_cach", "cache" },
++	{ "mem_si", "si" }, { "mem_so", "so" }, { "dsk_bi", "bi" }, { "dsk_bo", "bo" },
++	{ "mem_flt", "flt" }, { "mem_re", "re" }, { "mem_mf", "mf" }, { "mem_pi", "pi" },
++	{ "mem_po", "po" }, { "mem_fr", "fr" }, { "mem_de", "de" }, { "sr", "sr" },
++	{ "cpu_int", "in" }, { "cpu_int", "int" }, { "cpu_syc", "sys" }, { "cpu_csw", "cs" },
++	{ "cpu_usr", "us" }, { "cpu_idl", "id" }, { "cpu_wait", "wa" },
++	/* "sy" is both system calls and system CPU on the BSDs and Solaris, in that
++	   order; Linux prints only the second. cpu_syc and cpu_sys are below. */
++	{ NULL, NULL }
++};
++
++/* A memory column in KB: OpenBSD prints "4860M", FreeBSD the bytes. */
++static long long vmstat_kb(const char *w, enum ostype_t ostype)
++{
++	char *end;
++	double v = strtod(w, &end);
++
++	switch (*end) {
++	  case 'K': return (long long)v;
++	  case 'M': return (long long)(v * 1024);
++	  case 'G': return (long long)(v * 1024 * 1024);
++	  case 'T': return (long long)(v * 1024 * 1024 * 1024);
++	}
++	return ((ostype == OS_FREEBSD) ? (long long)(v / 1024) : (long long)v);
++}
++
++/* Words of a line, at most max; returns how many. */
++static int vmstat_words(char *line, char **words, int max)
++{
++	int n = 0;
++	char *p = strtok(line, " \t\r");
++
++	while (p && (n < max)) { words[n++] = p; p = strtok(NULL, " \t\r"); }
++	return n;
++}
++
++/*
++ * Fill "value" with the dataset "ds" taken by its heading; 0 if the heading
++ * has no such column, and the dataset is unknown.
++ */
++static int vmstat_by_heading(char *ds, char **head, char **data, int n, int diskidx, enum ostype_t ostype, long long *value)
++{
++	int i, col = -1, sy1 = -1, sy2 = -1, sr = -1, faults = -1;
++
++	for (i = 0; (i < n); i++) {
++		if (strcmp(head[i], "sy") == 0) { if (sy1 < 0) sy1 = i; else sy2 = i; }
++		if ((strcmp(head[i], "sr") == 0) && (sr < 0)) sr = i;
++		if (((strcmp(head[i], "in") == 0) || (strcmp(head[i], "int") == 0)) && (faults < 0)) faults = i;
++	}
++
++	if (strcmp(ds, "cpu_sys") == 0) col = ((sy2 >= 0) ? sy2 : sy1);
++	else if ((strcmp(ds, "cpu_syc") == 0) && (sy2 >= 0)) col = sy1;
++	else if ((strncmp(ds, "dsk_", 4) == 0) && strcmp(ds, "dsk_bi") && strcmp(ds, "dsk_bo")) {
++		/* A BSD disk column: the diskidx-th between "sr" and the faults */
++		if ((sr >= 0) && (faults > sr + 1 + diskidx)) col = sr + 1 + diskidx;
++	}
++	if (col < 0) {
++		int h;
++
++		for (h = 0; (col < 0) && vmstat_headings[h].ds; h++) {
++			if (strcmp(vmstat_headings[h].ds, ds) != 0) continue;
++			for (i = 0; (i < n); i++) if (strcmp(head[i], vmstat_headings[h].heading) == 0) { col = i; break; }
++		}
++	}
++	if (col < 0) return 0;
++
++	if ((strcmp(ds, "mem_avm") == 0) || (strcmp(ds, "mem_free") == 0)) *value = vmstat_kb(data[col], ostype);
++	else *value = strtoll(data[col], NULL, 10);
++	return 1;
++}
++
+ int do_vmstat_rrd(char *hostname, char *testname, char *classname, char *pagepaths, char *msg, time_t tstamp)
+ {
+ 	enum ostype_t ostype;
+ 	vmstat_layout_t *layout = NULL;
+ 	char *datapart = msg;
+ 	int values[MAX_VMSTAT_VALUES];
++	char *headline = NULL, *dataline = NULL;
+ 	int defcount, defidx, datacount, result;
+ 	char *p;
+ 	char **creparams;
+@@ -288,16 +372,24 @@ int do_vmstat_rrd(char *hostname, char *testname, char *classname, char *pagepat
+ 
+ 	/* Pick up the values in the datapart line. Stop at newline. */
+ 	p = strchr(datapart, '\n'); if (p) *p = '\0';
++	/* The heading line after it, if xymond_client sent one (#546) */
++	if (p && *(p+1) && !isdigit((unsigned char)*(p+1 + strspn(p+1, " \t")))) {
++		char *e;
++
++		headline = strdup(p+1);
++		e = strchr(headline, '\n'); if (e) *e = '\0';
++	}
++	dataline = strdup(datapart);
+ 	p = strtok(datapart, " "); datacount = 0;
+ 	while (p && (datacount < MAX_VMSTAT_VALUES)) {
+  
+          /* Removing . and , from the numbers */
+          char *p1, *p2;
+          while ( (p1 = strchr(p,'.')) != NULL ) {
+-            strcpy (p1, p1+1) ;
++            memmove(p1, p1+1, strlen(p1+1)+1);	/* overlapping: not strcpy */
+          }
+          while ( (p2 = strchr(p,',')) != NULL ) {
+-            strcpy (p2, p2+1) ;
++            memmove(p2, p2+1, strlen(p2+1)+1);
+          }
+  
+ 		values[datacount++] = atoi(p);
+@@ -347,13 +439,15 @@ int do_vmstat_rrd(char *hostname, char *testname, char *classname, char *pagepat
+ 		layout = vmstat_rhel3_layout; break;
+ 	  case OS_UNKNOWN:
+ 		errprintf("Host '%s' reports vmstat for an unknown OS\n", hostname);
+-		return -1;
++		break;
+ 	  default:
+ 		errprintf("Cannot handle vmstat from host '%s' \n", hostname);
+-		return -1;
++		break;
+ 	}
+ 
+ 	if (layout == NULL) {
++		if (headline) xfree(headline);
++		if (dataline) xfree(dataline);
+ 		return -1;
+ 	}
+ 
+@@ -370,16 +464,47 @@ int do_vmstat_rrd(char *hostname, char *testname, char *classname, char *pagepat
+ 
+ 	/* Setup the update string, picking out values according to the layout */
+ 	p = rrdvalues + snprintf(rrdvalues, sizeof(rrdvalues), "%d", (int)tstamp);
+-	for (defidx=0; (defidx < defcount); defidx++) {
+-		int dataidx = layout[defidx].index;
+-
+-		if ((dataidx >= datacount) || (dataidx == -1)) {
+-			p += snprintf(p, sizeof(rrdvalues)-(p-rrdvalues), ":U");
++	{
++		char *head[MAX_VMSTAT_VALUES], *data[MAX_VMSTAT_VALUES];
++		int nhead = 0, ndata = 0, byheading = 0, diskidx = 0;
++
++		/* By heading only where the output was checked; the others keep
++		   their layout, and so does a heading that does not match the row. */
++		switch (ostype) {
++		  case OS_LINUX: case OS_FREEBSD: case OS_NETBSD: case OS_OPENBSD: case OS_SOLARIS:
++			if (headline && dataline) {
++				nhead = vmstat_words(headline, head, MAX_VMSTAT_VALUES);
++				ndata = vmstat_words(dataline, data, MAX_VMSTAT_VALUES);
++				byheading = ((nhead > 0) && (nhead == ndata));
++			}
++			break;
++		  default: break;
+ 		}
+-		else {
+-			p += snprintf(p, sizeof(rrdvalues)-(p-rrdvalues), ":%d", values[layout[defidx].index]);
++
++		for (defidx=0; (defidx < defcount); defidx++) {
++			int dataidx = layout[defidx].index;
++
++			if (byheading) {
++				long long v;
++				int isdisk = ((strncmp(layout[defidx].name, "dsk_", 4) == 0) &&
++					      strcmp(layout[defidx].name, "dsk_bi") && strcmp(layout[defidx].name, "dsk_bo"));
++
++				if (vmstat_by_heading(layout[defidx].name, head, data, nhead, diskidx, ostype, &v))
++					p += snprintf(p, sizeof(rrdvalues)-(p-rrdvalues), ":%lld", v);
++				else
++					p += snprintf(p, sizeof(rrdvalues)-(p-rrdvalues), ":U");
++				if (isdisk) diskidx++;
++			}
++			else if ((dataidx >= datacount) || (dataidx == -1)) {
++				p += snprintf(p, sizeof(rrdvalues)-(p-rrdvalues), ":U");
++			}
++			else {
++				p += snprintf(p, sizeof(rrdvalues)-(p-rrdvalues), ":%d", values[layout[defidx].index]);
++			}
+ 		}
+ 	}
++	if (headline) xfree(headline);
++	if (dataline) xfree(dataline);
+ 
+ 	result = create_and_update_rrd(hostname, testname, classname, pagepaths, creparams, NULL);
+ 
+diff --git a/xymond/xymond_client.c b/xymond/xymond_client.c
+index e7224d5e..000d5af6 100644
+--- a/xymond/xymond_client.c
++++ b/xymond/xymond_client.c
+@@ -1947,6 +1947,33 @@ void unix_vmstat_report(char *hostname, char *clientclass, enum ostype_t os,
+ 	snprintf(msgline, sizeof(msgline), "data %s.vmstat\n%s\n", commafy(hostname), osname(os));
+ 	addtobuffer(msg, msgline);
+ 	addtobuffer(msg, p+1);
++
++	/*
++	 * vmstat's column headings, on the line after the data (#546), for
++	 * xymond_rrd to read the columns by name. After it, because an older
++	 * xymond_rrd reads the line after the OS name and stops at its end. The
++	 * heading is the last line above the data that does not start with a
++	 * number: the column names, under the group line (and, on AIX, under a
++	 * row of dashes).
++	 */
++	{
++		char *ln, *heading = NULL;
++		size_t hlen = 0;
++
++		for (ln = vmstatstr; ln && (ln <= p); ln = strchr(ln, '\n'), ln = (ln ? ln+1 : NULL)) {
++			char *w = ln + strspn(ln, " \t");
++
++			if ((*w == '\0') || (*w == '\n') || isdigit((unsigned char)*w)) continue;
++			heading = ln; hlen = strcspn(ln, "\n");
++		}
++
++		if (heading) {
++			if ((STRBUFLEN(msg) > 0) && (STRBUF(msg)[STRBUFLEN(msg)-1] != '\n')) addtobuffer(msg, "\n");
++			addtobufferraw(msg, heading, hlen);
++			addtobuffer(msg, "\n");
++		}
++	}
++
+ 	combo_add(msg);
+ 	freestrbuffer(msg);
+ }

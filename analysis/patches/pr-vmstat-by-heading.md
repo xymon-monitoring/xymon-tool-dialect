@@ -16,6 +16,7 @@ This is (d) of #546, as rewritten there to follow #1066. Refs #546.
 | an older `xymond_rrd` with the new message | main's `do_vmstat.c` in the same harness, the message with and without the heading line | identical, on NetBSD, Linux, Solaris, FreeBSD |
 | the reading side | `tests/rrd/vmstat-by-heading.sh` (new), on the real rows above | passes; never reading by heading, dropping the width check, ignoring units, keeping FreeBSD's bytes, taking the first `sy` for system CPU, ignoring the disk index, or reading AIX by heading each make it fail |
 | the sending side | `tests/analysis/vmstat-heading-forwarded.sh` (new): the data message is the OS, the last row, then the heading, for a Linux and an AIX output (group line, row of dashes, then the names) | passes; fails on main, and with the heading before the row |
+| a value with a fraction and a unit (`1.5G`) | the harness under AddressSanitizer | the old loop that drops `.` and `,` copied a string over itself with `strcpy()` and was stopped there; it uses `memmove()` now, and the value is read as 1572864 KB. With `strcpy()` back, the test fails |
 | build | `do_rrd.c`, which includes `do_vmstat.c`, compiled with `-Wall` | no new warning |
 | the area tests | `tests/testsuite 'analysis/*'`, `test-suite-lint.sh`, `build/releasenotes.sh --check` | pass |
 

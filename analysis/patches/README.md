@@ -12,6 +12,7 @@ One OS per pull request, from bonomani/xymon, each with its tests under
 | #1100 NetBSD memory, native, with Actual | `xymon-netbsd-memory-native.patch` | #1099 |
 | #1101 FreeBSD memory total, native | `xymon-freebsd-memory-native.patch` | #1099 |
 | #1102 Solaris free memory from [vmstat] by heading (server only) | `xymon-solaris-memory-native.patch` | #1099 |
+| #1103 vmstat graphs read by heading (#546 (d)) | `xymon-vmstat-by-heading.patch` | main at dc22fa9 |
 
 Not done: disk, the #1066 way (the client sends every df row, the server
 filters by filesystem type with [mount]): it needs an analysis.cfg syntax
@@ -54,3 +55,12 @@ at the same moment on 9.5/10.2/11.1. One bug: the NetBSD bound summed the free
 and cached counts before comparing, which can overflow; fixed by checking each
 count against what the previous ones leave, with a test that fails on the old
 bound. Not covered by it: the sentence-by-sentence check of these three.
+
+## Review of #1103 (Codex, another provider, 2026-12-17)
+
+Stopped by the provider's usage limit before its report; from its log: both
+tests pass on the change and fail on main, lint passes. One finding, older
+than the change: do_vmstat.c's loop dropping "." and "," used strcpy() over
+itself (undefined behaviour, AddressSanitizer stops on "1.5G"); now memmove(),
+with a test that fails on strcpy(). Not covered: the sentence check, the
+consumer survey, the formatting variations beyond that one.
