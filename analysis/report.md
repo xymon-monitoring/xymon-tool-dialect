@@ -43,15 +43,15 @@ Each cell: **level 1 / level 2 / level 2 on native output**.
 
 ## defects today — wrong results with xymon as it is designed now
 
-The server, fed what today's client sends, gets a metric wrong. Causes and dates
-come from analysis/causes.tsv (read in xymon's history; a defect without a row there
-is "cause not analysed yet").
+The server, fed what today's client sends, gets a metric wrong. Causes, dates and
+fixes come from analysis/causes.tsv (read in xymon's history; a fix is written there
+only once tested; a defect without a row is "cause not analysed yet").
 
-| os | metric | symptom | cause | since |
-|---|---|---|---|---|
-| macOS | disk | ❌ macos-latest: green: disk: /System/Volumes/Data free read as 103 from "103G": human-readable df, the unit is dropped | the client runs `df -P -H` (human-readable); the server's atol() reads "103G" as 103 and drops the unit, so absolute thresholds (DISK /x 1024U) and the graphed used value are wrong | 2015 (24691c29) |
-| FreeBSD | disk | ❌ freebsd: green: disk: / free read as 193 from "193G": human-readable df, the unit is dropped;disk: /boot/efi free read a… | the client runs `df -H` (`emit_df disk Disk -H`); the server's atol() reads "193G" as 193 and drops the unit, so absolute thresholds and the graphed used value are wrong | ≤ 4.3.0, 2011 |
-| OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -95%;memory: impossible values: used -1933M of 2031M | openbsd-meminfo.c reads HW_PHYSMEM into a 32-bit unsigned int, so physical memory wraps above 4 GiB (NetBSD's helper uses HW_PHYSMEM64 since 2008, f2aa7ebf); the server then shows the negative % as green, as unix_memory_report() only colours a % up to 100 | helper 2015 (30aaa45e); server check 4.3.0, 2011 |
+| os | metric | symptom | cause | since | fix |
+|---|---|---|---|---|---|
+| macOS | disk | ❌ macos-latest: green: disk: /System/Volumes/Data free read as 103 from "103G": human-readable df, the unit is dropped | the client runs `df -P -H` (human-readable); the server's atol() reads "103G" as 103 and drops the unit, so absolute thresholds (DISK /x 1024U) and the graphed used value are wrong | 2015 (24691c29) | client: df -P -k instead of df -P -H in xymonclient-darwin.sh (the df lines and fs_guarded disk "-P -H"). Verified on real macOS df -P -k output through xymond_client: at main (4.3.32) every row is read as printed, in KB, and a 1000U/500U threshold is right; a 4.3.31 server finds no Avail column, reads % right but free as 0, so an absolute threshold goes falsely red -- as it already does with -H on every server. Never worse; ship with or after 4.3.32 servers. Also: darwin.c's comment saying the client sends Available since 4.3.31 is wrong. |
+| FreeBSD | disk | ❌ freebsd: green: disk: / free read as 193 from "193G": human-readable df, the unit is dropped;disk: /boot/efi free read a… | the client runs `df -H` (`emit_df disk Disk -H`); the server's atol() reads "193G" as 193 and drops the unit, so absolute thresholds and the graphed used value are wrong | ≤ 4.3.0, 2011 | not worked out yet |
+| OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -95%;memory: impossible values: used -1933M of 2031M | openbsd-meminfo.c reads HW_PHYSMEM into a 32-bit unsigned int, so physical memory wraps above 4 GiB (NetBSD's helper uses HW_PHYSMEM64 since 2008, f2aa7ebf); the server then shows the negative % as green, as unix_memory_report() only colours a % up to 100 | helper 2015 (30aaa45e); server check 4.3.0, 2011 | not worked out yet |
 
 Latent: no lane hits them now, read in xymond/ at dc22fa9 (re-read when XYMON_SHA moves):
 

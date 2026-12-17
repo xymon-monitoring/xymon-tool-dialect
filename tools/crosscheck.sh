@@ -251,17 +251,18 @@ DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mo
 # the server reads its formats) -- level 2 on the client's own output. ----
 { echo "## defects today — wrong results with xymon as it is designed now"
   echo
-  echo "The server, fed what today's client sends, gets a metric wrong. Causes and dates"
-  echo "come from analysis/causes.tsv (read in xymon's history; a defect without a row there"
-  echo "is \"cause not analysed yet\")."
+  echo "The server, fed what today's client sends, gets a metric wrong. Causes, dates and"
+  echo "fixes come from analysis/causes.tsv (read in xymon's history; a fix is written there"
+  echo "only once tested; a defect without a row is \"cause not analysed yet\")."
   echo
-  echo "| os | metric | symptom | cause | since |"
-  echo "|---|---|---|---|---|"
+  echo "| os | metric | symptom | cause | since | fix |"
+  echo "|---|---|---|---|---|---|"
   [ -f "$tmp.gap2" ] && sort -u -t "$TAB" -k1,2 "$tmp.gap2" | while IFS="$TAB" read -r row metric sym; do
-	c=$(awk -F"$TAB" -v r="$row" -v m="$metric" '!/^#/ && $1 == r && $2 == m { print $3 "\t" $4; exit }' "$ROOT/analysis/causes.tsv" 2>/dev/null)
-	cause=${c%%"$TAB"*}; since=${c#*"$TAB"}; [ -n "$c" ] || { cause="cause not analysed yet"; since="?"; }
+	c=$(awk -F"$TAB" -v r="$row" -v m="$metric" '!/^#/ && $1 == r && $2 == m { print $3 "\t" $4 "\t" $5; exit }' "$ROOT/analysis/causes.tsv" 2>/dev/null)
+	cause=${c%%"$TAB"*}; rest=${c#*"$TAB"}; since=${rest%%"$TAB"*}; fix=${rest#*"$TAB"}
+	[ -n "$c" ] || { cause="cause not analysed yet"; since="?"; fix="?"; }
 	[ ${#sym} -le 120 ] || sym="$(printf '%s' "$sym" | cut -c1-120)…"
-	echo "| $(osname "$row") | $metric | ❌ $sym | $cause | $since |"; done
+	echo "| $(osname "$row") | $metric | ❌ $sym | $cause | $since | $fix |"; done
   echo
   echo "Latent: no lane hits them now, read in xymond/ at dc22fa9 (re-read when XYMON_SHA moves):"
   echo
