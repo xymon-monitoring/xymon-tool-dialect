@@ -283,13 +283,21 @@ DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mo
 # normalizes it, then filters and judges. Not bugs: xymon does not follow that
 # model today; this is the distance to it. ----
 DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mount] (DISK/INODE rules match mount paths only, and df -P has no type); then client: send every df row (keep df -l, which avoids hanging on remote mounts)"
-{ echo "## work toward the target model — not bugs today"
+{ echo "## work toward the target model (#1066) — not bugs today"
   echo
-  echo "Target: the client sends each tool's output as printed; the server normalizes it into"
-  echo "metrics, then filters and judges. xymon does not follow that model today (the client"
-  echo "converts, by design since 2005), so these are steps to it, not defects."
+  echo "The target is xymon issue #1066's governing split, *light client, server normalizes*:"
+  echo "the client captures (a tool, or later a library), drops only the universally useless,"
+  echo "labels what it sends and emits it -- no policy, no semantic interpretation; the server"
+  echo "maps each source to Xymon's model and applies the selection policy, and the clientlog"
+  echo "stays honest about what the machine produced. #1066 is open; its first step is merged"
+  echo "(#1075: the server normalizes the inode column order, so the Solaris client no longer"
+  echo "reorders it). The client converts by design since 2005, so what follows is the distance"
+  echo "to #1066, not defects."
   echo
-  echo "### level 1 — the client should send the native tool's output"
+  echo "Open for #1066 to decide: which rows are *universally useless* and may still be dropped"
+  echo "by the client. Here every dropped row counts as a level-1 gap (◐) until it decides."
+  echo
+  echo "### level 1 — the client should send the native tool's output (#1066: light client)"
   echo
   echo "(A) $DFCHANGE"
   echo
@@ -304,7 +312,7 @@ DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mo
     true; } | sort -t "$TAB" -k1,1 -k2,2 | while IFS="$TAB" read -r row metric now change; do
 	echo "| $(osname "$row") | $metric | $now | $change |"; done
   echo
-  echo "### level 2 on native output — what the server must read before the client can send it"
+  echo "### level 2 on native output — what the server must read before the client can send it (#1066: server normalizes)"
   echo
   echo "| os | metric | symptom |"
   echo "|---|---|---|"
@@ -312,9 +320,11 @@ DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mo
 	[ ${#sym} -le 140 ] || sym="$(printf '%s' "$sym" | cut -c1-140)…"
 	echo "| $(osname "$row") | $metric | ❌ $sym |"; done
   echo
-  echo "### the server's own stages — normalize once, then filter and judge"
+  echo "### the server's own stages — normalize once, then filter and judge (#218)"
   echo
-  echo "Read in xymond/ at dc22fa9 (re-read when XYMON_SHA moves past it). Today:"
+  echo "Read in xymond/ at dc22fa9 (re-read when XYMON_SHA moves past it). The server half of"
+  echo "#1066; RFC #218 (one metric namespace, one rule engine) is the same idea for the judging."
+  echo "Today:"
   echo
   echo "1. **No normalize stage.** unix_disk_report()/unix_inode_report() read the mount, look up"
   echo "   its rules (IGNORE included), read the values and judge, row by row in one pass; the"
@@ -346,7 +356,7 @@ n_pre=$(grep -c '| \*\*FAIL\*\* |' "$report" || true); n_edge=$(grep '| \*\*FAIL
   echo "  metric wrong:"
   [ -f "$tmp.gap2" ] && sort -u -t "$TAB" -k1,2 "$tmp.gap2" | while IFS="$TAB" read -r row metric sym; do
 	echo "  - $(osname "$row") $metric"; done
-  echo "- **Steps toward the target model** (client sends native output, server normalizes):"
+  echo "- **Steps toward the target model, #1066** (light client, server normalizes):"
   echo "  $n_l1 client conversions to drop (level 1); $n_nat places where the server cannot yet"
   echo "  read the native output (level 2 on native output)."
   echo "- **Not measured:** AIX and HP-UX (no lane; their samples are hand-made)."

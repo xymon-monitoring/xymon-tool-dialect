@@ -15,6 +15,11 @@ client and expectations of that commit, the server built from it), and pushes
 the result -- samples, clientlogs, verdicts, report -- to this repo's `main`.
 It only reads xymon; nothing is written there.
 
+The report measures each OS against the target of xymon issue #1066 -- *light
+client, server normalizes*: the client sends what its tools print, the server
+turns it into metrics and applies the policy -- and lists the defects today's
+design already has.
+
 1. **Static** (`tools/read-xymon.sh`): clone `main` at a pinned SHA, extract per
    OS the `section -> tool -> command` list and the columns the parser expects,
    write `commands/<os>.list` and `analysis/expected/<tool>.md`, stamp the SHA in
