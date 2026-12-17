@@ -1,0 +1,22 @@
+[disk]
+Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
+/dev/sd0a     1009422    109394    849558    12%    /
+/dev/sd0k   118581414      2392 112649952     1%    /home
+/dev/sd0d     4057454        14   3854568     1%    /tmp
+/dev/sd0f    20347950   1918600  17411954    10%    /usr
+/dev/sd0g     1009422    276712    682240    29%    /usr/X11R6
+/dev/sd0h    20307214    192554  19099300     1%    /usr/local
+/dev/sd0j    10153566         2   9645886     1%    /usr/obj
+/dev/sd0i     5073486         2   4819810     1%    /usr/src
+/dev/sd0e    16216590     11338  15394424     1%    /var
+[inode]
+Filesystem  512-blocks      Used     Avail Capacity  iused    ifree %iused  Mounted on
+/dev/sd0a      2018844    218788   1699116    12%     1876   153642    2%   /
+/dev/sd0k    237162828      4784 225299904     1%      751 15317967    1%   /home
+/dev/sd0d      8114908        28   7709136     1%        8   544310    1%   /tmp
+/dev/sd0f     40695900   3837200  34823908    10%    19877  2623961    1%   /usr
+/dev/sd0g      2018844    553424   1364480    29%     5587   149931    4%   /usr/X11R6
+/dev/sd0h     40614428    385108  38198600     1%     4365  2639473    1%   /usr/local
+/dev/sd0j     20307132         4  19291772     1%        1  1321917    1%   /usr/obj
+/dev/sd0i     10146972         4   9639620     1%        1   673917    1%   /usr/src
+/dev/sd0e     32433180     22676  30788848     1%      257  2099261    1%   /var
