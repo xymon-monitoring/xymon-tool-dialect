@@ -1,0 +1,12 @@
+netbsd	disk	df	netbsd	9.5	netbsd-9
+netbsd	inode	df	netbsd	9.5	netbsd-9
+netbsd	procs	ps	netbsd	9.5	netbsd-9
+netbsd	ifstat	ifconfig	netbsd	9.5	netbsd-9
+netbsd	routes	netstat	netbsd	9.5	netbsd-9
+netbsd	memory	vmstat	netbsd	9.5	netbsd-9
+netbsd	ports	netstat	netbsd	9.5	netbsd-9
+netbsd	mount	mount	netbsd	9.5	netbsd-9
+netbsd	uptime	uptime	netbsd	9.5	netbsd-9
+netbsd	ncpu	sysctl	netbsd	9.5	netbsd-9
+netbsd	memstat	vmstat	netbsd	9.5	netbsd-9
+netbsd	physmem	sysctl	netbsd	9.5	netbsd-9

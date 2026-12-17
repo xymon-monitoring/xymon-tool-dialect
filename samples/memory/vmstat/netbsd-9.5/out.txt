@@ -1,0 +1,3 @@
+ procs    memory      page                       disks   faults      cpu
+ r b      avm    fre  flt  re  pi   po   fr   sr l0 f0   in   sy  cs us sy id
+ 0 0    53720 5953192 4220  0   0    0    0    0 193 0  193 5739 567  1  4 95

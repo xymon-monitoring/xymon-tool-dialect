@@ -1,0 +1,21 @@
+PID PPID USER STARTED STAT PRI %CPU    TIME %MEM   RSS   VSZ COMMAND
+  0    0 root 11:24AM OKl    0  0.0 0:00.44  0.2 11440     0 [system]
+  1    0 root 11:24AM Ss    85  0.0 0:00.01  0.0  1632 19868 init 
+175    1 root 11:24AM Ss    85  0.0 0:00.01  0.0  2300 32576 /usr/sbin/syslogd -s 
+231    1 root 11:24AM Ss    85  0.0 0:00.01  0.0  1532 18780 dhcpcd: [master] [ip4] 
+350    1 root 11:25AM Ss    85  0.0 0:00.00  0.0  1628 20044 /usr/sbin/cron 
+366    1 root 11:25AM Ss    85  0.0 0:00.00  0.0  1368 19700 /usr/sbin/powerd 
+419    1 root 11:25AM Ss    85  0.0 0:00.01  0.3 15988 30692 /usr/sbin/ntpd -p /var/run/ntpd.pid 
+442    1 root 11:25AM Ss    85  0.0 0:00.00  0.1  3256 71684 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
+498    1 root 11:25AM Ss    85  0.0 0:00.00  0.0  1448 21836 /usr/sbin/inetd -l 
+522  419 root 11:25AM S     85  0.0 0:00.00  0.0  2480 30824 ntpd: asynchronous dns resolver 
+587  721 root 11:25AM Ss    85  0.0 0:00.00  0.0  1928 22268 sh 
+595  631 root 11:25AM S     85  0.0 0:00.00  0.0  1448 22408 /bin/sh tools/capture.sh 
+631  728 root 11:25AM S     85  0.0 0:00.00  0.0  1944 22408 /bin/sh tools/capture.sh 
+721  442 root 11:25AM Ss    85  0.0 0:00.02  0.1  7048 86464 sshd: root@notty 
+728  587 root 11:25AM S     85  0.0 0:00.00  0.0  1916 22280 sh -c tools/capture.sh; tools/clientlog.sh 
+870  595 root 11:25AM O     43  0.0 0:00.00  0.0  1792 25920 ps -ax -ww -o pid,ppid,user,start,state,pri,pcpu,cputime,pmem,rss,vsz,args 
+528    1 root 11:25AM Ss+   85  0.0 0:00.01  0.0  1640 19800 /usr/libexec/getty Pc constty 
+413    1 root 11:25AM Ss+   85  0.0 0:00.01  0.0  1648 19796 /usr/libexec/getty Pc ttyE1 
+516    1 root 11:25AM Ss+   85  0.0 0:00.01  0.0  1640 20784 /usr/libexec/getty Pc ttyE2 
+511    1 root 11:25AM Ss+   85  0.0 0:00.02  0.0  1644 19800 /usr/libexec/getty Pc ttyE3 

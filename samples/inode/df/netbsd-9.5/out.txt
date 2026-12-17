@@ -1,0 +1,7 @@
+Filesystem   512-blocks       Used      Avail %Cap    iUsed   iAvail %iCap Mounted on
+/dev/dk0      400552424    1988384  378536424   0%    29888 12491070    0% /
+tmpfs           3145456          0    3145456   0%        1  1572732    0% /tmp
+kernfs                2          2          0 100%        0        0    0% /kern
+ptyfs                 2          2          0 100%        0        0    0% /dev/pts
+procfs                8          8          0 100%       20     1024    1% /proc
+tmpfs           3145456          0    3145456   0%        1  1572732    0% /var/shm

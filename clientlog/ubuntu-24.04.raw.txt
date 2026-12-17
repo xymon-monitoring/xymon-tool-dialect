@@ -1,14 +1,14 @@
 [disk]
 Filesystem     1024-blocks     Used Available Capacity Mounted on
-overlay          151361008 61491228  89853396      41% /
+overlay          151361008 60462816  90881808      40% /
 tmpfs                65536        0     65536       0% /dev
 shm                  65536        0     65536       0% /dev/shm
-/dev/root        151361008 61491228  89853396      41% /w
+/dev/root        151361008 60462816  90881808      40% /w
 tmpfs                    4        0         4       0% /proc/acpi
 [inode]
 Filesystem       Inodes   IUsed    IFree IUse% Mounted on
-overlay        18690560 1077281 17613279    6% /
-tmpfs           2045825      16  2045809    1% /dev
-shm             2045825       1  2045824    1% /dev/shm
-/dev/root      18690560 1077281 17613279    6% /w
+overlay        18690560 1039901 17650659    6% /
+tmpfs           2045702      16  2045686    1% /dev
+shm             2045702       1  2045701    1% /dev/shm
+/dev/root      18690560 1039901 17650659    6% /w
 tmpfs                 1       1        0  100% /proc/acpi

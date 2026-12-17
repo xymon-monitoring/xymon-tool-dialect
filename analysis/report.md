@@ -51,7 +51,7 @@ only once tested; a defect without a row is "cause not analysed yet").
 |---|---|---|---|---|---|
 | macOS | disk | ❌ macos-latest: green: disk: /System/Volumes/Data free read as 103 from "103G": human-readable df, the unit is dropped | the client runs `df -P -H` (human-readable); the server's atol() reads "103G" as 103 and drops the unit, so absolute thresholds (DISK /x 1024U) and the graphed used value are wrong | 2015 (24691c29) | client: df -P -k instead of df -P -H in xymonclient-darwin.sh (the df lines and fs_guarded disk "-P -H"). Verified on real macOS df -P -k output through xymond_client: at main (4.3.32) every row is read as printed, in KB, and a 1000U/500U threshold is right; a 4.3.31 server finds no Avail column, reads % right but free as 0, so an absolute threshold goes falsely red -- as it already does with -H on every server. Never worse; ship with or after 4.3.32 servers. Also: darwin.c's comment saying the client sends Available since 4.3.31 is wrong. |
 | FreeBSD | disk | ❌ freebsd: green: disk: / free read as 193 from "193G": human-readable df, the unit is dropped;disk: /boot/efi free read a… | the client runs `df -H` (`emit_df disk Disk -H`); the server's atol() reads "193G" as 193 and drops the unit, so absolute thresholds and the graphed used value are wrong | ≤ 4.3.0, 2011 | client: emit_df disk Disk -k instead of -H in xymonclient-freebsd.sh. Verified on the FreeBSD lane's own df -k (samples/disk-k) through xymond_client: every row read as printed, in KB, at main AND at 4.3.31 -- FreeBSD's df -k keeps the Avail header both servers accept, so unlike macOS this fix is safe on every server. |
-| OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -130%;memory: impossible values: used -2653M of 2031M | openbsd-meminfo.c reads HW_PHYSMEM into a 32-bit unsigned int, so physical memory wraps above 4 GiB (NetBSD's helper uses HW_PHYSMEM64 since 2008, f2aa7ebf); the server then shows the negative % as green, as unix_memory_report() only colours a % up to 100 | helper 2015 (30aaa45e); server check 4.3.0, 2011 | client: in openbsd-meminfo.c read HW_PHYSMEM64 into an int64_t (as netbsd-meminfo.c since 2008, f2aa7ebf) and print it with %lld and a (long long) cast -- the compiler flags printf("Total:%d") on an int64_t, a mismatch NetBSD's helper has too. Verified on the OpenBSD lane (samples/memory-fix, tools/fixcheck-openbsd-meminfo.sh): Total 6127 MB instead of 2031, and the server shows 22% used of 6127M. Same output format, so every server reads it. Server, separately: refuse a negative used value instead of showing it green. |
+| OpenBSD | memory | ❌ openbsd: green: memory: percentage out of range: -135%;memory: impossible values: used -2749M of 2031M | openbsd-meminfo.c reads HW_PHYSMEM into a 32-bit unsigned int, so physical memory wraps above 4 GiB (NetBSD's helper uses HW_PHYSMEM64 since 2008, f2aa7ebf); the server then shows the negative % as green, as unix_memory_report() only colours a % up to 100 | helper 2015 (30aaa45e); server check 4.3.0, 2011 | client: in openbsd-meminfo.c read HW_PHYSMEM64 into an int64_t (as netbsd-meminfo.c since 2008, f2aa7ebf) and print it with %lld and a (long long) cast -- the compiler flags printf("Total:%d") on an int64_t, a mismatch NetBSD's helper has too. Verified on the OpenBSD lane (samples/memory-fix, tools/fixcheck-openbsd-meminfo.sh): Total 6127 MB instead of 2031, and the server shows 22% used of 6127M. Same output format, so every server reads it. Server, separately: refuse a negative used value instead of showing it green. |
 
 Latent: no lane hits them now, read in xymond/ at dc22fa9 (re-read when XYMON_SHA moves):
 
@@ -119,8 +119,8 @@ by the client. Here every dropped row counts as a level-1 gap (◐) until it dec
 | macOS | disk | ❌ macos-latest: red: disk: / free read as 103 from "103G": human-readable df, the unit is dropped;disk: /dev free read as 0 from "0B": human-r… |
 | macOS | inode | ❌ macos-latest: green: inode: the server read no metrics for /System/Volumes/Data/home |
 | FreeBSD | disk | ❌ freebsd: green: disk: / free read as 193 from "193G": human-readable df, the unit is dropped;disk: /dev free read as 1 from "1.0k": human-re… |
-| FreeBSD | memory | ❌ freebsd: yellow: memory: impossible values: used -5717M of 0M |
-| NetBSD | memory | ❌ netbsd: no memory status, though the client sent data |
+| FreeBSD | memory | ❌ freebsd: yellow: memory: impossible values: used -5719M of 0M |
+| NetBSD | memory | ❌ netbsd-10: no memory status, though the client sent data |
 | OpenBSD | memory | ❌ openbsd: no memory status, though the client sent data |
 | Solaris | memory | ❌ solaris-11.4: no memory status, though the client sent data |
 
@@ -187,10 +187,18 @@ substring, ports positional). The verdicts above come from the real server.
 | linux | procs | procps-3.3.17 | PASS | cmd col 'CMD' found |
 | linux | procs | procps-4.0.2 | PASS | cmd col 'CMD' found |
 | linux | procs | procps-4.0.4 | PASS | cmd col 'CMD' found |
+| netbsd | disk | netbsd-10.2 | PASS | free/cap/mount present |
 | netbsd | disk | netbsd-11.1 | PASS | free/cap/mount present |
+| netbsd | disk | netbsd-9.5 | PASS | free/cap/mount present |
+| netbsd | inode | netbsd-10.2 | PASS | free/cap/mount present |
 | netbsd | inode | netbsd-11.1 | PASS | free/cap/mount present |
+| netbsd | inode | netbsd-9.5 | PASS | free/cap/mount present |
+| netbsd | ports | netbsd-10.2 | PASS | state at col 5, addrs at 3/4 |
 | netbsd | ports | netbsd-11.1 | PASS | state at col 5, addrs at 3/4 |
+| netbsd | ports | netbsd-9.5 | PASS | state at col 5, addrs at 3/4 |
+| netbsd | procs | netbsd-10.2 | PASS | cmd col 'COMMAND' found |
 | netbsd | procs | netbsd-11.1 | PASS | cmd col 'COMMAND' found |
+| netbsd | procs | netbsd-9.5 | PASS | cmd col 'COMMAND' found |
 | openbsd | disk | openbsd-8.0 | PASS | free/cap/mount present |
 | openbsd | inode | openbsd-8.0 | PASS | free/cap/mount present |
 | openbsd | ports | openbsd-8.0 | PASS | state at col 5, addrs at 3/4 |
@@ -244,6 +252,14 @@ substring, ports positional). The verdicts above come from the real server.
 | netbsd | inode | netbsd | PASS | free/cap/mount present |
 | netbsd | ports | netbsd | PASS | state at col 5, addrs at 3/4 |
 | netbsd | procs | netbsd | PASS | cmd col 'COMMAND' found |
+| netbsd | disk | netbsd-10 | PASS | free/cap/mount present |
+| netbsd | inode | netbsd-10 | PASS | free/cap/mount present |
+| netbsd | ports | netbsd-10 | PASS | state at col 5, addrs at 3/4 |
+| netbsd | procs | netbsd-10 | PASS | cmd col 'COMMAND' found |
+| netbsd | disk | netbsd-9 | PASS | free/cap/mount present |
+| netbsd | inode | netbsd-9 | PASS | free/cap/mount present |
+| netbsd | ports | netbsd-9 | PASS | state at col 5, addrs at 3/4 |
+| netbsd | procs | netbsd-9 | PASS | cmd col 'COMMAND' found |
 | openbsd | disk | openbsd | PASS | free/cap/mount present |
 | openbsd | inode | openbsd | PASS | free/cap/mount present |
 | openbsd | ports | openbsd | PASS | state at col 5, addrs at 3/4 |
@@ -276,6 +292,10 @@ substring, ports positional). The verdicts above come from the real server.
 | linux | inode | ubuntu-24.04 | **CHANGED** | dropped 5→4: / |
 | netbsd | disk | netbsd | **CHANGED** | dropped 6→3: /dev/pts /kern /proc |
 | netbsd | inode | netbsd | **CHANGED** | dropped 6→3: /dev/pts /kern /proc |
+| netbsd | disk | netbsd-10 | **CHANGED** | dropped 6→3: /dev/pts /kern /proc |
+| netbsd | inode | netbsd-10 | **CHANGED** | dropped 6→3: /dev/pts /kern /proc |
+| netbsd | disk | netbsd-9 | **CHANGED** | dropped 6→3: /dev/pts /kern /proc |
+| netbsd | inode | netbsd-9 | **CHANGED** | dropped 6→3: /dev/pts /kern /proc |
 | openbsd | disk | openbsd | SAME | header words and mounts as the tool printed them |
 | openbsd | inode | openbsd | SAME | header words and mounts as the tool printed them |
 | sunos | disk | solaris-11.4 | **CHANGED** | added: /dev |

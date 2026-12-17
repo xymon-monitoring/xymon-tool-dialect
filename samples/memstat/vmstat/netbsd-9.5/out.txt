@@ -1,0 +1,82 @@
+     4096 bytes per page
+        8 page colors
+  1522061 pages managed
+  1488200 pages free
+    13463 pages active
+        0 pages inactive
+        0 pages paging
+     3965 pages wired
+  1478979 zero pages
+        1 reserve pagedaemon pages
+       20 reserve kernel pages
+    44595 boot kernel pages
+     7117 kernel pool pages
+     7357 anonymous pages
+     7085 cached file pages
+     2986 cached executable pages
+     1024 minimum free pages
+     1365 target free pages
+   507353 maximum wired pages
+        1 swap devices
+  1572602 swap pages
+        0 swap pages in use
+        0 swap allocations
+   145797 total faults taken
+   141863 traps
+     5850 device interrupts
+    17519 CPU context switches
+     8340 software interrupts
+   184063 system calls
+        0 pagein requests
+        0 pageout requests
+        0 pages swapped in
+        0 pages swapped out
+      726 forks total
+      126 forks blocked parent
+      126 forks shared address space with parent
+    57348 pagealloc zero wanted and avail
+     1201 pagealloc zero wanted and not avail
+        1 aborts of idle page zeroing
+   118128 pagealloc desired color avail
+        0 pagealloc desired color not avail
+   102907 pagealloc local cpu avail
+    15221 pagealloc local cpu not avail
+        0 faults with no memory
+        0 faults with no anons
+        0 faults had to wait on pages
+        0 faults found released page
+      467 faults relock (467 ok)
+    44043 anon page faults
+        0 anon retry faults
+    22332 amap copy faults
+    34749 neighbour anon page faults
+   238461 neighbour object page faults
+    62197 locked pager get faults
+      467 unlocked pager get faults
+    23466 anon faults
+    20578 anon copy on write faults
+    51508 object faults
+    10688 promote copy faults
+    36005 promote zero fill faults
+        0 times daemon wokeup
+        0 revolutions of the clock hand
+        0 pages freed by daemon
+        0 pages scanned by daemon
+        0 anonymous pages scanned by daemon
+        0 object pages scanned by daemon
+        0 pages reactivated
+        0 pages found busy by daemon
+        0 total pending pageouts
+        0 pages deactivated
+   172694 total name lookups
+   144943 good hits
+     7855 negative hits
+     1420 bad hits
+       40 false hits
+    17755 miss
+      681 too long
+    12309 pass2 hits
+    12528 2passes
+          cache hits (83% pos + 4% neg) system 7% per-process
+          deletions 0%, falsehits 0%, toolong 0%
+
