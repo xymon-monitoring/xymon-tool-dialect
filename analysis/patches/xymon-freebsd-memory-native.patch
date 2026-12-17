@@ -1,35 +1,129 @@
+diff --git a/client/Makefile b/client/Makefile
+index 50a7d0fb7..3abc0e2cf 100644
+--- a/client/Makefile
++++ b/client/Makefile
+@@ -6,9 +6,6 @@ OSTYPE := $(shell uname -s | tr '[A-Z]' '[a-z]')
+ #ifeq ($(OSTYPE),hp-ux)
+ #	EXTRATOOLS=hpux-meminfo
+ #endif
+-ifeq ($(OSTYPE),freebsd)
+-	EXTRATOOLS=freebsd-meminfo
+-endif
+ ifeq ($(OSTYPE),netbsd)
+ 	EXTRATOOLS=netbsd-meminfo
+ endif
+@@ -64,8 +61,6 @@ msgcache: msgcache.c $(XYMONCLIENTLIB)
+ hpux-meminfo: hpux-meminfo.c
+ 	$(CC) $(LDFLAGS) -o $@ hpux-meminfo.c
+ 
+-freebsd-meminfo: freebsd-meminfo.c
+-	$(CC) $(LDFLAGS) -o $@ freebsd-meminfo.c
+ 
+ openbsd-meminfo: openbsd-meminfo.c
+ 	$(CC) $(LDFLAGS) -o $@ openbsd-meminfo.c
+diff --git a/client/freebsd-meminfo.c b/client/freebsd-meminfo.c
+deleted file mode 100644
+index 56c944e3b..000000000
+--- a/client/freebsd-meminfo.c
++++ /dev/null
+@@ -1,49 +0,0 @@
+-/*----------------------------------------------------------------------------*/
+-/* Xymon memory information tool for FreeBSD.                                 */
+-/* This tool retrieves information about the total and free RAM.              */
+-/*                                                                            */
+-/* Copyright (C) 2005-2011 Henrik Storner <henrik@hswn.dk>                    */
+-/*                                                                            */
+-/* This program is released under the GNU General Public License (GPL),       */
+-/* version 2. See the file "COPYING" for details.                             */
+-/*                                                                            */
+-/*----------------------------------------------------------------------------*/
+-
+-static char rcsid[] = "$Id$";
+-
+-#include <sys/types.h>
+-#include <sys/sysctl.h>
+-#include <vm/vm_param.h>
+-#include <sys/vmmeter.h>
+-#include <stdio.h>
+-
+-int main(int argc, char *argv[])
+-{
+-	int hw_physmem[] = { CTL_HW, HW_PHYSMEM };
+-	unsigned long physmem;
+-
+-	int hw_pagesize[] = { CTL_HW, HW_PAGESIZE };
+-	int pagesize;
+-
+-	int vm_vmtotal[] = { CTL_VM, VM_METER };
+-	struct vmtotal vmdata;
+-
+-	size_t len;
+-	int result;
+-
+-	len = sizeof(physmem);
+-	result = sysctl(hw_physmem, sizeof(hw_physmem) / sizeof(*hw_physmem), &physmem, &len, NULL, 0);
+-	if (result != 0) return 1;
+-
+-	len = sizeof(pagesize);
+-	result = sysctl(hw_pagesize, sizeof(hw_pagesize) / sizeof(*hw_pagesize), &pagesize, &len, NULL, 0);
+-	if (result != 0) return 1;
+-
+-	len = sizeof(vmdata);
+-	result = sysctl(vm_vmtotal, sizeof(vm_vmtotal) / sizeof(*vm_vmtotal), &vmdata, &len, NULL, 0);
+-
+-	// printf("Pagesize:%d\n", pagesize);
+-	printf("Total:%lu\n", (physmem / (1024 * 1024)));
+-	printf("Free:%d\n", (pagesize / 1024)*(vmdata.t_free / 1024));
+-}
+-
 diff --git a/client/xymonclient-freebsd.sh b/client/xymonclient-freebsd.sh
-index 59b436de..71ef11e9 100755
+index 59b436de5..ff960058b 100755
 --- a/client/xymonclient-freebsd.sh
 +++ b/client/xymonclient-freebsd.sh
-@@ -484,6 +484,10 @@ echo "[mount]"
+@@ -482,8 +482,10 @@ if emit_df inode Inode -i zfs tmpfs; then
+ fi
+ echo "[mount]"
  mount
- echo "[meminfo]"
- $XYMONHOME/bin/freebsd-meminfo
-+# The tool's own output (#1066): the server takes the memory total from it
-+# when it knows it, and from [meminfo] when it does not.
+-echo "[meminfo]"
+-$XYMONHOME/bin/freebsd-meminfo
++# Memory as the tools print it (#1066): the total here, free memory in
++# [vmtotal] and swap in [swapinfo] below; the server computes the figures.
 +echo "[sysctl]"
 +sysctl hw.physmem
  echo "[swapinfo]"
  swapinfo -k
  echo "[vmtotal]"
+diff --git a/releasenotes.d/client-freebsd-memory-native.txt b/releasenotes.d/client-freebsd-memory-native.txt
+new file mode 100644
+index 000000000..7c207dd81
+--- /dev/null
++++ b/releasenotes.d/client-freebsd-memory-native.txt
+@@ -0,0 +1,9 @@
++FreeBSD -- the memory total from sysctl; upgrade the server first
++-----------------------------------------------------------------
++
++A FreeBSD host is concerned. The client no longer runs the freebsd-meminfo
++helper, which is gone: it sends "sysctl hw.physmem", and the server takes the
++memory total from it, free memory and swap from the sections the client
++already sent. The figures do not change. Upgrade the server first: an older
++server shows no memory status for an upgraded client. The server still reads
++a client that has not been upgraded, as before.
 diff --git a/tests/analysis/memory-freebsd-native.sh b/tests/analysis/memory-freebsd-native.sh
 new file mode 100755
-index 00000000..d9a809a5
+index 000000000..c9bfc35a2
 --- /dev/null
 +++ b/tests/analysis/memory-freebsd-native.sh
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,79 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +#
 +# tests/analysis/memory-freebsd-native.sh
 +#
 +# The FreeBSD backend takes the memory total from the tool's own output
-+# (#1066): the client sends "sysctl hw.physmem" in [sysctl], next to
-+# [meminfo], the output of the freebsd-meminfo helper, which it keeps for
-+# older servers. Free memory already comes from [vmtotal] ("sysctl
-+# vm.vmtotal") and swap from [swapinfo] ("swapinfo -k"), so with [sysctl]
-+# nothing is taken from the helper any more.
++# (#1066): the client sends "sysctl hw.physmem" in [sysctl]; free memory comes
++# from [vmtotal] ("sysctl vm.vmtotal") and swap from [swapinfo] ("swapinfo
++# -k"), as before. A client before it sent [meminfo], the output of its
++# freebsd-meminfo helper, which the server still reads from such a client.
 +#
 +# Pinned here, through the real xymond_client in --local --no-update mode:
 +#
@@ -38,6 +132,8 @@ index 00000000..d9a809a5
 +#   - hw.physmem is not taken from a longer name that starts with it, nor
 +#     from a value that is not a whole number
 +#   - without [sysctl], the total is the helper's, as before
++#   - a client with no [meminfo] at all is read from the other three; without
++#     [vmtotal] as well, no memory status rather than 0 used
 +
 +set -euo pipefail
 +# shellcheck source=tests/lib/assert.sh
@@ -89,29 +185,38 @@ index 00000000..d9a809a5
 +		"hw.physmem was read from \"$v\", not a whole number"
 +done
 +
++out=$( { sysctl_; rest; } | run nohelper | memory nohelper)
++assert_contains "Real/Physical 512M 1024M 50%" "$out" \
++	"a client without [meminfo] must be read from [sysctl], [vmtotal] and [swapinfo]"
++
++out=$( { sysctl_; rest | sed '/^\[vmtotal\]/,/^\[swapinfo\]/{/^\[swapinfo\]/!d;}'; } | run nofree | memory nofree)
++[ -z "$out" ] || fail "without [vmtotal] or [meminfo] free memory is unknown: no memory status, got: $out"
++
 +pass "FreeBSD's memory total comes from sysctl hw.physmem, and from the helper's [meminfo] when it is not there"
 diff --git a/tests/client/memory-freebsd-sections.sh b/tests/client/memory-freebsd-sections.sh
 new file mode 100755
-index 00000000..16f848d5
+index 000000000..8417b4c90
 --- /dev/null
 +++ b/tests/client/memory-freebsd-sections.sh
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,55 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +#
 +# tests/client/memory-freebsd-sections.sh
 +#
-+# The FreeBSD client sends the memory total in [sysctl], the output of
-+# "sysctl hw.physmem" (#1066), after [meminfo], the output of the
-+# freebsd-meminfo helper, kept for servers that read only that. The server
-+# side is tests/analysis/memory-freebsd-native.sh.
++# The FreeBSD client sends the memory total as sysctl prints it (#1066), in
++# [sysctl], "sysctl hw.physmem"; free memory and swap were already sent as
++# their tools print them, in [vmtotal] and [swapinfo]. It no longer sends
++# [meminfo], the output of the freebsd-meminfo helper; the helper is gone.
++# The server side is tests/analysis/memory-freebsd-native.sh.
 +#
-+# The block from [meminfo] to [swapinfo] is cut out of the script and run with
-+# the helper and sysctl stubbed, so it runs on any platform.
++# The [sysctl] block is cut out of the script and run with sysctl stubbed, so
++# it runs on any platform.
 +#
 +# Pinned here:
-+#   - [meminfo], then [sysctl] carrying sysctl's output as it printed it
-+#   - sysctl is asked for hw.physmem by name
++#   - [sysctl] carrying sysctl's output as it printed it; sysctl is asked for
++#     hw.physmem by name
++#   - no [meminfo] section and no call to the helper anywhere in the script
 +
 +set -euo pipefail
 +# shellcheck source=tests/lib/assert.sh
@@ -121,40 +226,36 @@ index 00000000..16f848d5
 +SCRIPT="$ROOT/client/xymonclient-freebsd.sh"
 +[ -f "$SCRIPT" ] || fail "missing $SCRIPT"
 +
++if grep -q 'meminfo' "$SCRIPT"; then
++	fail "the client still sends [meminfo] or runs the freebsd-meminfo helper: $(grep -n 'meminfo' "$SCRIPT")"
++fi
++
 +work=$(mktempdir)
 +SNIPPET="$work/memory-sections.sh"
 +STUBS="$work/bin"
-+mkdir -p "$STUBS" "$work/home/bin"
++mkdir -p "$STUBS"
 +
-+# From [meminfo] up to, not including, [swapinfo].
-+sed -n '/^echo "\[meminfo\]"/,/^echo "\[swapinfo\]"/p' "$SCRIPT" | sed '$d' > "$SNIPPET"
-+grep -q 'echo "\[meminfo\]"' "$SNIPPET" || fail "could not cut the memory block out of $SCRIPT"
++# From [sysctl] up to, not including, [swapinfo].
++sed -n '/^echo "\[sysctl\]"/,/^echo "\[swapinfo\]"/p' "$SCRIPT" | sed '$d' > "$SNIPPET"
++grep -q 'echo "\[sysctl\]"' "$SNIPPET" || fail "could not cut the [sysctl] block out of $SCRIPT"
 +
-+cat > "$work/home/bin/freebsd-meminfo" <<'EOF'
-+#!/bin/sh
-+printf 'Total:6099\nFree:5712\n'
-+EOF
-+cat > "$STUBS/sysctl" <<'EOF'
++cat > "$STUBS/sysctl" <<'EOF2'
 +#!/bin/sh
 +[ "$*" = "hw.physmem" ] || { echo "sysctl: unexpected arguments: $*" >&2; exit 1; }
 +echo 'hw.physmem: 6395994112'
-+EOF
-+chmod +x "$work/home/bin/freebsd-meminfo" "$STUBS/sysctl"
++EOF2
++chmod +x "$STUBS/sysctl"
 +
-+out=$(env PATH="$STUBS:$PATH" XYMONHOME="$work/home" sh "$SNIPPET" 2>"$work/stderr.log") \
-+	|| fail "the memory block failed: $(cat "$work/stderr.log")"
++out=$(env PATH="$STUBS:$PATH" sh "$SNIPPET" 2>"$work/stderr.log") \
++	|| fail "the [sysctl] block failed: $(cat "$work/stderr.log")"
 +
-+want='[meminfo]
-+Total:6099
-+Free:5712
-+[sysctl]
++want='[sysctl]
 +hw.physmem: 6395994112'
-+assert_equal "$want" "$out" \
-+	"the memory block must send [meminfo], then sysctl hw.physmem as it prints"
++assert_equal "$want" "$out" "the client must send sysctl hw.physmem as it prints, in [sysctl]"
 +
-+pass "xymonclient-freebsd.sh sends [meminfo] and [sysctl], sysctl's output as it prints it"
++pass "xymonclient-freebsd.sh sends [sysctl] as sysctl prints it, and no [meminfo]"
 diff --git a/xymond/client/freebsd.c b/xymond/client/freebsd.c
-index c01d4101..4e7f8201 100644
+index c01d41019..73b3a0025 100644
 --- a/xymond/client/freebsd.c
 +++ b/xymond/client/freebsd.c
 @@ -28,6 +28,7 @@ void handle_freebsd_client(char *hostname, char *clienttype, enum ostype_t os,
@@ -165,6 +266,15 @@ index c01d4101..4e7f8201 100644
  	char *msgsstr;
  	char *netstatstr;
  	char *ifstatstr;
+@@ -39,7 +40,7 @@ void handle_freebsd_client(char *hostname, char *clienttype, enum ostype_t os,
+ 
+ 	unsigned long memphystotal = 0, memphysfree = 0, memphysused = 0, memphysactual = -1;
+ 	unsigned long memswaptotal = 0, memswapfree = 0, memswapused = 0;
+-	int found = 0;
++	int found = 0, havefree = 0;
+ 
+ 	snprintf(fromline, sizeof(fromline), "\nStatus message received from %s\n", sender);
+ 
 @@ -62,6 +63,7 @@ void handle_freebsd_client(char *hostname, char *clienttype, enum ostype_t os,
  	portsstr = getdata("ports");
  	vmstatstr = getdata("vmstat");
@@ -180,9 +290,9 @@ index c01d4101..4e7f8201 100644
 +	/*
 +	 * The total from the tool's own output (#1066): [sysctl] is
 +	 * "sysctl hw.physmem". Free memory comes from [vmtotal] and swap from
-+	 * [swapinfo], both as their tools print them, so with it the
-+	 * freebsd-meminfo helper's [meminfo] is needed only by older servers,
-+	 * and here only when [sysctl] or [vmtotal] is missing.
++	 * [swapinfo], both as their tools print them. [meminfo] is what a
++	 * client sent before, the output of its freebsd-meminfo helper; it is
++	 * read when [sysctl] or [vmtotal] is missing.
 +	 */
 +	if (sysctlstr) {
 +		long long physmem = sysctl_value(sysctlstr, "hw.physmem");
@@ -196,3 +306,37 @@ index c01d4101..4e7f8201 100644
  		p = strstr(meminfostr, "Actual:"); if (p) memphysactual = atol(p+7);
  	}
  
+@@ -89,19 +104,19 @@ void handle_freebsd_client(char *hostname, char *clienttype, enum ostype_t os,
+ 		if (p) {
+ 			memphysfree = atol(p + 19)/1024;
+ 			memphysused = memphystotal - memphysfree;
+-			found++;
++			found++; havefree = 1;
+ 		} else {
+ 			p = strstr(vmtotalstr, "\nFree Memory:");
+ 			if (p) {
+ 				memphysfree = atol(p + 13)/1024;
+ 				memphysused = memphystotal - memphysfree;
+-				found++;
++				found++; havefree = 1;
+ 			}
+ 		}
+ 	}
+ 
+ 	if ((found == 1) && meminfostr) {
+-		p = strstr(meminfostr, "Free:");  if (p) { memphysfree  = atol(p+5); found++; }
++		p = strstr(meminfostr, "Free:");  if (p) { memphysfree  = atol(p+5); found++; havefree = 1; }
+ 		memphysused = memphystotal - memphysfree;
+ 	}
+ 
+@@ -127,7 +142,9 @@ void handle_freebsd_client(char *hostname, char *clienttype, enum ostype_t os,
+ 		memswaptotal /= 1024; memswapused /= 1024; memswapfree /= 1024;
+ 	}
+ 
+-	if (found >= 2) {
++	/* A total and free memory, or nothing: a total and swap alone would show
++	   0 used. With [meminfo] gone, [vmtotal] is the only source of free. */
++	if ((found >= 2) && (memphystotal > 0) && havefree) {
+ 		unix_memory_report(hostname, clienttype, os, hinfo, fromline, timestr,
+ 			   memphystotal, memphysused, memphystotal, memphysactual, memswaptotal, memswapused);
+ 	}

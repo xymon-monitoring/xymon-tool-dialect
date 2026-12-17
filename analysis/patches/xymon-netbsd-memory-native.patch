@@ -1,13 +1,117 @@
+diff --git a/client/Makefile b/client/Makefile
+index 50a7d0fb7..2d268b920 100644
+--- a/client/Makefile
++++ b/client/Makefile
+@@ -9,9 +9,6 @@ OSTYPE := $(shell uname -s | tr '[A-Z]' '[a-z]')
+ ifeq ($(OSTYPE),freebsd)
+ 	EXTRATOOLS=freebsd-meminfo
+ endif
+-ifeq ($(OSTYPE),netbsd)
+-	EXTRATOOLS=netbsd-meminfo
+-endif
+ ifeq ($(OSTYPE),openbsd)
+ 	EXTRATOOLS=openbsd-meminfo
+ endif
+@@ -70,8 +67,6 @@ freebsd-meminfo: freebsd-meminfo.c
+ openbsd-meminfo: openbsd-meminfo.c
+ 	$(CC) $(LDFLAGS) -o $@ openbsd-meminfo.c
+ 
+-netbsd-meminfo: netbsd-meminfo.c
+-	$(CC) $(LDFLAGS) -o $@ netbsd-meminfo.c
+ 
+ # Set by build/Makefile.rules; defaulted here so that running this
+ # makefile directly behaves as it always did.
+diff --git a/client/netbsd-meminfo.c b/client/netbsd-meminfo.c
+deleted file mode 100644
+index 743ede1c6..000000000
+--- a/client/netbsd-meminfo.c
++++ /dev/null
+@@ -1,74 +0,0 @@
+-/*----------------------------------------------------------------------------*/
+-/* Xymon memory information tool for NetBSD.                                  */
+-/* This tool retrieves information about the total and free RAM.              */
+-/*                                                                            */
+-/* Copyright (C) 2005-2011 Henrik Storner <henrik@hswn.dk>                    */
+-/*                                                                            */
+-/* This program is released under the GNU General Public License (GPL),       */
+-/* version 2. See the file "COPYING" for details.                             */
+-/*                                                                            */
+-/*----------------------------------------------------------------------------*/
+-
+-static char rcsid[] = "$Id$";
+-
+-#include <sys/param.h>
+-#include <sys/types.h>
+-#include <sys/sysctl.h>
+-#include <sys/vmmeter.h>
+-#include <sys/swap.h>
+-#include <unistd.h>
+-#include <stdlib.h>
+-#include <stdio.h>
+-
+-int main(int argc, char *argv[])
+-{
+-	int hw_physmem[] = { CTL_HW, HW_PHYSMEM64 };
+-	int64_t physmem;
+-
+-	int hw_pagesize[] = { CTL_HW, HW_PAGESIZE };
+-	int pagesize;
+-
+-	int vm_vmtotal[] = { CTL_VM, VM_METER };
+-	struct vmtotal vmdata;
+-
+-	size_t len;
+-	int result;
+-	int swapcount, i;
+-	struct swapent *swaplist, *s;
+-	unsigned long swaptotal, swapused;
+-
+-	len = sizeof(physmem);
+-	result = sysctl(hw_physmem, sizeof(hw_physmem) / sizeof(*hw_physmem), &physmem, &len, NULL, 0);
+-	if (result != 0) return 1;
+-
+-	len = sizeof(pagesize);
+-	result = sysctl(hw_pagesize, sizeof(hw_pagesize) / sizeof(*hw_pagesize), &pagesize, &len, NULL, 0);
+-	if (result != 0) return 1;
+-
+-	len = sizeof(vmdata);
+-	result = sysctl(vm_vmtotal, sizeof(vm_vmtotal) / sizeof(*vm_vmtotal), &vmdata, &len, NULL, 0);
+-
+-	/* Get swap statistics */
+-	swapcount = swapctl(SWAP_NSWAP, NULL, 0);
+-	swaplist = (struct swapent *)malloc(swapcount * sizeof(struct swapent));
+-	result = swapctl(SWAP_STATS, swaplist, swapcount);
+-	s = swaplist; swaptotal = swapused = 0;
+-	for (i = 0, s = swaplist; (i < swapcount); i++, s++) {
+-		if (s->se_flags & SWF_ENABLE) {
+-			swaptotal += s->se_nblks;
+-			swapused  += s->se_inuse;
+-		}
+-	}
+-	free(swaplist);
+-	/* swap stats are in disk blocks of 512 bytes, so divide by 2 for KB and 1024 for MB */
+-	swaptotal /= (2*1024);
+-	swapused /= (2*1024);
+-
+-	// printf("Pagesize:%d\n", pagesize);
+-	printf("Total:%d\n", (physmem / (1024 * 1024)));
+-	printf("Free:%d\n", (pagesize / 1024)*(vmdata.t_free / 1024));
+-	printf("Swaptotal:%lu\n", swaptotal);
+-	printf("Swapused:%lu\n", swapused);
+-
+-	return 0;
+-}
 diff --git a/client/xymonclient-netbsd.sh b/client/xymonclient-netbsd.sh
-index d7c38be3..545dc54d 100755
+index d7c38be38..e6700eb6b 100755
 --- a/client/xymonclient-netbsd.sh
 +++ b/client/xymonclient-netbsd.sh
-@@ -476,6 +476,12 @@ echo "[mount]"
+@@ -474,8 +474,11 @@ if emit_df inode Inode -i zfs; then
+ fi
+ echo "[mount]"
  mount
- echo "[meminfo]"
- $XYMONHOME/bin/netbsd-meminfo
-+# The tools' own output (#1066): the server takes memory from these when it
-+# knows them, and from [meminfo] when it does not.
+-echo "[meminfo]"
+-$XYMONHOME/bin/netbsd-meminfo
++# Memory as the tools print it (#1066): the server computes the figures.
 +echo "[vmstat-s]"
 +vmstat -s
 +echo "[sysctl]"
@@ -17,37 +121,40 @@ index d7c38be3..545dc54d 100755
  echo "[ifconfig]"
 diff --git a/releasenotes.d/client-netbsd-memory-native.txt b/releasenotes.d/client-netbsd-memory-native.txt
 new file mode 100644
-index 00000000..268b7d62
+index 000000000..9dafbf147
 --- /dev/null
 +++ b/releasenotes.d/client-netbsd-memory-native.txt
-@@ -0,0 +1,12 @@
-+NetBSD -- memory in use without the page cache, from vmstat -s
-+--------------------------------------------------------------
+@@ -0,0 +1,14 @@
++NetBSD -- memory in use without the page cache; upgrade the server first
++------------------------------------------------------------------------
 +
 +A NetBSD host is concerned. Its memory status had only Real/Physical and
 +Swap/Page, and Real/Physical sits near 100% on a host that has run for a
-+while, as NetBSD fills free memory with the page cache. With both the client
-+and the server upgraded, the server takes memory from "vmstat -s" and
-+"sysctl hw.physmem64", which the client now also sends, and adds an
-+Actual/Virtual row: the memory in use without the cache. The MEMACT levels
-+(90% and 97% by default) then apply to NetBSD hosts, so one that is short of
-+memory can change colour after the upgrade: check them. An older server, or
-+an older client, keeps the two rows.
++while, as NetBSD fills free memory with the page cache. The client now sends
++the output of "vmstat -s" and "sysctl hw.physmem64" instead of running the
++netbsd-meminfo helper, which is gone, and the server computes the memory
++figures from them, with an Actual/Virtual row: the memory in use without the
++cache. The MEMACT levels (90% and 97% by default) then apply to NetBSD
++hosts, so one that is short of memory can change colour: check them.
++Upgrade the server first: an older server shows no memory status for an
++upgraded client. The server still reads a client that has not been
++upgraded, with its two rows.
 diff --git a/tests/analysis/memory-netbsd-native.sh b/tests/analysis/memory-netbsd-native.sh
 new file mode 100755
-index 00000000..b3259ba1
+index 000000000..8682bc63f
 --- /dev/null
 +++ b/tests/analysis/memory-netbsd-native.sh
-@@ -0,0 +1,112 @@
+@@ -0,0 +1,113 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +#
 +# tests/analysis/memory-netbsd-native.sh
 +#
 +# The NetBSD backend takes memory from the tools' own output (#1066): the
-+# client sends "vmstat -s" in [vmstat-s] and "sysctl hw.physmem64" in [sysctl],
-+# next to [meminfo], the output of the netbsd-meminfo helper, which it keeps
-+# for older servers. NetBSD fills free memory with the page cache, so
++# client sends "vmstat -s" in [vmstat-s] and "sysctl hw.physmem64" in [sysctl];
++# a client before it sent [meminfo], the output of its netbsd-meminfo helper,
++# which the server still reads from such a client. NetBSD fills free memory
++# with the page cache, so
 +# Real/Physical sits near 100% on a host that has run for a while; the native
 +# counters give the memory in use without it as well.
 +#
@@ -153,28 +260,27 @@ index 00000000..b3259ba1
 +pass "NetBSD memory comes from vmstat -s and sysctl hw.physmem64, Actual included, and from the helper's [meminfo] when they are not there"
 diff --git a/tests/client/memory-netbsd-sections.sh b/tests/client/memory-netbsd-sections.sh
 new file mode 100755
-index 00000000..c2dd4986
+index 000000000..568893d71
 --- /dev/null
 +++ b/tests/client/memory-netbsd-sections.sh
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,64 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +#
 +# tests/client/memory-netbsd-sections.sh
 +#
-+# The NetBSD client sends memory in three sections (#1066): [meminfo], the
-+# output of the netbsd-meminfo helper, kept for servers that read only that;
-+# [vmstat-s], the output of "vmstat -s"; and [sysctl], the output of
-+# "sysctl hw.physmem64". The server side is
-+# tests/analysis/memory-netbsd-native.sh.
++# The NetBSD client sends memory as the tools print it (#1066): "vmstat -s"
++# in [vmstat-s] and "sysctl hw.physmem64" in [sysctl]. It no longer sends
++# [meminfo], the output of the netbsd-meminfo helper; the helper is gone.
++# The server side is tests/analysis/memory-netbsd-native.sh.
 +#
-+# The block from [meminfo] to [swapctl] is cut out of the script and run with
-+# the helper, vmstat, sysctl and swapctl stubbed, so it runs on any platform.
++# The block from [vmstat-s] to [swapctl] is cut out of the script and run with
++# vmstat and sysctl stubbed, so it runs on any platform.
 +#
 +# Pinned here:
-+#   - the three sections, in that order, each carrying its tool's output as
-+#     the tool printed it
-+#   - vmstat is asked for -s, and sysctl for hw.physmem64 by name
++#   - [vmstat-s] and [sysctl], in that order, each carrying its tool's output
++#     as the tool printed it; vmstat is asked for -s, sysctl for hw.physmem64
++#   - no [meminfo] section and no call to the helper anywhere in the script
 +
 +set -euo pipefail
 +# shellcheck source=tests/lib/assert.sh
@@ -184,19 +290,19 @@ index 00000000..c2dd4986
 +SCRIPT="$ROOT/client/xymonclient-netbsd.sh"
 +[ -f "$SCRIPT" ] || fail "missing $SCRIPT"
 +
++if grep -q 'meminfo' "$SCRIPT"; then
++	fail "the client still sends [meminfo] or runs the netbsd-meminfo helper: $(grep -n 'meminfo' "$SCRIPT")"
++fi
++
 +work=$(mktempdir)
 +SNIPPET="$work/memory-sections.sh"
 +STUBS="$work/bin"
-+mkdir -p "$STUBS" "$work/home/bin"
++mkdir -p "$STUBS"
 +
-+# From [meminfo] up to, not including, [swapctl]; /sbin/swapctl is not run.
-+sed -n '/^echo "\[meminfo\]"/,/^echo "\[swapctl\]"/p' "$SCRIPT" | sed '$d' > "$SNIPPET"
-+grep -q 'echo "\[meminfo\]"' "$SNIPPET" || fail "could not cut the memory block out of $SCRIPT"
++# From [vmstat-s] up to, not including, [swapctl]; /sbin/swapctl is not run.
++sed -n '/^echo "\[vmstat-s\]"/,/^echo "\[swapctl\]"/p' "$SCRIPT" | sed '$d' > "$SNIPPET"
++grep -q 'echo "\[vmstat-s\]"' "$SNIPPET" || fail "could not cut the memory block out of $SCRIPT"
 +
-+cat > "$work/home/bin/netbsd-meminfo" <<'EOF'
-+#!/bin/sh
-+printf 'Total:2031\nFree:1000\nSwaptotal:2048\nSwapused:0\n'
-+EOF
 +cat > "$STUBS/vmstat" <<'EOF'
 +#!/bin/sh
 +[ "$*" = "-s" ] || { echo "vmstat: unexpected arguments: $*" >&2; exit 1; }
@@ -207,28 +313,23 @@ index 00000000..c2dd4986
 +[ "$*" = "hw.physmem64" ] || { echo "sysctl: unexpected arguments: $*" >&2; exit 1; }
 +echo 'hw.physmem64 = 1073741824'
 +EOF
-+chmod +x "$work/home/bin/netbsd-meminfo" "$STUBS/vmstat" "$STUBS/sysctl"
++chmod +x "$STUBS/vmstat" "$STUBS/sysctl"
 +
-+out=$(env PATH="$STUBS:$PATH" XYMONHOME="$work/home" sh "$SNIPPET" 2>"$work/stderr.log") \
++out=$(env PATH="$STUBS:$PATH" sh "$SNIPPET" 2>"$work/stderr.log") \
 +	|| fail "the memory block failed: $(cat "$work/stderr.log")"
 +
-+want='[meminfo]
-+Total:2031
-+Free:1000
-+Swaptotal:2048
-+Swapused:0
-+[vmstat-s]
++want='[vmstat-s]
 +       4096 bytes per page
 +     131072 pages free
 +     262144 swap pages
 +[sysctl]
 +hw.physmem64 = 1073741824'
 +assert_equal "$want" "$out" \
-+	"the memory block must send [meminfo], then vmstat -s and sysctl hw.physmem64 as they print"
++	"the memory block must send vmstat -s and sysctl hw.physmem64 as they print"
 +
-+pass "xymonclient-netbsd.sh sends [meminfo], [vmstat-s] and [sysctl], each as its tool prints it"
++pass "xymonclient-netbsd.sh sends [vmstat-s] and [sysctl], each as its tool prints it, and no [meminfo]"
 diff --git a/xymond/client/netbsd.c b/xymond/client/netbsd.c
-index 12b94e06..c811b8a6 100644
+index 12b94e065..e1b295ce6 100644
 --- a/xymond/client/netbsd.c
 +++ b/xymond/client/netbsd.c
 @@ -31,8 +31,11 @@ void handle_netbsd_client(char *hostname, char *clienttype, enum ostype_t os,
@@ -259,9 +360,9 @@ index 12b94e06..c811b8a6 100644
 -	if (meminfostr) {
 +	/*
 +	 * Memory from the tools' own output (#1066): [vmstat-s] is "vmstat -s",
-+	 * [sysctl] is "sysctl hw.physmem64". Preferred over [meminfo], the output
-+	 * of the netbsd-meminfo helper, which a client keeps sending for older
-+	 * servers; back to [meminfo] when a figure is missing or impossible.
++	 * [sysctl] is "sysctl hw.physmem64". [meminfo] is what a client sent
++	 * before, the output of its netbsd-meminfo helper; it is read when those
++	 * two are missing, or give a figure that is impossible.
 +	 * hw.physmem64, not "pages managed": that leaves out what the kernel keeps
 +	 * for itself, and the helper's Total: is physmem too.
 +	 *

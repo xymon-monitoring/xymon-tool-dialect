@@ -6,13 +6,19 @@ One OS per pull request, from bonomani/xymon, each with its tests under
 
 | pull request | patch | applies to |
 |---|---|---|
-| #1097 macOS disk in KB | `xymon-darwin-df-k.patch` | main at dc22fa9 |
-| #1098 FreeBSD disk in KB | `xymon-freebsd-df-k.patch` | main at dc22fa9 |
-| #1099 OpenBSD memory, native | `xymon-openbsd-memory-native.patch` | main at dc22fa9 |
-| #1100 NetBSD memory, native, with Actual | `xymon-netbsd-memory-native.patch` | #1099 |
-| #1101 FreeBSD memory total, native | `xymon-freebsd-memory-native.patch` | #1099 |
-| #1102 Solaris free memory from [vmstat] by heading (server only) | `xymon-solaris-memory-native.patch` | #1099 |
-| #1103 vmstat graphs read by heading (#546 (d)) | `xymon-vmstat-by-heading.patch` | main at dc22fa9 |
+| #1097 macOS disk in KB | `xymon-darwin-df-k.patch` | main |
+| #1098 FreeBSD disk in KB | `xymon-freebsd-df-k.patch` | main |
+| #1099 readers for the tools' own output | `xymon-native-readers.patch` | main |
+| #1104 OpenBSD memory, native; helper removed | `xymon-openbsd-memory.patch` | #1099 |
+| #1100 NetBSD memory, native, Actual; helper removed | `xymon-netbsd-memory-native.patch` | #1099 |
+| #1101 FreeBSD memory total, native; helper removed | `xymon-freebsd-memory-native.patch` | #1099 |
+| #1102 Solaris free memory from [vmstat]; vmstat 1 2 only without a sample | `xymon-solaris-memory-native.patch` | #1099 |
+| #1103 vmstat graphs read by heading (#546 (d)) | `xymon-vmstat-by-heading.patch` | main |
+
+#1104, #1100, #1101 and #1102 declare `Depends-on: #1099`; each has two commits:
+the server reads the native output, then the client stops sending the old
+section. #1104 and #1100 remove adjacent lines of client/Makefile: whichever
+lands second needs a rebase there (non-blocking, stated in both).
 
 Not done: disk, the #1066 way (the client sends every df row, the server
 filters by filesystem type with [mount]): it needs an analysis.cfg syntax

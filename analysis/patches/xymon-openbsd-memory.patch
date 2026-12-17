@@ -1,13 +1,119 @@
+diff --git a/client/Makefile b/client/Makefile
+index 50a7d0fb7..01c7e10ab 100644
+--- a/client/Makefile
++++ b/client/Makefile
+@@ -12,9 +12,6 @@ endif
+ ifeq ($(OSTYPE),netbsd)
+ 	EXTRATOOLS=netbsd-meminfo
+ endif
+-ifeq ($(OSTYPE),openbsd)
+-	EXTRATOOLS=openbsd-meminfo
+-endif
+ 
+ XYMONCLIENTLIB = ../lib/libxymonclient.a
+ XYMONCLIENTLIBS = $(XYMONCLIENTLIB)
+@@ -67,9 +64,6 @@ hpux-meminfo: hpux-meminfo.c
+ freebsd-meminfo: freebsd-meminfo.c
+ 	$(CC) $(LDFLAGS) -o $@ freebsd-meminfo.c
+ 
+-openbsd-meminfo: openbsd-meminfo.c
+-	$(CC) $(LDFLAGS) -o $@ openbsd-meminfo.c
+-
+ netbsd-meminfo: netbsd-meminfo.c
+ 	$(CC) $(LDFLAGS) -o $@ netbsd-meminfo.c
+ 
+diff --git a/client/openbsd-meminfo.c b/client/openbsd-meminfo.c
+deleted file mode 100644
+index 4a362ae90..000000000
+--- a/client/openbsd-meminfo.c
++++ /dev/null
+@@ -1,75 +0,0 @@
+-/*----------------------------------------------------------------------------*/
+-/* Xymon memory information tool for OpenBSD.                                 */
+-/* This tool retrieves information about the total and free RAM.              */
+-/*                                                                            */
+-/* Copyright (C) 2005-2011 Henrik Storner <henrik@hswn.dk>                    */
+-/*                                                                            */
+-/* This program is released under the GNU General Public License (GPL),       */
+-/* version 2. See the file "COPYING" for details.                             */
+-/*                                                                            */
+-/*----------------------------------------------------------------------------*/
+-
+-static char rcsid[] = "$Id$";
+-
+-#include <sys/param.h>
+-#include <sys/types.h>
+-#include <sys/sysctl.h>
+-#include <sys/swap.h>
+-#include <sys/vmmeter.h>
+-#include <unistd.h>
+-#include <stdlib.h>
+-#include <stdio.h>
+-
+-int main(int argc, char *argv[])
+-{
+-	int hw_physmem[] = { CTL_HW, HW_PHYSMEM };
+-	unsigned int physmem;
+-
+-	int hw_pagesize[] = { CTL_HW, HW_PAGESIZE };
+-	int pagesize;
+-
+-	int vm_vmtotal[] = { CTL_VM, VM_METER };
+-	struct vmtotal vmdata;
+-
+-	size_t len;
+-	int result;
+-	int swapcount, i;
+-	struct swapent *swaplist, *s;
+-	unsigned long swaptotal, swapused;
+-
+-	len = sizeof(physmem);
+-	result = sysctl(hw_physmem, sizeof(hw_physmem) / sizeof(*hw_physmem), &physmem, &len, NULL, 0);
+-	if (result != 0) return 1;
+-
+-	len = sizeof(pagesize);
+-	result = sysctl(hw_pagesize, sizeof(hw_pagesize) / sizeof(*hw_pagesize), &pagesize, &len, NULL, 0);
+-	if (result != 0) return 1;
+-
+-	len = sizeof(vmdata);
+-	result = sysctl(vm_vmtotal, sizeof(vm_vmtotal) / sizeof(*vm_vmtotal), &vmdata, &len, NULL, 0);
+-
+-	/* Get swap statistics */
+-	swapcount = swapctl(SWAP_NSWAP, NULL, 0);
+-	swaplist = (struct swapent *)malloc(swapcount * sizeof(struct swapent));
+-	result = swapctl(SWAP_STATS, swaplist, swapcount);
+-	s = swaplist; swaptotal = swapused = 0;
+-	for (i = 0, s = swaplist; (i < swapcount); i++, s++) {
+-		if (s->se_flags & SWF_ENABLE) {
+-			swaptotal += s->se_nblks;
+-			swapused  += s->se_inuse;
+-		}
+-	}
+-	free(swaplist);
+-	/* swap stats are in disk blocks of 512 bytes, so divide by 2 for KB and 1024 for MB */
+-	swaptotal /= (2*1024);
+-	swapused /= (2*1024);
+-
+-	// printf("Pagesize:%d\n", pagesize);
+-	printf("Total:%d\n", (physmem / (1024 * 1024)));
+-	printf("Free:%d\n", (pagesize / 1024)*(vmdata.t_free / 1024));
+-	printf("Swaptotal:%lu\n", swaptotal);
+-	printf("Swapused:%lu\n", swapused);
+-
+-	return 0;
+-}
+-
 diff --git a/client/xymonclient-openbsd.sh b/client/xymonclient-openbsd.sh
-index 00941413..c3022d8b 100755
+index 00941413a..e4cac6771 100755
 --- a/client/xymonclient-openbsd.sh
 +++ b/client/xymonclient-openbsd.sh
-@@ -482,6 +482,12 @@ echo "[mount]"
+@@ -480,8 +480,11 @@ printf '%s\n' "$_out" | df_unwrap | awk 'NR<2 || $6 == "-" || ($6 + $7) > 0'
+ fi
+ echo "[mount]"
  mount
- echo "[meminfo]"
- $XYMONHOME/bin/openbsd-meminfo
-+# The tools' own output (#1066): the server takes memory from these when it
-+# knows them, and from [meminfo] when it does not.
+-echo "[meminfo]"
+-$XYMONHOME/bin/openbsd-meminfo
++# Memory as the tools print it (#1066): the server computes the figures.
 +echo "[vmstat-s]"
 +vmstat -s
 +echo "[sysctl]"
@@ -17,25 +123,26 @@ index 00941413..c3022d8b 100755
  echo "[ifconfig]"
 diff --git a/releasenotes.d/client-openbsd-memory-native.txt b/releasenotes.d/client-openbsd-memory-native.txt
 new file mode 100644
-index 00000000..069570bb
+index 000000000..417ea0a8f
 --- /dev/null
 +++ b/releasenotes.d/client-openbsd-memory-native.txt
-@@ -0,0 +1,12 @@
-+OpenBSD -- memory above 4 GiB is shown right, and its thresholds apply
-+----------------------------------------------------------------------
+@@ -0,0 +1,13 @@
++OpenBSD -- memory from vmstat -s and sysctl; upgrade the server first
++---------------------------------------------------------------------
 +
-+An OpenBSD host with more than 4 GiB of memory is concerned. Its memory status
-+showed a wrong total (6 GiB as 2 GiB) and a negative used figure, which stayed
-+green whatever the load: the openbsd-meminfo helper read the memory size into
-+32 bits. With both the client and the server upgraded, the server takes memory
-+from "vmstat -s" and "sysctl hw.physmem", which the client now also sends: the
-+total and the percentage are right, so the memory thresholds apply again and
-+such a host can turn yellow or red where it was always green. Check the
-+memory levels set for these hosts. An older server, or an older client, keeps
-+the previous figures.
++An OpenBSD host is concerned. With more than 4 GiB of memory, its memory
++status showed a wrong total (6 GiB as 2 GiB) and a negative used figure,
++which stayed green whatever the load: the openbsd-meminfo helper read the
++memory size into 32 bits. The client now sends the output of "vmstat -s"
++and "sysctl hw.physmem" instead, the server computes the memory figures
++from them, and the helper is gone. The total and the percentage are right,
++so the memory thresholds apply again: check the levels set for these hosts.
++Upgrade the server first: an older server shows no memory status for an
++upgraded client. The server still reads a client that has not been
++upgraded, as before.
 diff --git a/tests/analysis/memory-openbsd-native.sh b/tests/analysis/memory-openbsd-native.sh
 new file mode 100755
-index 00000000..d56f7a49
+index 000000000..7531f7708
 --- /dev/null
 +++ b/tests/analysis/memory-openbsd-native.sh
 @@ -0,0 +1,118 @@
@@ -45,11 +152,11 @@ index 00000000..d56f7a49
 +# tests/analysis/memory-openbsd-native.sh
 +#
 +# The OpenBSD backend takes memory from the tools' own output (#1066): the
-+# client sends "vmstat -s" in [vmstat-s] and "sysctl hw.physmem" in [sysctl],
-+# next to [meminfo], the output of the openbsd-meminfo helper, which it keeps
-+# for older servers. The helper reads physmem into 32 bits, so above 4 GiB its
-+# Total: wraps (6127 MB shows as 2031) and the used figure goes negative; the
-+# sysctl command prints the whole value.
++# client sends "vmstat -s" in [vmstat-s] and "sysctl hw.physmem" in [sysctl].
++# A client before it sent [meminfo], the output of its openbsd-meminfo helper,
++# which read physmem into 32 bits, so above 4 GiB its Total: wrapped (6127 MB
++# showed as 2031) and the used figure went negative; the server still reads
++# [meminfo] from such a client. The sysctl command prints the whole value.
 +#
 +#   Total          hw.physmem, in MB
 +#   Real/Physical  Total less "pages free" times "bytes per page"
@@ -159,27 +266,28 @@ index 00000000..d56f7a49
 +pass "OpenBSD memory comes from vmstat -s and sysctl hw.physmem, and from the helper's [meminfo] when they are not there"
 diff --git a/tests/client/memory-openbsd-sections.sh b/tests/client/memory-openbsd-sections.sh
 new file mode 100755
-index 00000000..f0c5d828
+index 000000000..861e4f262
 --- /dev/null
 +++ b/tests/client/memory-openbsd-sections.sh
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,65 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +#
 +# tests/client/memory-openbsd-sections.sh
 +#
-+# The OpenBSD client sends memory in three sections (#1066): [meminfo], the
-+# output of the openbsd-meminfo helper, kept for servers that read only that;
-+# [vmstat-s], the output of "vmstat -s"; and [sysctl], the output of
-+# "sysctl hw.physmem". The server side is tests/analysis/memory-openbsd-native.sh.
++# The OpenBSD client sends memory as the tools print it (#1066): "vmstat -s" in
++# [vmstat-s] and "sysctl hw.physmem" in [sysctl]. It no longer sends [meminfo],
++# the output of the openbsd-meminfo helper, which read the memory size into 32
++# bits; the helper is gone. The server side is
++# tests/analysis/memory-openbsd-native.sh.
 +#
-+# The block from [meminfo] to [swapctl] is cut out of the script and run with
-+# the helper, vmstat, sysctl and swapctl stubbed, so it runs on any platform.
++# The block from [vmstat-s] to [swapctl] is cut out of the script and run with
++# vmstat and sysctl stubbed, so it runs on any platform.
 +#
 +# Pinned here:
-+#   - the three sections, in that order, each carrying its tool's output as
-+#     the tool printed it
-+#   - vmstat is asked for -s, and sysctl for hw.physmem by name
++#   - [vmstat-s] and [sysctl], in that order, each carrying its tool's output
++#     as the tool printed it; vmstat is asked for -s, sysctl for hw.physmem
++#   - no [meminfo] section and no call to the helper anywhere in the script
 +
 +set -euo pipefail
 +# shellcheck source=tests/lib/assert.sh
@@ -189,19 +297,19 @@ index 00000000..f0c5d828
 +SCRIPT="$ROOT/client/xymonclient-openbsd.sh"
 +[ -f "$SCRIPT" ] || fail "missing $SCRIPT"
 +
++if grep -q 'meminfo' "$SCRIPT"; then
++	fail "the client still sends [meminfo] or runs the openbsd-meminfo helper: $(grep -n 'meminfo' "$SCRIPT")"
++fi
++
 +work=$(mktempdir)
 +SNIPPET="$work/memory-sections.sh"
 +STUBS="$work/bin"
-+mkdir -p "$STUBS" "$work/home/bin"
++mkdir -p "$STUBS"
 +
-+# From [meminfo] up to, not including, [swapctl]; /sbin/swapctl is not run.
-+sed -n '/^echo "\[meminfo\]"/,/^echo "\[swapctl\]"/p' "$SCRIPT" | sed '$d' > "$SNIPPET"
-+grep -q 'echo "\[meminfo\]"' "$SNIPPET" || fail "could not cut the memory block out of $SCRIPT"
++# From [vmstat-s] up to, not including, [swapctl]; /sbin/swapctl is not run.
++sed -n '/^echo "\[vmstat-s\]"/,/^echo "\[swapctl\]"/p' "$SCRIPT" | sed '$d' > "$SNIPPET"
++grep -q 'echo "\[vmstat-s\]"' "$SNIPPET" || fail "could not cut the memory block out of $SCRIPT"
 +
-+cat > "$work/home/bin/openbsd-meminfo" <<'EOF'
-+#!/bin/sh
-+printf 'Total:2031\nFree:1000\nSwaptotal:2048\nSwapused:0\n'
-+EOF
 +cat > "$STUBS/vmstat" <<'EOF'
 +#!/bin/sh
 +[ "$*" = "-s" ] || { echo "vmstat: unexpected arguments: $*" >&2; exit 1; }
@@ -212,28 +320,23 @@ index 00000000..f0c5d828
 +[ "$*" = "hw.physmem" ] || { echo "sysctl: unexpected arguments: $*" >&2; exit 1; }
 +echo 'hw.physmem=1073741824'
 +EOF
-+chmod +x "$work/home/bin/openbsd-meminfo" "$STUBS/vmstat" "$STUBS/sysctl"
++chmod +x "$STUBS/vmstat" "$STUBS/sysctl"
 +
-+out=$(env PATH="$STUBS:$PATH" XYMONHOME="$work/home" sh "$SNIPPET" 2>"$work/stderr.log") \
++out=$(env PATH="$STUBS:$PATH" sh "$SNIPPET" 2>"$work/stderr.log") \
 +	|| fail "the memory block failed: $(cat "$work/stderr.log")"
 +
-+want='[meminfo]
-+Total:2031
-+Free:1000
-+Swaptotal:2048
-+Swapused:0
-+[vmstat-s]
++want='[vmstat-s]
 +       4096 bytes per page
 +     131072 pages free
 +     262144 swap pages
 +[sysctl]
 +hw.physmem=1073741824'
 +assert_equal "$want" "$out" \
-+	"the memory block must send [meminfo], then vmstat -s and sysctl hw.physmem as they print"
++	"the memory block must send vmstat -s and sysctl hw.physmem as they print"
 +
-+pass "xymonclient-openbsd.sh sends [meminfo], [vmstat-s] and [sysctl], each as its tool prints it"
++pass "xymonclient-openbsd.sh sends [vmstat-s] and [sysctl], each as its tool prints it, and no [meminfo]"
 diff --git a/xymond/client/openbsd.c b/xymond/client/openbsd.c
-index a2989430..f567664d 100644
+index a29894305..1f077a5b4 100644
 --- a/xymond/client/openbsd.c
 +++ b/xymond/client/openbsd.c
 @@ -31,8 +31,11 @@ void handle_openbsd_client(char *hostname, char *clienttype, enum ostype_t os,
@@ -264,9 +367,9 @@ index a2989430..f567664d 100644
 -	if (meminfostr) {
 +	/*
 +	 * Memory from the tools' own output (#1066): [vmstat-s] is "vmstat -s",
-+	 * [sysctl] is "sysctl hw.physmem". Preferred over [meminfo], the output of
-+	 * the openbsd-meminfo helper, which a client keeps sending for older
-+	 * servers; back to [meminfo] when a figure is missing or impossible.
++	 * [sysctl] is "sysctl hw.physmem". [meminfo] is what a client sent before,
++	 * the output of its openbsd-meminfo helper; it is read when those two are
++	 * missing, or give a figure that is impossible.
 +	 * hw.physmem, not "pages managed": that leaves out what the kernel keeps
 +	 * for itself.
 +	 */
@@ -297,93 +400,3 @@ index a2989430..f567664d 100644
  		unsigned long memphystotal, memphysfree, memphysused;
  		unsigned long memswaptotal, memswapfree, memswapused;
  		int found = 0;
-diff --git a/xymond/xymond_client.c b/xymond/xymond_client.c
-index e7224d5e..f9d8eaaf 100644
---- a/xymond/xymond_client.c
-+++ b/xymond/xymond_client.c
-@@ -22,6 +22,7 @@ static char rcsid[] = "$Id$";
- #include <time.h>
- #include <ctype.h>
- #include <limits.h>
-+#include <errno.h>
- 
- #include "libxymon.h"
- #include "xymond_worker.h"
-@@ -2078,6 +2079,77 @@ void unix_ports_report(char *hostname, char *clientclass, enum ostype_t os,
- }
- 
- 
-+/*
-+ * Readers for native tool output (#1066): the client sends what the tool
-+ * prints, and the backend takes its figures from it here. Each reads one line
-+ * at a time, never past its end, and returns -1 when no line has the figure:
-+ * the backend then falls back to what it read before.
-+ */
-+
-+/* The number at *pp; -1 if there is none, or if it does not fit. On success,
-+   *pp is left after it, for the caller to check what follows. */
-+static long long line_number(char **pp)
-+{
-+	char *end;
-+	long long v;
-+
-+	if ((**pp < '0') || (**pp > '9')) return -1;
-+	errno = 0;
-+	v = strtoll(*pp, &end, 10);
-+	if (errno == ERANGE) return -1;
-+	*pp = end;
-+	return v;
-+}
-+
-+/* The end of the line at p: only blanks before the newline or the string end. */
-+static int line_ends(char *p)
-+{
-+	p += strspn(p, " \t\r");
-+	return ((*p == '\n') || (*p == '\0'));
-+}
-+
-+/* "vmstat -s" (the BSDs): a line "<number> <label>", the label matched whole,
-+   so "pages free" is not "pages freed by daemon". */
-+static long long vmstat_s_value(char *s, const char *label)
-+{
-+	size_t l = strlen(label);
-+	char *ln;
-+
-+	for (ln = s; ln && *ln; ln = strchr(ln, '\n'), ln = (ln ? ln+1 : NULL)) {
-+		char *p = ln + strspn(ln, " \t");
-+		long long v = line_number(&p);
-+
-+		if (v < 0) continue;
-+		p += strspn(p, " \t");
-+		if ((strncmp(p, label, l) == 0) && line_ends(p + l)) return v;
-+	}
-+	return -1;
-+}
-+
-+/* "sysctl NAME...": a line "NAME=value" (OpenBSD), "NAME = value" (NetBSD) or
-+   "NAME: value" (FreeBSD), the name matched whole, so "hw.physmem" is not
-+   "hw.physmem64", and the value a whole number. */
-+static long long sysctl_value(char *s, const char *name)
-+{
-+	size_t l = strlen(name);
-+	char *ln;
-+
-+	for (ln = s; ln && *ln; ln = strchr(ln, '\n'), ln = (ln ? ln+1 : NULL)) {
-+		char *p;
-+		long long v;
-+
-+		if (strncmp(ln, name, l) != 0) continue;
-+		p = ln + l;
-+		p += strspn(p, " \t");
-+		if ((*p != '=') && (*p != ':')) continue;
-+		p++;
-+		p += strspn(p, " \t");
-+		v = line_number(&p);
-+		if ((v >= 0) && line_ends(p)) return v;
-+	}
-+	return -1;
-+}
-+
- #include "client/linux.c"
- #include "client/freebsd.c"
- #include "client/netbsd.c"
