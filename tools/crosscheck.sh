@@ -186,7 +186,7 @@ if [ -f "$vd" ]; then
 		[ -n "$os" ] || continue
 		cl="$ROOT/clientlog/$lane.txt"
 		if [ "$tag" = 2n ]; then sh "$ROOT/tools/native.sh" "$lane" "$tmp.nat" > /dev/null; cl="$tmp.nat"; fi
-		for m in disk:$dcol:df inode:$icol:inode memory:$mcol:free+meminfo+memory+freemem procs:$pcol:ps ports:$ocol:ports; do
+		for m in disk:$dcol:df inode:$icol:inode memory:$mcol:free+meminfo+memory+freemem+vmstat-s procs:$pcol:ps ports:$ocol:ports; do
 			metric=${m%%:*}; colour=${m#*:}; colour=${colour%%:*}; secs=${m##*:}
 			has=0
 			for sec in $(printf '%s' "$secs" | tr + ' '); do

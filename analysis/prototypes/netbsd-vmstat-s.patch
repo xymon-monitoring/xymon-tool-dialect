@@ -1,13 +1,15 @@
 # Prototype for xymon #1066, step 1 (server first), NetBSD memory.
-# xymond/client/netbsd.c reads native "vmstat -s" (+ "sysctl hw.physmem64")
-# from [meminfo] and computes what netbsd-meminfo computes, Actual included;
-# a [meminfo] without "bytes per page" keeps the old Total:/Free: path.
+# xymond/client/netbsd.c reads the native output of "vmstat -s" in [vmstat-s]
+# and of "sysctl hw.physmem64" in [sysctl], and computes what netbsd-meminfo
+# computes, Actual included. Preferred over [meminfo], which an older client
+# sends (or a newer one too, during the transition, for older servers); back to
+# [meminfo] when [vmstat-s] lacks a counter. Older servers ignore both sections.
 # Base: xymon PR #1096 (71a0e16). Tested with tools/pipeline.sh on the netbsd
 # clientlog, its native.sh copy, and the #1096 trial clientlog (2026-12-17).
 # Test: netbsd-vmstat-s.test.sh (fails without the patch).
 # Not in xymon; not tested on NetBSD 9/10 output.
 diff --git a/xymond/client/netbsd.c b/xymond/client/netbsd.c
-index 5da6c0ac..06a7f53f 100644
+index 5da6c0ac..863c0ea7 100644
 --- a/xymond/client/netbsd.c
 +++ b/xymond/client/netbsd.c
 @@ -12,6 +12,22 @@
@@ -33,37 +35,60 @@ index 5da6c0ac..06a7f53f 100644
  void handle_netbsd_client(char *hostname, char *clienttype, enum ostype_t os, 
  			  void *hinfo, char *sender, time_t timestamp, 
  			  char *clientdata)
-@@ -75,7 +91,32 @@ void handle_netbsd_client(char *hostname, char *clienttype, enum ostype_t os,
+@@ -31,6 +47,8 @@ void handle_netbsd_client(char *hostname, char *clienttype, enum ostype_t os,
+ 	char *ifstatstr;
+ 	char *portsstr;
+ 	char *vmstatstr;
++	char *vmstatsstr;
++	char *sysctlstr;
+ 
+ 	char *p;
+ 
+@@ -50,6 +68,8 @@ void handle_netbsd_client(char *hostname, char *clienttype, enum ostype_t os,
+ 	dfstr = getdata("df");
+ 	inodestr = getdata("inode");
+ 	meminfostr = getdata("meminfo");
++	vmstatsstr = getdata("vmstat-s");
++	sysctlstr = getdata("sysctl");
+ 	msgsstr = getdata("msgs");
+ 	netstatstr = getdata("netstat");
+ 	ifstatstr = getdata("ifstat");
+@@ -75,7 +95,37 @@ void handle_netbsd_client(char *hostname, char *clienttype, enum ostype_t os,
  	unix_ifstat_report(hostname, clienttype, os, hinfo, fromline, timestr, ifstatstr);
  	unix_vmstat_report(hostname, clienttype, os, hinfo, fromline, timestr, vmstatstr);
  
 -	if (meminfostr) {
-+	if (meminfostr && strstr(meminfostr, " bytes per page")) {
-+		/* #1066 prototype: the client sent native "vmstat -s" (and
-+		   "sysctl hw.physmem64"); the server computes what netbsd-meminfo
-+		   computes, with the same formulas, in MB. */
-+		long long pg = vmstat_s(meminfostr, "bytes per page");
-+		long long fr = vmstat_s(meminfostr, "pages free");
-+		long long fp = vmstat_s(meminfostr, "cached file pages");
-+		long long ep = vmstat_s(meminfostr, "cached executable pages");
-+		long long st = vmstat_s(meminfostr, "swap pages");
-+		long long su = vmstat_s(meminfostr, "swap pages in use");
++	int memdone = 0;
++	if (vmstatsstr) {
++		/* #1066 prototype: the client sends the native output of "vmstat -s"
++		   in [vmstat-s] and of "sysctl hw.physmem64" in [sysctl]; the server
++		   computes what netbsd-meminfo computes, with the same formulas, in
++		   MB. Preferred over [meminfo], which a client may still send for
++		   older servers during the transition. */
++		long long pg = vmstat_s(vmstatsstr, "bytes per page");
++		long long fr = vmstat_s(vmstatsstr, "pages free");
++		long long fp = vmstat_s(vmstatsstr, "cached file pages");
++		long long ep = vmstat_s(vmstatsstr, "cached executable pages");
++		long long st = vmstat_s(vmstatsstr, "swap pages");
++		long long su = vmstat_s(vmstatsstr, "swap pages in use");
 +		long long tot = -1, act = -1;
-+		char *pm = strstr(meminfostr, "hw.physmem64 = ");
++		char *pm = (sysctlstr ? strstr(sysctlstr, "hw.physmem64 = ") : NULL);
 +
 +		/* Total as the helper: physmem. Without it, the pages the kernel
 +		   manages, a few % less. */
 +		if (pm) tot = atoll(pm + 15) / (1024*1024);
-+		else if (vmstat_s(meminfostr, "pages managed") >= 0) tot = vmstat_s(meminfostr, "pages managed") * pg / (1024*1024);
++		else if (vmstat_s(vmstatsstr, "pages managed") >= 0) tot = vmstat_s(vmstatsstr, "pages managed") * pg / (1024*1024);
 +		if ((fp >= 0) && (ep >= 0)) act = tot - (fr + fp + ep) * pg / (1024*1024);
 +
 +		if ((pg > 0) && (fr >= 0) && (tot > 0) && (st >= 0) && (su >= 0)) {
 +			unix_memory_report(hostname, clienttype, os, hinfo, fromline, timestr,
 +				   tot, tot - fr * pg / (1024*1024), tot, act,
 +				   st * pg / (1024*1024), su * pg / (1024*1024));
++			memdone = 1;
 +		}
 +	}
-+	else if (meminfostr) {
++	/* [meminfo]: an older client, or [vmstat-s] that lacked a counter */
++	if (!memdone && meminfostr) {
  		unsigned long memphystotal, memphysfree, memphysused;
  		unsigned long memswaptotal, memswapfree, memswapused;
  		long memphysactual = -1;
