@@ -12,4 +12,4 @@ status host.memory yellow ... - Memory data incomplete
 
 A row over its threshold still makes the status red. Only when no row can be computed (`pages free` or `hw.physmem64` missing) is the status `Memory data unreadable`, naming what was not found. Both go to the log. The shared part is a second commit in #1099, so #1104 (OpenBSD), #1101 (FreeBSD) and #1102 (Solaris) say what they did not find too; each has its own test, which fails without the change.
 
-On #1096: thank you, and as you suggest, it can be closed in favour of this one. It is yours to close, unless you would rather I did.
+And thank you for closing #1096 in favour of this one: your formula is the one used here.
