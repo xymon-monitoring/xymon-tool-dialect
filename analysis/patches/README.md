@@ -15,6 +15,7 @@ One OS per pull request, from bonomani/xymon, each with its tests under
 | #1102 Solaris free memory from [vmstat]; vmstat 1 2 only without a sample | `xymon-solaris-memory-native.patch` | #1099 |
 | #1103 vmstat graphs read by heading (#546 (d)) | `xymon-vmstat-by-heading.patch` | main |
 | #1105 (draft, held for #1066 Q2) macOS vm_stat in [vm_stat], named after the tool | `xymon-darwin-vm-stat-section.patch` | main |
+| #1106 macOS memory: say which figure cannot be read | `pr-darwin-memory-missing.md` | #1099 |
 
 #1104, #1100, #1101 and #1102 declare `Depends-on: #1099`; each has two commits:
 the server reads the native output, then the client stops sending the old
