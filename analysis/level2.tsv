@@ -16,7 +16,7 @@ all	memory	(per OS below)	xymond_client.c	memphyspct = (memphystotal > 0) ? ((10
 all	memory graph	the memory status text	rrd/do_memory.c	static int get_mem_percent(char *l)	the number before each % of the finished status, parsed back	#40, 2.: graphs consume normalized keys
 all	procs	[ps]	xymond_client.c	p = strstr(psstr, cmdhdr);	the command text from where the command heading starts (PROC rules)	-
 all	ports	[ports]	xymond_client.c	add_port_count(localstr, remotestr, statestr);	every line split on blanks; local, remote, state by column number (PORT rules)	#40, 8.: skip headers and non-tcp rows, split host and port
-all	graphs [vmstat]	[vmstat]	xymond_client.c	"data %s.vmstat\n%s\n"	forwarded unread to xymond_rrd, which reads it by position	xymon-monitoring/xymon#1103: by heading
+all	graphs [vmstat]	[vmstat]	xymond_client.c	"data %s.vmstat\n%s\n"	only its last line is forwarded to xymond_rrd, which reads it by position	xymon-monitoring/xymon#1103: by heading
 linux	disk	[df]	client/linux.c	unix_disk_report(hostname, clienttype, os, hinfo, fromline, timestr, "Available", "Capacity|Use%", "Mounted", dfstr);	free "Available", capacity "Capacity" or "Use%" (BusyBox); wrapped rows rejoined (linux_df_unwrap)	-
 linux	inode	[inode]	client/linux.c	unix_inode_report(hostname, clienttype, os, hinfo, fromline, timestr, "IFree", "IUsed", "IUse%", "Mounted", inodestr);	GNU IFree/IUsed/IUse%; BusyBox Available/Used/Use%, told by an "Inodes" column	-
 linux	memory real, actual	[free]	client/linux.c	else if (strstr(freestr, "available\n")) {	new free: used+buff/cache, Actual = total - available; old free: Mem used, Actual from -/+ buffers/cache	-
