@@ -15,7 +15,9 @@ Following #994 for a df column the server does not find, and #1100 for NetBSD:
 
 Unchanged: the speculative and compressor lines stay optional (`vm_stat` before OS X 10.9); a client that sends no `[swapusage]`, as every client did before it existed, keeps its two rows and gets no note; a host whose output is read in full sees nothing new.
 
-This branch is built on #1099, which adds the two calls, so its diff shows #1099's commits until #1099 lands. It merges without conflict with #1097 and #1105, which also touch `xymond/client/darwin.c`.
+This branch is built on #1099, which adds the two calls, so its diff shows #1099's commits until #1099 lands. It merges without conflict with #1097, which also touches `xymond/client/darwin.c`.
+
+With #1105 (a draft, held for #1066's Q2), which renames the section `vm_stat`'s output arrives in, the merge is textually clean too, but the two need one more step together. The messages here name the section that output was read from, kept in `meminfosect` (`xymond/client/darwin.c:70`); on this branch it is always `meminfo`. The order is non-blocking: whichever lands second sets `meminfosect` to the section that answered, and adds a host that sends that section with a line missing to `tests/server/memory-darwin-rows.sh`. Until then a client sending the new section would be told about a `[meminfo]` it did not send.
 
 ### Pre-review
 
@@ -31,3 +33,5 @@ This branch is built on #1099, which adds the two calls, so its diff shows #1099
 **Not checked:** the branch's server running on a Mac (the real output was replayed on Linux); a malformed speculative or compressor line, which stays optional and counts as 0, as before; and whether a recent macOS ever prints `vm.swapusage` in `G` is not known.
 
 The tool used to prepare this pull request was set to add an attribution line; AGENTS.md forbids it, so there is none.
+
+
