@@ -90,7 +90,7 @@ by the client. Here every dropped row counts as a level-1 gap (◐) until it dec
 | AIX | memory | ◐ vmstat header dropped: read by position | server first: aix.c reads vmstat's last line with its columns found by header (today sscanf by position on the one line it gets); then client: send vmstat 1 2 whole |
 | AIX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
 | macOS | cpu [top] | ◐ awk keeps only top's second sample (the first has no CPU figures) | server first: show the last sample; then client: send both |
-| macOS | disk | ◐ client changes the rows (macos-latest: dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore…) | (A) |
+| macOS | disk | ◐ client changes the rows (macos-latest: dropped 12→1: / /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustSto…) | (A) |
 | macOS | graphs [ifstat] | ◐ egrep drops the lo and <Link rows | server first: do_ifstat.c skips lo and <Link rows; then client: send netstat -ibn whole |
 | macOS | ports | ◐ grep keeps tcp/udp rows; the nettop fallback is rebuilt by awk | server first: ignore non-tcp/udp rows, and parse nettop's own format in darwin.c; then client: send netstat -an whole, nettop as printed |
 | FreeBSD | disk | ◐ client changes the rows (freebsd: dropped 3→2: /dev) | (A) |
@@ -102,8 +102,8 @@ by the client. Here every dropped row counts as a level-1 gap (◐) until it dec
 | HP-UX | ports | ◐ grep drops the header and udp | server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole |
 | Linux | info [dpkg] | ❌ awk keeps three columns of dpkg -l | client only: send dpkg -l as printed (nothing on the server reads [dpkg]) |
 | Linux | info [osversion] | ◐ lsb_release output joined by xargs echo, then a fallback chain | client only: send the tools' output as printed (nothing on the server reads [osversion]) |
-| Linux (BusyBox) | disk | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/fir…) | (A) |
-| Linux (BusyBox) | inode | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/fir…) | (A) |
+| Linux (BusyBox) | disk | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
+| Linux (BusyBox) | inode | ◐ client changes the rows (alpine-3.18: dropped 15→9: / /etc/hostname /etc/hosts /etc/resolv.conf /proc/scsi /sys/f…) | (A) |
 | Linux (BusyBox) | procs | ❌ header rewritten by sed | client only: send ps as printed (linux.c already takes COMMAND when the header has no CMD) |
 | Linux (GNU) | disk | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |
 | Linux (GNU) | inode | ◐ client changes the rows (debian-12: dropped 5→4: /) | (A) |

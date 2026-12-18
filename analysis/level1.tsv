@@ -82,7 +82,7 @@ sunos	-	memory (non-global zone)	❌	prstat -Z -n 1,1 1 1	[memory] is a line bui
 sunos	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; xymon-monitoring/xymon#1102 reads free memory from it by heading	-
 sunos	-	graphs [ifstat]	◐	egrep -v 'wrsmd|mac' | sort	kstat rows filtered by egrep and sorted; in a non-global zone, filtered to the zone's NICs	server first: do_ifstat.c skips the interfaces it ignores; then client: send kstat as printed
 sunos	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
-sunos	-	graphs [iostatcpu]	✅	iostat -c 300 2	iostat output as is; nothing on the server reads it	decide: read it (it holds the I/O wait figure) or stop sending it (#40, 12.)
+sunos	-	graphs [iostatcpu]	✅	iostat -c 300 2	iostat output as is; nothing on the server reads it	decide: read it (it holds the I/O wait figure) or stop sending it (#40, 13.)
 sunos	-	graphs [iostatdisk]	✅	iostat -dxsrP 300 2	iostat output as is	-
 aix	-	procs	✅	ps -A -k -f -l -o pid	ps output as is	-
 aix	-	ports	◐	netstat -an | grep "^tcp"	grep drops the header and udp	server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole
