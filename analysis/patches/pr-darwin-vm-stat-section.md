@@ -1,4 +1,4 @@
-**Title:** macOS: send vm_stat in [vm_stat], named after the tool
+**Title:** (opened as draft #1105) macOS: send vm_stat in [vm_stat], named after the tool
 
 The macOS client sends `vm_stat`'s output in a section called `[meminfo]`. On FreeBSD, NetBSD and OpenBSD, `[meminfo]` is the output of xymon's own memory helpers, and the name reads like Linux's `/proc/meminfo`, so a clientlog does not say which tool a macOS `[meminfo]` came from.
 
