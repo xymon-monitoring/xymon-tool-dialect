@@ -42,6 +42,9 @@ design already has.
    its evidence in the client script, and turns `?` when that is gone); level 2
    comes from the parser checks and from the real server's verdicts, committed
    in `analysis/verdicts.md` by `tools/verdicts.sh`.
+   `analysis/level2.tsv` records, per OS and metric, what the server computes and
+   from which sections (xymon-tool-dialect #40); each row cites the server code copied
+   to `xymon-server/`, and the report lists the rows to re-read when that code changes.
 
 ## Key idea: one sample per build, not per run
 
@@ -62,6 +65,8 @@ is kept separately as the **coverage map**, not as the fixture key.
                                     today, work toward the target model, then the details
     analysis/verdicts.md            the real server's verdicts (tools/verdicts.sh)
     analysis/level1.tsv             level 1 for every section but disk/inode, each row citing its evidence
+    analysis/level2.tsv             what the server computes per OS and metric, each row citing the server code
+    xymon-server/                   the server handlers it cites, copied read-only by read-xymon.sh
     analysis/causes.tsv             cause and date of each defect, read in xymon's history
     XYMON_SHA                       the main commit analysed
 

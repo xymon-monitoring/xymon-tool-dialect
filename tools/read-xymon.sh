@@ -166,3 +166,12 @@ cp "$S"/xymonclient-*.sh "$ROOT/xymon-client/" 2>/dev/null || true
 # (a real install compiles them; clientlog.sh does the same)
 cp "$S"/*-meminfo.c "$ROOT/xymon-client/" 2>/dev/null || true
 echo "copied $(ls "$ROOT"/xymon-client/xymonclient-*.sh 2>/dev/null | wc -l) client scripts to xymon-client/"
+
+# the server half, cited by analysis/level2.tsv: the OS handlers, the shared
+# reports they call, and the graph readers that parse client sections again
+X="$work/xymon/xymond"
+mkdir -p "$ROOT/xymon-server/client" "$ROOT/xymon-server/rrd"
+cp "$X/xymond_client.c" "$ROOT/xymon-server/"
+for h in linux darwin freebsd netbsd openbsd solaris aix hpux; do cp "$X/client/$h.c" "$ROOT/xymon-server/client/"; done
+cp "$X/rrd/do_vmstat.c" "$X/rrd/do_memory.c" "$ROOT/xymon-server/rrd/"
+echo "copied the server handlers to xymon-server/"

@@ -37,7 +37,7 @@ jobs:
           test -n "$sha"
           sh tools/read-xymon.sh "$sha"
           git status --short
-          tar czf sync.tgz XYMON_SHA analysis/expected commands xymon-client
+          tar czf sync.tgz XYMON_SHA analysis/expected commands xymon-client xymon-server
       - uses: actions/upload-artifact@v4
         with: { name: sync, path: sync.tgz }
 
@@ -279,7 +279,7 @@ jobs:
       - name: push the result to ${{ github.ref_name }}
         if: ${{ !inputs.xymon_ref || inputs.xymon_ref == 'refs/heads/main' }}
         run: |
-          paths="XYMON_SHA analysis commands xymon-client samples coverage clientlog"
+          paths="XYMON_SHA analysis commands xymon-client xymon-server samples coverage clientlog"
           if [ -z "$(git status --porcelain $paths)" ]; then echo "nothing changed"; exit 0; fi
           git config user.name  "tool-dialect-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

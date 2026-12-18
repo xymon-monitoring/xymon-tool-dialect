@@ -175,6 +175,17 @@ if [ -f "$ROOT/analysis/level1.tsv" ]; then
 		esac
 	done
 fi
+# analysis/level2.tsv: what the server computes per OS and metric (#40), each row
+# citing a string of the server code copied to xymon-server/ by read-xymon.sh; a row
+# whose string is gone means the server changed and the row must be re-read.
+n_l2=0
+if [ -f "$ROOT/analysis/level2.tsv" ]; then
+	n_l2=$(grep -vc '^#' "$ROOT/analysis/level2.tsv" || true)
+	grep -v '^#' "$ROOT/analysis/level2.tsv" | while IFS="$TAB" read -r os metric reads file ev built change; do
+		grep -qF -- "$ev" "$ROOT/xymon-server/$file" 2>/dev/null ||
+			printf '| %s | %s | %s | `%s` |\n' "$os" "$metric" "$file" "$(printf '%s' "$ev" | sed 's/|/\\|/g')" >> "$tmp.stale2"
+	done
+fi
 vd="$ROOT/analysis/verdicts.md"
 if [ -f "$vd" ]; then
 	# both tables: "2" the server on the client's output, "2n" on the native copy
@@ -361,6 +372,16 @@ n_pre=$(grep -c '| \*\*FAIL\*\* |' "$report" || true); n_edge=$(grep '| \*\*FAIL
   echo "  read the native output (level 2 on native output)."
   echo "- **Not measured:** AIX and HP-UX (no lane; their samples are hand-made)."
   echo "- Parser pre-checks: $n_pre FAIL, $n_edge of them the hand-made edge samples (meant to fail)."
+  if [ -f "$tmp.stale2" ]; then
+	echo "- **Level 2 by hand (analysis/level2.tsv): $(wc -l < "$tmp.stale2" | tr -d ' ') of $n_l2 rows to re-read** -- the"
+	echo "  server code they cite is gone from xymon-server/:"
+	echo
+	echo "  | os | metric | file | evidence |"
+	echo "  |---|---|---|---|"
+	sed 's/^/  /' "$tmp.stale2"
+  else
+	echo "- Level 2 by hand (analysis/level2.tsv): all $n_l2 rows still match the server code in xymon-server/."
+  fi
   echo
   cat "$tmp.levels"; echo
   cat "$tmp.defects"; echo
