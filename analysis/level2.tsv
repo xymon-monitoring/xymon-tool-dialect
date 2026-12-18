@@ -10,12 +10,12 @@ all	cpu load	[uptime]	xymond_client.c	p = strstr(uptimestr, "load average: ");	t
 all	cpu uptime	[uptime]	xymond_client.c	daymark = strstr(uptimeresult, " day");	seconds, from uptime's "up N days, HH:MM" forms (UP rule)	-
 all	cpu users, processes	[who], [ps]	xymond_client.c	(whostr ? linecount(whostr) : usercount),	lines of who; lines of ps minus the header (status text, users.rrd, procs.rrd)	-
 all	cpu clock	[clock]	xymond_client.c	"epoch: %ld.%ld"	logfetch's epoch against the server's time (CLOCK rule)	-
-all	disk	[df]	xymond_client.c	levelstr = getcolumn(p, capacol); if (levelstr) levelpct = atol(levelstr);	% used from the capacity column; free from the free column, in the unit df printed (DISK rule; U has no unit of its own)	#40, 4.: free in bytes (fs.avail_bytes), U = KiB
+all	disk	[df]	xymond_client.c	levelstr = getcolumn(p, capacol); if (levelstr) levelpct = atol(levelstr);	% used from the capacity column; free from the free column, in the unit df printed (DISK rule; U has no unit of its own)	#40, A2.: free in bytes (fs.avail_bytes), U = KiB
 all	inode	[inode]	xymond_client.c	Normalise to the canonical inode layout	% used, used, free, by column name; reshaped to one layout for the graph (INODE rule)	-
 all	memory	(per OS below)	xymond_client.c	memphyspct = (memphystotal > 0) ? ((100 * memphysused) / memphystotal) : 0;	Real, Actual, Swap as used/total MB and % (PHYS, ACT, SWAP rules); Actual -1 = no row	-
 all	memory graph	the memory status text	rrd/do_memory.c	static int get_mem_percent(char *l)	the number before each % of the finished status, parsed back	#40, 2.: graphs consume normalized keys
 all	procs	[ps]	xymond_client.c	p = strstr(psstr, cmdhdr);	the command text from where the command heading starts (PROC rules)	-
-all	ports	[ports]	xymond_client.c	add_port_count(localstr, remotestr, statestr);	every line split on blanks; local, remote, state by column number (PORT rules)	#40, 8.: skip headers and non-tcp rows, split host and port
+all	ports	[ports]	xymond_client.c	add_port_count(localstr, remotestr, statestr);	every line split on blanks; local, remote, state by column number (PORT rules)	#40, A6.: skip headers and non-tcp rows, split host and port
 all	graphs [vmstat]	[vmstat]	xymond_client.c	"data %s.vmstat\n%s\n"	only its last line is forwarded to xymond_rrd, which reads it by position	xymon-monitoring/xymon#1103: by heading
 linux	disk	[df]	client/linux.c	unix_disk_report(hostname, clienttype, os, hinfo, fromline, timestr, "Available", "Capacity|Use%", "Mounted", dfstr);	free "Available", capacity "Capacity" or "Use%" (BusyBox); wrapped rows rejoined (linux_df_unwrap)	-
 linux	inode	[inode]	client/linux.c	unix_inode_report(hostname, clienttype, os, hinfo, fromline, timestr, "IFree", "IUsed", "IUse%", "Mounted", inodestr);	GNU IFree/IUsed/IUse%; BusyBox Available/Used/Use%, told by an "Inodes" column	-
@@ -23,7 +23,7 @@ linux	memory real, actual	[free]	client/linux.c	else if (strstr(freestr, "availa
 linux	memory swap	[free]	client/linux.c	p = strstr(freestr, "\nSwap:");	Swap: total, used / 1024	-
 linux	procs	[ps]	client/linux.c	unix_procs_report(hostname, clienttype, os, hinfo, fromline, timestr, "CMD",	heading CMD, COMMAND (BusyBox) when there is no CMD	-
 linux	ports	[ports]	client/linux.c	unix_ports_report(hostname, clienttype, os, hinfo, fromline, timestr, 3, 4, 5, portsstr);	columns 3, 4, 5	-
-linux	raid	[mdstat]	client/linux.c	if (mdstatstr) {	per md array, devices against active; recovering = yellow	#40, 1.: no rule (proposal RAID)
+linux	raid	[mdstat]	client/linux.c	if (mdstatstr) {	per md array, devices against active; recovering = yellow	#40, 3.: no rule (proposal RAID)
 linux	graphs [vmstat]	[vmstat]	rrd/do_vmstat.c	layout = vmstat_linux_layout; break;	column positions of procps vmstat (si/so, bi/bo, no syscalls)	xymon-monitoring/xymon#1103: by heading
 darwin	disk	[df]	client/darwin.c	unix_disk_report(hostname, clienttype, os, hinfo, fromline, timestr, "Avail|Available", "Capacity", "Mounted", dfstr);	free "Avail" (df -P -H, unit dropped) or "Available"	xymon-monitoring/xymon#1097: df -P -k
 darwin	inode	[inode]	client/darwin.c	unix_inode_report(hostname, clienttype, os, hinfo, fromline, timestr, "ifree", "iused", "%iused", "Mounted", inodestr);	ifree, iused, %iused	-
@@ -31,7 +31,7 @@ darwin	memory real, actual	[meminfo] (vm_stat)	client/darwin.c	memactused   = (p
 darwin	memory swap	[swapusage]	client/darwin.c	"total = %lf%c used = %lf%c"	vm.swapusage total/used, M values only	-
 darwin	procs	[ps]	client/darwin.c	unix_procs_report(hostname, clienttype, os, hinfo, fromline, timestr, "COMMAND", NULL, psstr);	heading COMMAND	-
 darwin	ports	[ports]	client/darwin.c	unix_ports_report(hostname, clienttype, os, hinfo, fromline, timestr, 3, 4, 5, portsstr);	columns 3, 4, 5	-
-darwin	graphs [vmstat]	-	client/darwin.c	/* No vmstat on Darwin */	none: no CPU, run-queue or paging graph	#40, 11.: CPU from top -l, paging from vm_stat counters
+darwin	graphs [vmstat]	-	client/darwin.c	/* No vmstat on Darwin */	none: no CPU, run-queue or paging graph	#40, A9.: CPU from top -l, paging from vm_stat counters
 freebsd	disk	[df]	client/freebsd.c	unix_disk_report(hostname, clienttype, os, hinfo, fromline, timestr, "Avail", "Capacity", "Mounted", dfstr);	free "Avail" (df -H, unit dropped)	xymon-monitoring/xymon#1098: df -k
 freebsd	inode	[inode]	client/freebsd.c	unix_inode_report(hostname, clienttype, os, hinfo, fromline, timestr, "ifree", "iused", "%iused", "Mounted", inodestr);	ifree, iused, %iused	-
 freebsd	memory real	[meminfo] (helper), [vmtotal]	client/freebsd.c	p = strstr(vmtotalstr, "\nFree Memory Pages:");	total = helper Total:; used = total - vmtotal Free Memory / 1024; no Actual	xymon-monitoring/xymon#1101: total from sysctl hw.physmem; helper becomes the old way
@@ -39,7 +39,7 @@ freebsd	memory swap	[swapinfo]	client/freebsd.c	sscanf(bol, "%*s %ld %ld %ld", &
 freebsd	procs	[ps]	client/freebsd.c	unix_procs_report(hostname, clienttype, os, hinfo, fromline, timestr, "COMMAND", NULL, psstr);	heading COMMAND	-
 freebsd	ports	[ports]	client/freebsd.c	unix_ports_report(hostname, clienttype, os, hinfo, fromline, timestr, 3, 4, 5, portsstr);	columns 3, 4, 5	-
 freebsd	graphs [vmstat]	[vmstat]	rrd/do_vmstat.c	layout = vmstat_freebsd_layout; break;	column positions; FreeBSD 15 prints bytes	xymon-monitoring/xymon#1103: by heading
-netbsd	disk	[df]	client/netbsd.c	unix_disk_report(hostname, clienttype, os, hinfo, fromline, timestr, "Available", "Capacity", "Mounted", dfstr);	free "Available" in 512-byte blocks (df -P)	#40, 4.: free in bytes
+netbsd	disk	[df]	client/netbsd.c	unix_disk_report(hostname, clienttype, os, hinfo, fromline, timestr, "Available", "Capacity", "Mounted", dfstr);	free "Available" in 512-byte blocks (df -P)	#40, A2.: free in bytes
 netbsd	inode	[inode]	client/netbsd.c	unix_inode_report(hostname, clienttype, os, hinfo, fromline, timestr, "ifree|iAvail", "iused", "%iused|%iCap", "Mounted", inodestr);	ifree or iAvail, iused, %iused or %iCap	-
 netbsd	memory real, swap	[meminfo] (helper)	client/netbsd.c	p = strstr(meminfostr, "Swaptotal:"); if (p) { memswaptotal = atol(p+10); found++; }	helper Total:, Free:, Swaptotal:, Swapused:; no Actual; [swapctl] not read	xymon-monitoring/xymon#1100: vmstat -s and sysctl hw.physmem64, with Actual; helper becomes the old way
 netbsd	procs	[ps]	client/netbsd.c	unix_procs_report(hostname, clienttype, os, hinfo, fromline, timestr, "COMMAND", NULL, psstr);	heading COMMAND	-
@@ -61,14 +61,14 @@ sunos	graphs [vmstat]	[vmstat]	rrd/do_vmstat.c	layout = vmstat_solaris_layout; b
 sunos	graphs [iostatdisk]	[iostatdisk]	client/solaris.c	"data %s.iostatdisk\n%s\n"	forwarded without its first line	-
 aix	disk	[df]	client/aix.c	unix_disk_report(hostname, clienttype, os, hinfo, fromline, timestr, "Free", "%Used", "Mounted", dfstr);	free "Free", capacity "%Used", KB	-
 aix	inode	[inode]	client/aix.c	unix_inode_report(hostname, clienttype, os, hinfo, fromline, timestr, "avail|ifree", "iused", "%iused", "Mounted", inodestr);	avail or ifree, iused, %iused	-
-aix	memory real, actual	[realmem], [freemem]	client/aix.c	sscanf(freememstr, "%*d %*d %ld", &memactused)	total = realmem / 1024; used = total - fre / 256; Actual = avm / 256 (4 KB pages)	#40, 6.: no new way yet
+aix	memory real, actual	[realmem], [freemem]	client/aix.c	sscanf(freememstr, "%*d %*d %ld", &memactused)	total = realmem / 1024; used = total - fre / 256; Actual = avm / 256 (4 KB pages)	#40, A4.: no new way yet
 aix	memory swap	[swap]	client/aix.c	sscanf(p, " %ldMB %ld%%", &memswaptotal, &memswappct)	lsps -s: total, total x % / 100	-
 aix	procs	[ps]	client/aix.c	unix_procs_report(hostname, clienttype, os, hinfo, fromline, timestr, "COMMAND", "CMD", psstr);	heading COMMAND, then CMD	-
 aix	ports	[ports]	client/aix.c	unix_ports_report(hostname, clienttype, os, hinfo, fromline, timestr, 3, 4, 5, portsstr);	columns 3, 4, 5	-
 aix	graphs [vmstat]	[vmstat]	rrd/do_vmstat.c	vmstat_aix_layout : vmstat_aix_power5_layout	column positions; two layouts, chosen by the existing RRD's dataset count	xymon-monitoring/xymon#1103 reads by heading on the other OSes only
 hp-ux	disk	[df]	client/hpux.c	unix_disk_report(hostname, clienttype, os, hinfo, fromline, timestr, "Available", "Capacity", "Mounted", dfstr);	free "Available", KB	-
 hp-ux	inode	[inode]	client/hpux.c	unix_inode_report(hostname, clienttype, os, hinfo, fromline, timestr, "ifree", "iused", "%iused|iused%|%iuse", "Mounted", inodestr);	ifree, iused, %iused or iused% or %iuse	-
-hp-ux	memory real	[memory]	client/hpux.c	p = strstr(memorystr, "Total:"); if (p) { memphystotal = atol(p+6); found++; }	Total:, Free: computed by the client from swapinfo; no Actual	#40, 6.: no new way yet
+hp-ux	memory real	[memory]	client/hpux.c	p = strstr(memorystr, "Total:"); if (p) { memphystotal = atol(p+6); found++; }	Total:, Free: computed by the client from swapinfo; no Actual	#40, A4.: no new way yet
 hp-ux	memory swap	[swapinfo]	client/hpux.c	"\ntotal %lu %lu %lu"	the total line of swapinfo -tm	-
 hp-ux	procs	[ps]	client/hpux.c	unix_procs_report(hostname, clienttype, os, hinfo, fromline, timestr, "COMMAND", NULL, psstr);	heading COMMAND	-
 hp-ux	ports	[ports]	client/hpux.c	unix_ports_report(hostname, clienttype, os, hinfo, fromline, timestr, 3, 4, 5, portsstr);	columns 3, 4, 5	-

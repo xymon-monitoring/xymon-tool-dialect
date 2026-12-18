@@ -20,7 +20,7 @@ linux	-	cpu [who]	✅	echo "[who]"	who output as is (gives the cpu status its us
 linux	-	cpu [top]	✅	$TOP -b -n 1	top output as is	-
 linux	-	cpu [nproc]	✅	nproc --all	nproc output as is	-
 linux	-	raid [mdstat]	✅	cat /proc/mdstat	/proc/mdstat as is	-
-linux	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position (#40, 11.)	-
+linux	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position (#40, A9.)	-
 linux	-	graphs [ifstat]	✅	/sbin/ifconfig 2>/dev/null	ifconfig output as is	-
 linux	-	graphs [netstat]	✅	_nserr=$(netstat -s	netstat -s output as is (BusyBox has no -s: empty section)	-
 linux	-	info [osversion]	◐	xargs echo	lsb_release output joined by xargs echo, then a fallback chain	client only: send the tools' output as printed (nothing on the server reads [osversion])
@@ -44,7 +44,7 @@ freebsd	-	cpu [top]	✅	$TOP -n 20	top output as is	-
 freebsd	-	cpu [nproc]	✅	sysctl -n hw.ncpu	sysctl output as is	-
 freebsd	-	memory [swapinfo]	✅	swapinfo -k	swapinfo output as is	-
 freebsd	-	memory [vmtotal]	✅	sysctl vm.vmtotal	sysctl output as is	-
-freebsd	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position, wrong on FreeBSD 15 (#40, 11.)	-
+freebsd	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position, wrong on FreeBSD 15 (#40, A9.)	-
 freebsd	-	graphs [ifstat]	◐	netstat -ibnW | egrep "<Link|Name" | grep -v ^lo	egrep keeps only the header and <Link rows; grep drops lo	server first: do_ifstat.c skips what it does not read; then client: send netstat -ibnW whole
 freebsd	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
 netbsd	-	procs	✅	ps -ax -ww -o pid	ps output as is	-
@@ -55,7 +55,7 @@ netbsd	-	cpu [who]	✅	echo "[who]"	who output as is	-
 netbsd	-	cpu [top]	✅	$TOP -n 20	top output as is	-
 netbsd	-	cpu [nproc]	✅	sysctl -n hw.ncpu	sysctl output as is	-
 netbsd	-	memory [swapctl]	✅	/sbin/swapctl -s	swapctl output as is; never read by the server (#39, note 21)	-
-netbsd	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position, shifted on NetBSD (#40, 11.)	-
+netbsd	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position, shifted on NetBSD (#40, A9.)	-
 netbsd	-	graphs [ifstat]	◐	netstat -i -b -n | egrep -v "^lo|<Link"	egrep drops the lo and <Link rows	server first: do_ifstat.c skips lo and <Link rows; then client: send netstat -i -b -n whole
 netbsd	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
 openbsd	-	procs	✅	ps -ax -ww -o pid	ps output as is	-
@@ -66,7 +66,7 @@ openbsd	-	cpu [who]	✅	echo "[who]"	who output as is	-
 openbsd	-	cpu [top]	✅	$TOP -n 20	top output as is	-
 openbsd	-	cpu [nproc]	✅	sysctl -n hw.ncpu	sysctl output as is	-
 openbsd	-	memory [swapctl]	✅	/sbin/swapctl -s	swapctl output as is; never read by the server (#39, note 21)	-
-openbsd	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position, shifted and with units on OpenBSD (#40, 11.)	-
+openbsd	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position, shifted and with units on OpenBSD (#40, A9.)	-
 openbsd	-	graphs [ifstat]	◐	netstat -i -b -n | egrep -v "^lo|<Link"	egrep drops the lo and <Link rows	server first: do_ifstat.c skips lo and <Link rows; then client: send netstat -i -b -n whole
 openbsd	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
 sunos	-	procs	◐	vsz,args | sort	global zone: rows sorted	client: drop the sort, which reorders the header line with the rows
@@ -82,7 +82,7 @@ sunos	-	memory (non-global zone)	❌	prstat -Z -n 1,1 1 1	[memory] is a line bui
 sunos	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; xymon-monitoring/xymon#1102 reads free memory from it by heading	-
 sunos	-	graphs [ifstat]	◐	egrep -v 'wrsmd|mac' | sort	kstat rows filtered by egrep and sorted; in a non-global zone, filtered to the zone's NICs	server first: do_ifstat.c skips the interfaces it ignores; then client: send kstat as printed
 sunos	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
-sunos	-	graphs [iostatcpu]	✅	iostat -c 300 2	iostat output as is; nothing on the server reads it	decide: read it (it holds the I/O wait figure) or stop sending it (#40, 13.)
+sunos	-	graphs [iostatcpu]	✅	iostat -c 300 2	iostat output as is; nothing on the server reads it	decide: read it (it holds the I/O wait figure) or stop sending it (#40, 5.)
 sunos	-	graphs [iostatdisk]	✅	iostat -dxsrP 300 2	iostat output as is	-
 aix	-	procs	✅	ps -A -k -f -l -o pid	ps output as is	-
 aix	-	ports	◐	netstat -an | grep "^tcp"	grep drops the header and udp	server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole
