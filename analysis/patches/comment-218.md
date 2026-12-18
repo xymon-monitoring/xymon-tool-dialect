@@ -1,6 +1,6 @@
 ## Proposal: name a metric without its test (amends decision 1)
 
-Decision 1 makes the test part of a metric's identity: (test, instance, name, phase), written `disk./usr.pct`, `cpu.load`, as the `THRESHOLD` pull requests on my fork implement it (bonomani/xymon#85 to #97, not merged). I propose to take the test out of the identity, before those names are merged.
+Decision 1 makes the test part of a metric's identity: (test, instance, name, phase), written `disk./usr.pct`, `cpu.load`, as the `THRESHOLD` pull requests on my fork implement it (bonomani/xymon#85 to bonomani/xymon#97, not merged). I propose to take the test out of the identity, before those names are merged.
 
 **Why.** The test is where Xymon acts today (colour, acknowledgement, disable, alert, history), but it is a historical grouping, not a property of what is measured:
 
