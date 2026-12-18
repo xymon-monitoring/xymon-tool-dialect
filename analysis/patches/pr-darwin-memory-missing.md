@@ -11,6 +11,8 @@ Following #994 for a df column the server does not find, and #1100 for NetBSD:
 - with a `[swapusage]` that cannot be read, the two memory rows are shown and judged as always, there is no Swap/Page row, and the status is at least yellow with a line saying why (`unix_memory_report_noted()`, from #1099);
 - both are logged.
 
+**Second commit:** `vm_stat`'s counts and page size are read strictly, with the readers of #1099 (`line_number()`, `line_ends()`): the line that starts with the label, a whole number, `vm_stat`'s full stop and nothing else. Before, `atol()` read `Pages active: 12800x.` as 12800 and `x.` as 0, and the rows were computed from them, green. Such a count is now named as unreadable by the first commit.
+
 Unchanged: the speculative and compressor lines stay optional (`vm_stat` before OS X 10.9); a client that sends no `[swapusage]`, as every client did before it existed, keeps its two rows and gets no note; a host whose output is read in full sees nothing new.
 
 This branch is built on #1099, which adds the two calls, so its diff shows #1099's commits until #1099 lands. It merges without conflict with #1097 and #1105, which also touch `xymond/client/darwin.c`.
@@ -22,8 +24,10 @@ This branch is built on #1099, which adds the two calls, so its diff shows #1099
 | a `vm_stat` without `Pages active:` | `tests/server/memory-darwin-rows.sh` (two new hosts) | yellow `Memory data unreadable`, the line named, and logged; on the code before this change: no memory status (the test fails there) |
 | a `[swapusage]` in `G` | same test | Real/Physical and Actual/Virtual shown, no Swap/Page row, the reason given |
 | the existing cases (current `vm_stat` with `[swapusage]`; an old `vm_stat` without speculative and compressor lines, no `[swapusage]`) | same test | unchanged: three rows, and two rows with no note |
+| a count or a page size that is not a whole number (`12800x.`, `16384x bytes`) | same test (two more hosts) | the line named as unreadable, no rows; on the first commit alone, `12800x.` gave a green status (the test fails there) |
+| the real `vm_stat` of the tool-dialect macOS lane, through this branch | fed to `xymond_client --local` | the same figures as before (7042M, 4006M of 7151M); with `Pages active` set to `x.` or `191395x.`, unreadable and named |
 | the area tests | `tests/testsuite 'analysis/*'`, the macOS client tests, `test-suite-lint.sh`, `build/releasenotes.sh --check` | pass |
 
-**Not checked:** on a real Mac; the inputs are written from the `vm_stat` and `vm.swapusage` formats, and whether a recent macOS ever prints `vm.swapusage` in `G` is not known.
+**Not checked:** the branch's server running on a Mac (the real output was replayed on Linux); a malformed speculative or compressor line, which stays optional and counts as 0, as before; and whether a recent macOS ever prints `vm.swapusage` in `G` is not known.
 
 The tool used to prepare this pull request was set to add an attribution line; AGENTS.md forbids it, so there is none.
