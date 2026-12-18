@@ -159,7 +159,7 @@ done
 #   1 native tool: the client sends a standard tool's output as is
 #   2 server normalizes: the server turns it into the metrics it needs
 # Level 1 is measured for disk/inode (stage 1 vs 2 above) and read from
-# analysis/level1.tsv for procs/ports/memory, each row checked against its
+# analysis/level1.tsv for every other section, each row checked against its
 # evidence in the client script. Level 2 is the stage-2 parser check for
 # procs/ports and the real server's verdict (analysis/verdicts.md, written by
 # tools/verdicts.sh) for disk/inode/memory.
@@ -243,7 +243,7 @@ fi
 # ---- WHAT XYMON MAIN SHOULD CHANGE, per level: every gap of the matrix with
 # what the client or server does now and what it should do. Generated from the
 # same facts, so it follows xymon as the clientlogs and level1.tsv do. ----
-osname() { case $1 in linux/gnu) echo "Linux (GNU)";; linux/busybox) echo "Linux (BusyBox)";;
+osname() { case $1 in linux) echo Linux;; linux/gnu) echo "Linux (GNU)";; linux/busybox) echo "Linux (BusyBox)";;
 	darwin) echo macOS;; freebsd) echo FreeBSD;; netbsd) echo NetBSD;; openbsd) echo OpenBSD;;
 	sunos) echo Solaris;; aix) echo AIX;; hp-ux) echo HP-UX;; *) echo "$1";; esac; }
 DFCHANGE="server first: filter by filesystem type, joining [df]/[inode] with [mount] (DISK/INODE rules match mount paths only, and df -P has no type); then client: send every df row (keep df -l, which avoids hanging on remote mounts)"

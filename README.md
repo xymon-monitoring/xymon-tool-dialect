@@ -38,7 +38,7 @@ design already has.
    It ends with a **levels** matrix, per OS and metric (disk, inode, procs,
    ports, memory): level 1, does the client send a native tool's output as is;
    level 2, does the server get its metrics from it. Level 1 is measured for
-   disk/inode and read from `analysis/level1.tsv` for the rest (each row cites
+   disk/inode and read from `analysis/level1.tsv` for every other section (each row cites
    its evidence in the client script, and turns `?` when that is gone); level 2
    comes from the parser checks and from the real server's verdicts, committed
    in `analysis/verdicts.md` by `tools/verdicts.sh`.
@@ -61,7 +61,7 @@ is kept separately as the **coverage map**, not as the fixture key.
     analysis/report.md              the cross-check result: summary, levels matrix, defects
                                     today, work toward the target model, then the details
     analysis/verdicts.md            the real server's verdicts (tools/verdicts.sh)
-    analysis/level1.tsv             level 1 for procs/ports/memory, each row citing its evidence
+    analysis/level1.tsv             level 1 for every section but disk/inode, each row citing its evidence
     analysis/causes.tsv             cause and date of each defect, read in xymon's history
     XYMON_SHA                       the main commit analysed
 

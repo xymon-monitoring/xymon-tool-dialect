@@ -1,8 +1,13 @@
-# Level 1 for the sections compared by hand (disk/inode are measured: clientcmp.sh).
+# Level 1 for every section #39 lists (xymon-tool-dialect issue), except disk/inode, which are
+# measured (clientcmp.sh), and the information-only sections sent as printed (date, uname,
+# mount, ifconfig, route, pkg).
 # Does the client send a native tool's output as is? ✅ yes · ◐ native, trimmed
 # (rows/header dropped, sorted) · ❌ computed or rewritten on the client.
+# metric: procs, ports, memory are the levels-matrix columns; the other rows are
+# "<test> [<section>]", tests named as in #40 (cpu, memory, raid, graphs, info).
 # evidence: a literal string of xymon-client/xymonclient-<os>.sh. crosscheck.sh marks
 # the row "?" when it is gone, i.e. the client changed and the row must be re-read.
+# Rows describe xymon main (XYMON_SHA); an open PR is named in "change", not applied.
 # os	variant	metric	level	evidence	reason	change (what xymon main should do; - when already native)
 linux	gnu	procs	✅	ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd	ps output as is	-
 linux	busybox	procs	❌	ps ww | sed -e '1s/COMMAND/CMD/'	header rewritten by sed	client only: send ps as printed (linux.c already takes COMMAND when the header has no CMD)
@@ -10,24 +15,93 @@ linux	gnu	ports	✅	netstat -antuW	netstat output as is	-
 linux	busybox	ports	✅	netstat -antuW	netstat output as is	-
 linux	gnu	memory	✅	echo "[free]"	free output as is	-
 linux	busybox	memory	✅	echo "[free]"	free output as is	-
+linux	-	cpu [uptime]	✅	echo "[uptime]"	uptime output as is	-
+linux	-	cpu [who]	✅	echo "[who]"	who output as is (gives the cpu status its user count)	-
+linux	-	cpu [top]	✅	$TOP -b -n 1	top output as is	-
+linux	-	cpu [nproc]	✅	nproc --all	nproc output as is	-
+linux	-	raid [mdstat]	✅	cat /proc/mdstat	/proc/mdstat as is	-
+linux	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position (#40, 11.)	-
+linux	-	graphs [ifstat]	✅	/sbin/ifconfig 2>/dev/null	ifconfig output as is	-
+linux	-	graphs [netstat]	✅	_nserr=$(netstat -s	netstat -s output as is (BusyBox has no -s: empty section)	-
+linux	-	info [osversion]	◐	xargs echo	lsb_release output joined by xargs echo, then a fallback chain	client only: send the tools' output as printed (nothing on the server reads [osversion])
+linux	-	info [dpkg]	❌	COLUMNS=200 dpkg -l | awk	awk keeps three columns of dpkg -l	client only: send dpkg -l as printed (nothing on the server reads [dpkg])
 darwin	-	procs	✅	ps -ax -ww -o pid,ppid,user,start,state,pri,pcpu,time,pmem,rss,vsz,command	ps output as is	-
 darwin	-	ports	◐	netstat -an | grep -e "^tcp" -e "^udp"	grep keeps tcp/udp rows; the nettop fallback is rebuilt by awk	server first: ignore non-tcp/udp rows, and parse nettop's own format in darwin.c; then client: send netstat -an whole, nettop as printed
 darwin	-	memory	✅	vm_stat	vm_stat and sysctl vm.swapusage as is	-
+darwin	-	cpu [uptime]	✅	echo "[uptime]"	uptime output as is	-
+darwin	-	cpu [who]	✅	echo "[who]"	who output as is	-
+darwin	-	cpu [top]	◐	toprun == 2	awk keeps only top's second sample (the first has no CPU figures)	server first: show the last sample; then client: send both
+darwin	-	cpu [nproc]	✅	sysctl -n hw.ncpu	sysctl output as is	-
+darwin	-	memory [swapusage]	✅	sysctl vm.swapusage	sysctl output as is	-
+darwin	-	graphs [ifstat]	◐	netstat -ibn | egrep -v "^lo|<Link"	egrep drops the lo and <Link rows	server first: do_ifstat.c skips lo and <Link rows; then client: send netstat -ibn whole
+darwin	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
 freebsd	-	procs	✅	ps -axd -ww -o pid	ps output as is	-
 freebsd	-	ports	◐	(netstat -Wna -f inet; netstat -Wna -f inet6) | grep "^tcp"	grep drops the header and udp	server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole
 freebsd	-	memory	❌	$XYMONHOME/bin/freebsd-meminfo	xymon helper computes Total/Free	server first: freebsd.c computes total/free from sysctl hw.physmem hw.pagesize vm.stats.vm (today it reads the helper's Total:/Free:); then client: send that sysctl output, drop the helper
+freebsd	-	cpu [uptime]	✅	echo "[uptime]"	uptime output as is	-
+freebsd	-	cpu [who]	✅	echo "[who]"	who output as is	-
+freebsd	-	cpu [top]	✅	$TOP -n 20	top output as is	-
+freebsd	-	cpu [nproc]	✅	sysctl -n hw.ncpu	sysctl output as is	-
+freebsd	-	memory [swapinfo]	✅	swapinfo -k	swapinfo output as is	-
+freebsd	-	memory [vmtotal]	✅	sysctl vm.vmtotal	sysctl output as is	-
+freebsd	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position, wrong on FreeBSD 15 (#40, 11.)	-
+freebsd	-	graphs [ifstat]	◐	netstat -ibnW | egrep "<Link|Name" | grep -v ^lo	egrep keeps only the header and <Link rows; grep drops lo	server first: do_ifstat.c skips what it does not read; then client: send netstat -ibnW whole
+freebsd	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
 netbsd	-	procs	✅	ps -ax -ww -o pid	ps output as is	-
 netbsd	-	ports	◐	(netstat -na -f inet; netstat -na -f inet6) | grep "^tcp"	grep drops the header and udp	server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole
 netbsd	-	memory	❌	$XYMONHOME/bin/netbsd-meminfo	xymon helper computes Total/Free	server first: netbsd.c computes total/free from vmstat -s (today it reads the helper's output); then client: send vmstat -s, drop the helper
+netbsd	-	cpu [uptime]	✅	echo "[uptime]"	uptime output as is	-
+netbsd	-	cpu [who]	✅	echo "[who]"	who output as is	-
+netbsd	-	cpu [top]	✅	$TOP -n 20	top output as is	-
+netbsd	-	cpu [nproc]	✅	sysctl -n hw.ncpu	sysctl output as is	-
+netbsd	-	memory [swapctl]	✅	/sbin/swapctl -s	swapctl output as is; never read by the server (#39, note 21)	-
+netbsd	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position, shifted on NetBSD (#40, 11.)	-
+netbsd	-	graphs [ifstat]	◐	netstat -i -b -n | egrep -v "^lo|<Link"	egrep drops the lo and <Link rows	server first: do_ifstat.c skips lo and <Link rows; then client: send netstat -i -b -n whole
+netbsd	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
 openbsd	-	procs	✅	ps -ax -ww -o pid	ps output as is	-
 openbsd	-	ports	◐	(netstat -na -f inet; netstat -na -f inet6) | grep "^tcp"	grep drops the header and udp	server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole
 openbsd	-	memory	❌	$XYMONHOME/bin/openbsd-meminfo	xymon helper computes Total/Free	server first: openbsd.c computes total/free from vmstat -s (today it reads the helper's output); then client: send vmstat -s, drop the helper
+openbsd	-	cpu [uptime]	✅	echo "[uptime]"	uptime output as is	-
+openbsd	-	cpu [who]	✅	echo "[who]"	who output as is	-
+openbsd	-	cpu [top]	✅	$TOP -n 20	top output as is	-
+openbsd	-	cpu [nproc]	✅	sysctl -n hw.ncpu	sysctl output as is	-
+openbsd	-	memory [swapctl]	✅	/sbin/swapctl -s	swapctl output as is; never read by the server (#39, note 21)	-
+openbsd	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position, shifted and with units on OpenBSD (#40, 11.)	-
+openbsd	-	graphs [ifstat]	◐	netstat -i -b -n | egrep -v "^lo|<Link"	egrep drops the lo and <Link rows	server first: do_ifstat.c skips lo and <Link rows; then client: send netstat -i -b -n whole
+openbsd	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
 sunos	-	procs	◐	vsz,args | sort	global zone: rows sorted	client: drop the sort, which reorders the header line with the rows
 sunos	-	ports	◐	netstat -na -f inet -P tcp | tail +3	tail drops the header	server first: unix_ports_report reads every line by position, so it must ignore netstat's header lines; then client: drop the tail
 sunos	-	memory	◐	vmstat 1 2 | tail -1	vmstat header dropped: read by position	server first: solaris.c reads vmstat's last line with its columns found by header (today sscanf by position on the one line it gets); then client: send vmstat 1 2 whole
+sunos	-	cpu [uptime]	✅	echo "[uptime]"	uptime output as is	-
+sunos	-	cpu [who]	✅	echo "[who]"	who output as is	-
+sunos	-	cpu [top]	✅	prstat -can 20 1 1	top, or prstat when there is no top, as is (which one ran is not said: #39, 4.)	-
+sunos	-	memory [prtconf]	✅	/usr/sbin/prtconf 2>&1	prtconf output as is (gives the memory total)	-
+sunos	-	memory [swap]	✅	/usr/sbin/swap -s	swap -s output as is	-
+sunos	-	memory [swaplist]	✅	/usr/sbin/swap -l 2>/dev/null	swap -l output as is (global zone only)	-
+sunos	-	memory (non-global zone)	❌	prstat -Z -n 1,1 1 1	[memory] is a line built from vmstat, prtconf, swap -s and prstat -Z	no new way yet: the server would compute the zone's figures from those tools' output
+sunos	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; xymon-monitoring/xymon#1102 reads free memory from it by heading	-
+sunos	-	graphs [ifstat]	◐	egrep -v 'wrsmd|mac' | sort	kstat rows filtered by egrep and sorted; in a non-global zone, filtered to the zone's NICs	server first: do_ifstat.c skips the interfaces it ignores; then client: send kstat as printed
+sunos	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
+sunos	-	graphs [iostatcpu]	✅	iostat -c 300 2	iostat output as is; nothing on the server reads it	decide: read it (it holds the I/O wait figure) or stop sending it (#40, 12.)
+sunos	-	graphs [iostatdisk]	✅	iostat -dxsrP 300 2	iostat output as is	-
 aix	-	procs	✅	ps -A -k -f -l -o pid	ps output as is	-
 aix	-	ports	◐	netstat -an | grep "^tcp"	grep drops the header and udp	server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole
 aix	-	memory	◐	vmstat 1 2 | tail -1	vmstat header dropped: read by position	server first: aix.c reads vmstat's last line with its columns found by header (today sscanf by position on the one line it gets); then client: send vmstat 1 2 whole
+aix	-	cpu [uptime]	✅	echo "[uptime]"	uptime output as is	-
+aix	-	cpu [who]	✅	echo "[who]"	who output as is	-
+aix	-	cpu [top]	✅	$TOP -b 20	top output as is	-
+aix	-	memory [realmem]	✅	lsattr -El sys0 -a realmem	lsattr output as is (gives the memory total)	-
+aix	-	memory [swap]	✅	lsps -s	lsps output as is	-
+aix	-	graphs [vmstat]	✅	vmstat 300 1	sent whole; 300 1 where the others run 300 2, probably a bug (unverified)	check on a real AIX
+aix	-	graphs [ifstat]	✅	netstat -v	netstat -v output as is	-
+aix	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
 hp-ux	-	procs	✅	UNIX95=1 ps -Ax -o pid	ps output as is	-
 hp-ux	-	ports	◐	netstat -an | grep "^tcp"	grep drops the header and udp	server first: unix_ports_report reads every line by position, so it must ignore header and non-tcp rows; then client: send netstat whole
 hp-ux	-	memory	❌	/usr/bin/bc	Total/Free computed by awk and bc	server first: hpux.c computes total/free from swapinfo (today it reads Total:/Free: made by awk and bc); then client: send swapinfo as printed
+hp-ux	-	cpu [uptime]	✅	echo "[uptime]"	uptime output as is	-
+hp-ux	-	cpu [who]	✅	echo "[who]"	who output as is	-
+hp-ux	-	cpu [top]	✅	$TOP -d 1 -f	top output, written to a file and sent as is	-
+hp-ux	-	memory [swapinfo]	✅	/usr/sbin/swapinfo -tm	swapinfo output as is	-
+hp-ux	-	graphs [vmstat]	✅	vmstat 300 2	sent whole; the server reads its columns by position	-
+hp-ux	-	graphs [ifstat]	✅	/usr/sbin/lanscan -p	lanadmin output per interface, as is	-
+hp-ux	-	graphs [netstat]	✅	echo "[netstat]"	netstat -s output as is	-
