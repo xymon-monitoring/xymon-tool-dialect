@@ -1,16 +1,16 @@
 [date]
-Thu Dec 17 15:44:16 UTC 2026
+Fri Dec 18 14:54:34 UTC 2026
 [uname]
 OpenBSD openbsd.my.domain 8.0 GENERIC.MP#2 amd64
 [uptime]
- 3:44PM  15 secs, 0 users, load averages: 0.65, 0.15, 0.05
+ 2:54PM  16 secs, 0 users, load averages: 0.90, 0.20, 0.07
 [who]
 [df]
 Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
 /dev/sd0a     1009422    109392    849560    12%    /
-/dev/sd0k   118581414      3102 112649242     1%    /home
+/dev/sd0k   118581414      3486 112648858     1%    /home
 /dev/sd0d     4057454        26   3854556     1%    /tmp
-/dev/sd0f    20347950   1918592  17411962    10%    /usr
+/dev/sd0f    20347950   1918620  17411934    10%    /usr
 /dev/sd0g     1009422    276712    682240    29%    /usr/X11R6
 /dev/sd0h    20307214    192554  19099300     1%    /usr/local
 /dev/sd0j    10153566         2   9645886     1%    /usr/obj
@@ -19,9 +19,9 @@ Filesystem  1K-blocks      Used     Avail Capacity  Mounted on
 [inode]
 Filesystem  512-blocks      Used     Avail Capacity  iused    ifree %iused  Mounted on
 /dev/sd0a      2018844    218784   1699120    12%     1875   153643    2%   /
-/dev/sd0k    237162828      6204 225298484     1%      995 15317723    1%   /home
-/dev/sd0d      8114908        52   7709112     1%       12   544306    1%   /tmp
-/dev/sd0f     40695900   3837184  34823924    10%    19877  2623961    1%   /usr
+/dev/sd0k    237162828      6972 225297716     1%     1041 15317677    1%   /home
+/dev/sd0d      8114908        52   7709112     1%       11   544307    1%   /tmp
+/dev/sd0f     40695900   3837240  34823868    10%    19877  2623961    1%   /usr
 /dev/sd0g      2018844    553424   1364480    29%     5587   149931    4%   /usr/X11R6
 /dev/sd0h     40614428    385108  38198600     1%     4365  2639473    1%   /usr/local
 /dev/sd0j     20307132         4  19291772     1%        1  1321917    1%   /usr/obj
@@ -39,7 +39,7 @@ Filesystem  512-blocks      Used     Avail Capacity  iused    ifree %iused  Moun
 /dev/sd0e on /var type ffs (local, nodev, nosuid)
 [meminfo]
 Total:2031
-Free:3884
+Free:3720
 Swaptotal:6383
 Swapused:0
 [swapctl]
@@ -70,7 +70,7 @@ Routing tables
 
 Internet:
 Destination        Gateway            Flags   Refs      Use   Mtu  Prio Iface
-default            192.168.122.2      UGS        7       14     -     8 vio0 
+default            192.168.122.2      UGS        5       14     -     8 vio0 
 224/4              127.0.0.1          URS        0        0 32768     8 lo0  
 127/8              127.0.0.1          UGRS       0        0 32768     8 lo0  
 127.0.0.1          127.0.0.1          UHhl       1        2 32768     1 lo0  
@@ -98,7 +98,7 @@ ff02::/16                                   ::1                                 
 ff02::%lo0/32                               fe80::1%lo0                             Um         0        1 32768     4 lo0  
 [netstat]
 ip:
-	1587 total packets received
+	1842 total packets received
 	0 bad header checksums
 	0 with size smaller than minimum
 	0 with data size < data length
@@ -111,12 +111,12 @@ ip:
 	0 malformed fragments dropped
 	0 fragments dropped after timeout
 	0 packets reassembled ok
-	1586 packets for this host
+	1842 packets for this host
 	0 packets for unknown/unsupported protocol
 	0 packets forwarded
-	1 packet not forwardable
+	0 packets not forwardable
 	0 redirects sent
-	953 packets sent from this host
+	1099 packets sent from this host
 	0 packets sent with fabricated ip header
 	0 output packets dropped due to no bufs, etc.
 	0 output packets discarded due to no route
@@ -127,11 +127,11 @@ ip:
 	0 packets with ip length > max ip packet size
 	0 tunneling packets that can't find gif
 	0 datagrams with bad address in header
-	1587 input datagrams software-checksummed
-	962 output datagrams software-checksummed
+	1842 input datagrams software-checksummed
+	1108 output datagrams software-checksummed
 	0 multicast packets which we don't join
-	1012 route cache hit
-	32 route cache miss
+	1155 route cache hit
+	31 route cache miss
 	0 packets received on wrong interface
 	0 input packets dropped due to no bufs, etc.
 icmp:
@@ -166,30 +166,30 @@ ipencap:
 	0 protocol family mismatches
 	0 attempts to use tunnel with unspecified endpoint(s)
 tcp:
-	938 packets sent
-		208 data packets (68979 bytes)
+	1084 packets sent
+		229 data packets (70499 bytes)
 		0 data packets (0 bytes) retransmitted
 		0 fast retransmitted packets
-		671 ack-only packets (710 delayed)
+		789 ack-only packets (835 delayed)
 		0 URG only packets
 		0 window probe packets
-		37 window update packets
-		22 control packets
-		948 packets software-checksummed
+		43 window update packets
+		23 control packets
+		1094 packets software-checksummed
 		1 output TSO large packet chopped in software
 		0 output TSO large packets to device
 		10 output TSO generated packets sent to network
 		0 bad TSO packets dropped
-	1572 packets received
-		214 acks (for 69001 bytes)
-		20 duplicate acks
+	1828 packets received
+		235 acks (for 70522 bytes)
+		17 duplicate acks
 		0 acks for unsent data
 		0 acks for old data
-		1351 packets (1816726 bytes) received in-sequence
-		4 completely duplicate packets (0 bytes)
+		1597 packets (2157039 bytes) received in-sequence
+		0 completely duplicate packets (0 bytes)
 		0 old duplicate packets
 		0 packets with some duplicate data (0 bytes duplicated)
-		2 out-of-order packets (0 bytes)
+		0 out-of-order packets (0 bytes)
 		0 packets (0 bytes) of data after window
 		0 window probes
 		0 window update packets
@@ -199,7 +199,7 @@ tcp:
 		0 discarded because packet too short
 		0 discarded for missing IPsec protection
 		0 discarded due to memory shortage
-		1572 packets software-checksummed
+		1828 packets software-checksummed
 		0 bad/missing md5 checksums
 		0 good md5 checksums
 		0 input LRO generated packets glued in software
@@ -209,18 +209,18 @@ tcp:
 	9 connection requests
 	9 connection accepts
 	18 connections established (including accepts)
-	16 connections closed (including 4 drops)
+	18 connections closed (including 3 drops)
 	0 connections drained
 	0 embryonic connections dropped
-	181 segments updated rtt (of 181 attempts)
+	203 segments updated rtt (of 203 attempts)
 	0 retransmit timeouts
 		0 connections dropped by rexmit timeout
 	0 persist timeouts
 	0 keepalive timeouts
 		0 keepalive probes sent
 		0 connections dropped by keepalive
-	54 correct ACK header predictions
-	1314 correct data packet header predictions
+	69 correct ACK header predictions
+	1553 correct data packet header predictions
 	20 PCB cache misses
 	2 dropped due to no socket
 	0 dropped as socket is closing
@@ -483,59 +483,56 @@ rip6:
 	0 datagrams output
 [ifstat]
 Name    Mtu   Network     Address               Ibytes     Obytes
-vio0    1500  192.168.122 192.168.122.10       1906881     122759
+vio0    1500  192.168.122 192.168.122.10       2261036     132163
 [ports]
-tcp          0      0  192.168.122.10.34669   142.251.150.119.443    TIME_WAIT
-tcp          0      0  192.168.122.10.5428    142.251.156.119.443    TIME_WAIT
-tcp          0      0  192.168.122.10.22      192.168.122.2.55632    ESTABLISHED
+tcp          0      0  192.168.122.10.22      192.168.122.2.33930    ESTABLISHED
 tcp          0      0  *.22                   *.*                    LISTEN
 tcp          0      0  127.0.0.1.25           *.*                    LISTEN
+tcp6         0      0  fe80::1%lo0.25         *.*                    LISTEN
 tcp6         0      0  ::1.25                 *.*                    LISTEN
 tcp6         0      0  *.22                   *.*                    LISTEN
-tcp6         0      0  fe80::1%lo0.25         *.*                    LISTEN
 [ps]
   PID  PPID USER     STARTED  STAT   PRI %CPU      TIME %MEM   RSS   VSZ COMMAND
-    1     0 root      3:44PM  S       10  0.0   0:00.00  0.0   440   948 /sbin/init
-10869     1 root      3:44PM  Sp       2  0.0   0:00.01  0.0  1160  1076 /sbin/slaacd
-11848 10869 _slaacd   3:44PM  Sp       2  0.0   0:00.01  0.0  1400  1072 slaacd: engine (slaacd)
-47037 10869 _slaacd   3:44PM  SpU      2  0.0   0:00.01  0.0  1492  1096 slaacd: frontend (slaacd)
-91853     1 root      3:44PM  SU       2  0.0   0:00.01  0.0  1348  1108 /sbin/dhcpleased
-83903 91853 _dhcp     3:44PM  Sp       2  0.0   0:00.01  0.0  1568  1108 dhcpleased: engine (dhcpleased)
- 1162 91853 _dhcp     3:44PM  SpU      2  0.0   0:00.01  0.0  1544  1120 dhcpleased: frontend (dhcpleased)
-55835     1 root      3:44PM  SpU      2  0.0   0:00.00  0.0   984   820 /sbin/resolvd
-39296     1 root      3:44PM  SpU      2  0.0   0:00.00  0.0  1232   784 syslogd-parent: [priv] (syslogd-parent)
-11640 39296 _syslogd  3:44PM  Spc      2  0.0   0:00.02  0.0  1616  1448 /usr/sbin/syslogd
-23238     1 root      3:44PM  SU       2  0.0   0:00.00  0.0  1312   984 pflogd: [priv] (pflogd)
-46171 23238 _pflogd   3:44PM  Spc      4  0.0   0:00.00  0.0  1372  1024 pflogd: [running] -s 160 -i pflog0 -f /var/log/pflog (pflogd)
-44204     1 _ntp      3:44PM  S<pc     2  0.0   0:00.01  0.0  2796  1176 ntpd: ntp engine (ntpd)
-48154 44204 _ntp      3:44PM  Sp       2  0.0   0:00.01  0.0  2748  1120 ntpd: dns engine (ntpd)
- 1844     1 root      3:44PM  S<pU     2  0.0   0:00.00  0.0  1044  1696 /usr/sbin/ntpd
-81728     1 root      3:44PM  S        2  0.0   0:00.03  0.0  2748  1324 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
-10070     1 root      3:44PM  Sp       2  0.0   0:00.01  0.0  1820  1816 /usr/sbin/smtpd
-93322 10070 _smtpd    3:44PM  Spc      2  0.0   0:00.01  0.0  3064  1560 smtpd: crypto (smtpd-ca)
-87202 10070 _smtpd    3:44PM  Spc      2  0.0   0:00.01  0.1  3140  1752 smtpd: control (smtpd-control)
-77958 10070 _smtpd    3:44PM  Sp       2  0.0   0:00.01  0.0  3112  1620 smtpd: lookup (smtpd-lka)
-70216 10070 _smtpd    3:44PM  Spc      2  0.0   0:00.02  0.1  4256  1988 smtpd: dispatcher (smtpd-dispatcher)
-62907 10070 _smtpq    3:44PM  Spc      2  0.0   0:00.02  0.1  3152  1756 smtpd: queue (smtpd-queue)
-53030 10070 _smtpd    3:44PM  Spc      2  0.0   0:00.02  0.0  3108  1560 smtpd: scheduler (smtpd-scheduler)
-30246     1 _sndiop   3:44PM  SpU      2  0.0   0:00.00  0.0   920   884 sndiod: helper (sndiod)
-27715     1 _sndio    3:44PM  S<pc     2  0.0   0:00.00  0.0   776   884 /usr/bin/sndiod
-96565     1 root      3:44PM  Sp       2  0.0   0:00.00  0.0  1236  1120 /usr/sbin/cron
-63658 16521 root      3:44PM  Sp      18  0.0   0:00.03  0.1  4992  4256 make newbsd
-48645 81728 root      3:44PM  S        2  0.1   0:00.04  0.1  4000  1728 sshd-session: root [postauth] (sshd-session)
-44255 48645 root      3:44PM  S        2  0.0   0:00.01  0.1  3644  2056 sshd-session: root@notty (sshd-session)
-25913 44255 root      3:44PM  Sp      18  0.0   0:00.00  0.0   748  1256 ksh -c sh
-99493 25913 root      3:44PM  Sp      18  0.0   0:00.00  0.0   804  1264 sh
-35791 99493 root      3:44PM  Sp      18  0.0   0:00.00  0.0   772  1256 sh -c tools/capture.sh; tools/clientlog.sh
-55512 63658 root      3:44PM  Sp      18  0.0   0:00.00  0.0   776  1252 /bin/sh -ec size newbsd ; umask 007;  echo mv newbsd newbsd.gdb; rm -f newbsd.gdb; mv newbsd newbsd.gdb;  echo ctfstrip -S -o newbsd newbsd.gdb;  ctfstrip -S -o newbsd newbsd.gdb
-45753 55512 root      3:44PM  Sp      18  0.0   0:00.00  0.0   864  1260 /bin/sh /usr/bin/ctfstrip -S -o newbsd newbsd.gdb
-47043 45753 root      3:44PM  RpU/3   64  0.0   0:00.43  0.7 46728 32508 ctfconv -o /tmp/.ctf.KPXcGTeeJ1 -l unknown newbsd.gdb
-45955 35791 root      3:44PM  Sp      18  0.0   0:00.00  0.0   868  1264 /bin/sh tools/clientlog.sh
-72660 45955 root      3:44PM  Sp      18  0.0   0:00.01  0.0   900  1264 sh /home/runner/work/xymon-tool-dialect/xymon-tool-dialect/xymon-client/xymonclient-openbsd.sh
-42456 72660 root      3:44PM  RpU/0   28  0.0   0:00.00  0.0  1296  1648 ps -ax -ww -o pid
-16521     1 root      3:44PM  Sp      18  0.0   0:00.00  0.0   884  1260 /bin/ksh /usr/libexec/reorder_kernel
-13465     1 root      3:44PM  S+pU     3  0.0   0:00.01  0.0  1336   792 /usr/libexec/getty std.9600 ttyC0
-34929     1 root      3:44PM  S+pU     3  0.0   0:00.01  0.0  1324   788 /usr/libexec/getty std.9600 ttyC1
-70395     1 root      3:44PM  S+pU     3  0.0   0:00.01  0.0  1336   796 /usr/libexec/getty std.9600 ttyC2
-53384     1 root      3:44PM  S+pU     3  0.0   0:00.01  0.0  1348   800 /usr/libexec/getty std.9600 ttyC3
-86997     1 root      3:44PM  S+pU     3  0.0   0:00.01  0.0  1332   796 /usr/libexec/getty std.9600 ttyC5
+67264 66349 root      1Jan70  ZE      56  0.0   0:00.00  0.0     0     0 (ld)
+    1     0 root      2:54PM  S       10  0.0   0:00.01  0.0   420   948 /sbin/init
+32164     1 root      2:54PM  Sp       2  0.0   0:00.01  0.0  1172  1084 /sbin/slaacd
+63336 32164 _slaacd   2:54PM  Sp       2  0.0   0:00.01  0.0  1440  1084 slaacd: engine (slaacd)
+35794 32164 _slaacd   2:54PM  SpU      2  0.0   0:00.01  0.0  1500  1096 slaacd: frontend (slaacd)
+89063     1 root      2:54PM  SU       2  0.0   0:00.01  0.0  1320  1104 /sbin/dhcpleased
+51966 89063 _dhcp     2:54PM  Sp       2  0.0   0:00.01  0.0  1576  1120 dhcpleased: engine (dhcpleased)
+67876 89063 _dhcp     2:54PM  SpU      2  0.0   0:00.01  0.0  1552  1124 dhcpleased: frontend (dhcpleased)
+95019     1 root      2:54PM  SpU      2  0.0   0:00.00  0.0   968   824 /sbin/resolvd
+ 5312     1 root      2:54PM  SpU      2  0.0   0:00.00  0.0  1196   784 syslogd-parent: [priv] (syslogd-parent)
+87533  5312 _syslogd  2:54PM  Spc      2  0.0   0:00.02  0.0  1616  1472 /usr/sbin/syslogd
+33941     1 root      2:54PM  SU       2  0.0   0:00.00  0.0  1336   976 pflogd: [priv] (pflogd)
+ 5211 33941 _pflogd   2:54PM  Spc      4  0.0   0:00.00  0.0  1408  1032 pflogd: [running] -s 160 -i pflog0 -f /var/log/pflog (pflogd)
+ 4532     1 _ntp      2:54PM  S<pc     2  0.0   0:00.01  0.0  2784  1172 ntpd: ntp engine (ntpd)
+50111  4532 _ntp      2:54PM  Sp       2  0.0   0:00.01  0.0  2748  1108 ntpd: dns engine (ntpd)
+56838     1 root      2:54PM  S<pU     2  0.0   0:00.00  0.0  1040  1712 /usr/sbin/ntpd
+47800     1 root      2:54PM  S        2  0.0   0:00.05  0.0  2796  1324 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
+ 8554     1 root      2:54PM  Sp       2  0.0   0:00.01  0.0  1876  1808 /usr/sbin/smtpd
+96163  8554 _smtpd    2:54PM  Spc      2  0.0   0:00.02  0.0  3052  1564 smtpd: crypto (smtpd-ca)
+95863  8554 _smtpd    2:54PM  Spc      2  0.0   0:00.02  0.0  3080  1748 smtpd: control (smtpd-control)
+30067  8554 _smtpd    2:54PM  Sp       2  0.0   0:00.02  0.0  3100  1628 smtpd: lookup (smtpd-lka)
+99126  8554 _smtpd    2:54PM  Spc      2  0.0   0:00.02  0.1  4184  1992 smtpd: dispatcher (smtpd-dispatcher)
+31441  8554 _smtpq    2:54PM  Spc      2  0.0   0:00.02  0.1  3152  1752 smtpd: queue (smtpd-queue)
+31817  8554 _smtpd    2:54PM  Spc      2  0.0   0:00.01  0.0  3060  1560 smtpd: scheduler (smtpd-scheduler)
+46069     1 _sndiop   2:54PM  SpU      2  0.0   0:00.00  0.0   864   888 sndiod: helper (sndiod)
+38648     1 _sndio    2:54PM  S<pc     2  0.0   0:00.00  0.0   760   888 /usr/bin/sndiod
+51898     1 root      2:54PM  Sp       2  0.0   0:00.00  0.0  1284  1132 /usr/sbin/cron
+60678 89998 root      2:54PM  Sp      18  0.0   0:00.04  0.1  4948  4232 make newbsd
+66349 60678 root      2:54PM  Sp      18  0.0   0:00.00  0.0  1036  1616 /bin/sh -ec echo ld -T ld.script -X --warn-common -nopie --no-mmap-output-file -o newbsd '${SYSTEM_HEAD} vers.o ${OBJS}';  umask 007;  echo smc93cx6.o pcdisplay_subr.o pcdisplay_chars.o drm_drv.o  vga.o vga_subr.o edid.o vesagtf.o videomode.o mii_bitbang.o  wdc.o aic7xxx.o aic7xxx_openbsd.o aic7xxx_seeprom.o  aic79xx.o aic79xx_openbsd.o aic6360.o adw.o gdt_common.o  twe.o ciss.o ami.o mfi.o qlw.o qla.o ahci.o nvme.o mpi.o  sili.o ncr53c9x.o siop_common.o siop.o elink3.o if_wi.o  if_wi_hostap.o an.o xl.o fxp.o rtl81x9.o re.o dc.o  smc91cxx.o smc83c170.o ne2000.o dl10019.o ax88190.o gem.o  ti.o com.o pckbc.o ac97.o cy.o lpt.o iha.o lm78.o  ar5xxx.o ar5210.o ar5211.o ar5212.o ath.o athn.o ar5008.o  ar5416.o ar9280.o ar9285.o ar9287.o ar9003.o ar9380.o  bwfm.o atw.o rtw.o rtwn.o rt2560.o rt2661.o rt2860.o  acx.o acx111.o acx100.o pgt.o aic6915.o malo.o bwi.o  qwx.o qwz.o iosf.o uhci.o ohci.o ehci.o xhci.o ccp.o  psp.o sdhc.o rtsx.o radio.o ipmi.o vscsi.o mpath.o  softraid.o softraid_concat.o softraid_crypto.o  softraid_raid0.o softraid_raid1.o softraid_raid5.o  softraid_raid6.o softraid_raid1c.o spdmem.o dwiic.o dwqe.o  ufshci.o ispi.o af_frame.o ksyms.o kstat.o fuse_device.o  fuse_file.o fuse_ihash.o fuse_lookup.o fuse_vfsops.o  fuse_vnops.o fusebuf.o pf.o pf_norm.o pf_ruleset.o  pf_ioctl.o pf_table.o pf_osfp.o pf_if.o pf_lb.o  pf_syncookies.o hfsc.o fq_codel.o if_pflog.o if_pfsync.o  if_pflow.o bio.o hotplug.o if_pppoe.o dt_dev.o  dt_prov_profile.o dt_prov_syscall.o dt_prov_static.o  dt_prov_kprobe.o db_access.o db_break.o db_command.o  db_ctf.o db_dwarf.o db_elf.o db_examine.o db_expr.o  db_hangman.o db_input.o db_lex.o db_output.o db_rint.o  db_run.o db_sym.o db_trap.o db_variables.o db_watch.o  db_usrreq.o audio.o cons.o diskmap.o firmload.o dp8390.o  rtl80x9.o midi.o mulaw.o vnd.o rnd.o video.o cd9660_bmap.o  cd9660_lookup.o cd9660_node.o cd9660_rrip.o cd9660_util.o  cd9660_vfsops.o cd9660_vnops.o udf_subr.o udf_vfsops.o  udf_vnops.o clock_subr.o exec_conf.o exec_elf.o  exec_script.o exec_subr.o init_main.o init_sysent.o  kern_acct.o kern_bufq.o kern_clock.o kern_clockintr.o  kern_descrip.o kern_event.o kern_exec.o kern_exit.o  kern_fork.o kern_kthread.o kern_ktrace.o kern_lock.o  kern_malloc.o kern_rwlock.o kern_physio.o kern_proc.o  kern_prot.o kern_resource.o kern_pledge.o kern_unveil.o  kern_sched.o kern_intrmap.o kern_sensors.o kern_sig.o  kern_smr.o kern_softintr.o kern_subr.o kern_sysctl.o  kern_synch.o kern_tc.o kern_time.o kern_timeout.o  kern_uuid.o kern_watchdog.o kern_task.o kern_srp.o  kern_xcall.o kern_xxx.o sched_bsd.o subr_autoconf.o  subr_blist.o subr_disk.o subr_evcount.o subr_extent.o  subr_suspend.o subr_hibernate.o subr_log.o subr_percpu.o  subr_poison.o subr_pool.o subr_tree.o dma_alloc.o subr_prf.o  subr_prof.o subr_userconf.o subr_xxx.o sys_futex.o  sys_generic.o sys_pipe.o sys_process.o sys_socket.o  sysv_ipc.o sysv_msg.o sysv_sem.o sysv_shm.o tty.o  tty_conf.o tty_pty.o tty_nmea.o tty_msts.o tty_endrun.o  tty_subr.o tty_tty.o uipc_domain.o uipc_mbuf.o uipc_mbuf2.o  uipc_proto.o uipc_socket.o uipc_socket2.o uipc_syscalls.o  uipc_usrreq.o vfs_bio.o vfs_biomem.o vfs_cache.o  vfs_default.o vfs_init.o vfs_lockf.o vfs_lookup.o vfs_subr.o  vfs_sync.o vfs_syscalls.o vfs_vops.o vfs_vnops.o  vfs_getcwd.o spec_vnops.o dead_vnops.o fifo_vnops.o  msdosfs_conv.o msdosfs_denode.o msdosfs_fat.o  msdosfs_lookup.o msdosfs_vfsops.o msdosfs_vnops.o  ntfs_compr.o ntfs_conv.o ntfs_ihash.o ntfs_subr.o  ntfs_vfsops.o ntfs_vnops.o art.o bpf.o bpf_filter.o if.o  ifq.o if_ethersubr.o if_etherip.o if_spppsubr.o if_loop.o  if_media.o if_ppp.o ppp_tty.o bsd-comp.o ppp-deflate.o  if_tun.o if_bridge.o bridgectl.o bridgestp.o  if_etherbridge.o if_veb.o if_vlan.o pipex.o radix.o  rtable.o route.o rtsock.o slcompress.o if_enc.o if_gre.o  if_trunk.o if_aggr.o if_tpmr.o if_mpe.o if_mpw.o if_mpip.o  if_bpe.o if_vether.o if_rport.o if_pair.o if_pppx.o  if_vxlan.o if_wg.o wg_noise.o wg_cookie.o toeplitz.o  ieee80211.o ieee80211_amrr.o ieee80211_crypto.o  ieee80211_crypto_bip.o ieee80211_crypto_ccmp.o  ieee80211_crypto_tkip.o ieee80211_crypto_wep.o  ieee80211_input.o ieee80211_ioctl.o ieee80211_node.o  ieee80211_output.o ieee80211_pae_input.o  ieee80211_pae_output.o ieee80211_proto.o ieee80211_ra.o  ieee80211_ra_vht.o ieee80211_rssadapt.o ieee80211_regdomain.o  if_ether.o igmp.o in.o in_pcb.o in_proto.o inet_nat64.o  inet_ntop.o ip_divert.o ip_icmp.o ip_id.o ip_input.o  ip_mroute.o ip_output.o raw_ip.o tcp_debug.o tcp_input.o  tcp_output.o tcp_subr.o tcp_timer.o tcp_usrreq.o  udp_usrreq.o ip_gre.o ip_ipsp.o ip_spd.o ip_ipip.o  ipsec_input.o ipsec_output.o ip_esp.o ip_ah.o ip_carp.o  ip_ipcomp.o aes.o rijndael.o md5.o rmd160.o sha1.o sha2.o  blf.o cast.o ecb_enc.o set_key.o ecb3_enc.o crypto.o  criov.o cryptosoft.o xform.o xform_ipcomp.o arc4.o  michael.o cmac.o hmac.o gmac.o key_wrap.o idgen.o  chachapoly.o poly1305.o siphash.o blake2s.o curve25519.o  mpls_input.o mpls_output.o mpls_proto.o mpls_raw.o  mpls_shim.o krpc_subr.o nfs_bio.o nfs_boot.o nfs_debug.o  nfs_kq.o nfs_node.o nfs_serv.o nfs_socket.o nfs_srvcache.o  nfs_srvsubs.o nfs_subs.o nfs_syscalls.o nfs_vfsops.o  nfs_vnops.o ffs_alloc.o ffs_balloc.o ffs_inode.o ffs_subr.o  ffs_tables.o ffs_vfsops.o ffs_vnops.o mfs_vfsops.o  mfs_vnops.o ufs_bmap.o ufs_dirhash.o ufs_ihash.o ufs_inode.o  ufs_lookup.o ufs_quota.o ufs_quota_stub.o ufs_vfsops.o  ufs_vnops.o ext2fs_alloc.o ext2fs_balloc.o ext2fs_bmap.o  ext2fs_bswap.o ext2fs_extents.o ext2fs_inode.o  ext2fs_lookup.o ext2fs_readwrite.o ext2fs_subr.o  ext2fs_vfsops.o ext2fs_vnops.o uvm_addr.o uvm_amap.o  uvm_anon.o uvm_aobj.o uvm_device.o uvm_fault.o uvm_glue.o  uvm_init.o uvm_io.o uvm_km.o uvm_map.o uvm_meter.o  uvm_mmap.o uvm_object.o uvm_page.o uvm_pager.o uvm_pdaemon.o  uvm_pmemrange.o uvm_swap.o uvm_swap_encrypt.o uvm_unix.o  uvm_vnode.o if_gif.o if_sec.o ip_ecn.o in6_pcb.o in6.o  ip6_divert.o in6_ifattach.o in6_cksum.o in6_src.o  in6_proto.o dest6.o frag6.o icmp6.o ip6_id.o ip6_input.o  ip6_forward.o ip6_mroute.o ip6_output.o route6.o mld6.o  nd6.o nd6_nbr.o nd6_rtr.o raw_ip6.o udp6_output.o pfkeyv2.o  pfkeyv2_parsemessage.o pfkeyv2_convert.o x86emu.o  x86emu_util.o getsn.o random.o explicit_bzero.o  timingsafe_bcmp.o strchr.o strrchr.o imax.o imin.o lmax.o  lmin.o max.o min.o ulmax.o ulmin.o memchr.o memcmp.o  bcmp.o bzero.o bcopy.o memcpy.o memmove.o ffs.o fls.o  flsl.o memset.o strcmp.o strlcat.o strlcpy.o strlen.o  strncmp.o strncpy.o strnlen.o strnstr.o scanc.o skpc.o  strncasecmp.o adler32.o crc32.o infback.o inffast.o  inflate.o inftrees.o deflate.o zutil.o zopenbsd.o trees.o  compress.o autoconf.o conf.o disksubr.o gdt.o machdep.o  hibernate_machdep.o identcpu.o tsc.o via.o locore.o  aes_intel.o aesni.o amd64errata.o ucode.o mem.o amd64_mem.o  mtrr.o pmap.o process_machdep.o sys_machdep.o trap.o  vm_machdep.o fpu.o i8259.o cacheinfo.o ghcb.o  sev_bus_space.o vector.o copy.o spl.o mds.o intr.o  bus_space.o bus_dma.o mptramp.o ipifuncs.o ipi.o  mp_setperf.o apic.o consinit.o cninit.o dkcsum.o  db_disasm.o db_interface.o db_memrw.o db_trace.o in_cksum.o  in4_cksum.o clock.o powernow-k8.o est.o k1x-pstate.o  rasops.o rasops8.o rasops15.o rasops24.o rasops32.o  wsfont.o mii.o mii_physubr.o ukphy_subr.o nsphy.o  nsphyter.o gentbi.o qsphy.o inphy.o iophy.o eephy.o  exphy.o rlphy.o lxtphy.o luphy.o mtdphy.o icsphy.o sqphy.o  tqphy.o ukphy.o dcphy.o bmtphy.o brgphy.o xmphy.o amphy.o  acphy.o nsgphy.o urlphy.o rgephy.o ciphy.o ipgphy.o  etphy.o jmphy.o atphy.o scsi_base.o scsi_ioctl.o scsiconf.o  cd.o ch.o sd.o st.o uk.o safte.o ses.o mpath_sym.o  mpath_rdac.o mpath_emc.o mpath_hds.o atapiscsi.o wd.o  ata_wdc.o ata.o atascsi.o mainbus.o codepatch.o bios.o  mpbios.o mpbios_intr_fixup.o cpu.o lapic.o ioapic.o efifb.o  pvbus.o pvclock.o vmt.o xen.o xenstore.o if_xnf.o xbf.o  hyperv.o hypervic.o if_hvn.o hvs.o virtio.o if_vio.o  vioblk.o viomb.o viornd.o vioscsi.o vmmci.o pci.o  pci_map.o pci_quirks.o pci_subr.o vga_pci.o vga_pci_common.o  cy82c693.o ahc_pci.o ahd_pci.o adw_pci.o adwlib.o  adwmcode.o twe_pci.o arc.o jmb.o ahci_pci.o nvme_pci.o  ami_pci.o mfi_pci.o mfii.o ips.o eap.o auacer.o auich.o  azalia.o azalia_codec.o envy.o emuxki.o auixp.o cs4280.o  yds.o auvia.o gdt_pci.o ciss_pci.o qlw_pci.o qla_pci.o  qle.o mpi_pci.o mpii.o sili_pci.o if_aq_pci.o if_de.o  if_ep_pci.o if_pcn.o siop_pci_common.o siop_pci.o pciide.o  ppb.o cy_pci.o if_rl_pci.o if_re_pci.o if_vr.o if_txp.o  bktr_audio.o bktr_card.o bktr_core.o bktr_os.o bktr_tuner.o  if_xl_pci.o if_fxp_pci.o if_em.o if_em_hw.o if_em_soc.o  if_ixgb.o ixgb_ee.o ixgb_hw.o if_ix.o ixgbe.o ixgbe_82598.o  ixgbe_82599.o ixgbe_x540.o ixgbe_x550.o ixgbe_e610.o  ixgbe_phy.o if_ixv.o ixgbe_vf.o if_ixl.o if_dwqe_pci.o  if_ice.o if_xge.o if_tht.o if_myx.o if_oce.o if_dc_pci.o  if_epic_pci.o if_ti_pci.o if_ne_pci.o if_gem_pci.o if_cas.o  if_sf_pci.o if_sis.o if_se.o mbg.o uhci_pci.o ohci_pci.o  ehci_pci.o xhci_pci.o pccbb.o if_sk.o if_msk.o puc.o  pucdata.o com_puc.o lpt_puc.o if_wi_pci.o if_an_pci.o  if_iwi.o if_wpi.o if_iwn.o if_iwm.o if_iwx.o if_qwx_pci.o  if_qwz_pci.o cmpci.o iha_pci.o pcscp.o if_bge.o if_bnx.o  if_vge.o if_stge.o if_nfe.o if_et.o if_jme.o if_age.o  if_alc.o if_ale.o amdpm.o if_bce.o if_ath_pci.o  if_athn_pci.o if_atw_pci.o if_rtw_pci.o if_rtwn.o  if_ral_pci.o if_acx_pci.o if_pgt_pci.o if_malo_pci.o  if_bwi_pci.o piixpm.o if_vic.o if_vmx.o vmwpvs.o if_lii.o  ichiic.o viapm.o amdiic.o nviic.o sdhc_pci.o kate.o km.o  ksmn.o iosf_pci.o itherm.o pchtemp.o rtsx_pci.o xspd.o  virtio_pci.o dwiic_pci.o if_bwfm_pci.o ccp_pci.o psp_pci.o  if_bnxt.o if_mcx.o if_iavf.o if_rge.o if_igc.o igc_api.o  igc_base.o igc_i225.o igc_mac.o igc_nvm.o igc_phy.o  if_ngbe.o com_pci.o ufshci_pci.o nhi.o ispi_pci.o agp.o  agp_i810.o buddy.o dma-resv.o drm_agpsupport.o drm_atomic.o  drm_atomic_helper.o drm_atomic_state_helper.o  drm_atomic_uapi.o drm_auth.o drm_blend.o drm_bridge.o  drm_buddy.o drm_cache.o drm_client.o drm_client_event.o  drm_client_modeset.o drm_color_mgmt.o drm_connector.o  drm_crtc.o drm_crtc_helper.o drm_damage_helper.o  drm_displayid.o drm_dumb_buffers.o drm_edid.o drm_eld.o  drm_encoder.o drm_exec.o drm_fb_dma_helper.o drm_fb_helper.o  drm_fbdev_dma.o drm_fbdev_ttm.o drm_file.o drm_flip_work.o  drm_format_helper.o drm_fourcc.o drm_framebuffer.o drm_gem.o  drm_gem_atomic_helper.o drm_gem_dma_helper.o  drm_gem_framebuffer_helper.o drm_ioctl.o  drm_kms_helper_common.o drm_linux.o drm_managed.o  drm_mipi_dsi.o drm_mm.o drm_mode_config.o drm_mode_object.o  drm_modes.o drm_modeset_helper.o drm_modeset_lock.o  drm_mtrr.o drm_panel.o drm_panel_backlight_quirks.o  drm_panel_orientation_quirks.o drm_pci.o drm_plane.o  drm_plane_helper.o drm_prime.o drm_print.o drm_probe_helper.o  drm_property.o drm_rect.o drm_self_refresh_helper.o  drm_suballoc.o drm_syncobj.o drm_trace_points.o drm_vblank.o  drm_vblank_work.o drm_vma_manager.o hdmi.o linux_list_sort.o  linux_radix.o linux_sort.o linux_sort_r.o drm_client_setup.o  drm_fbdev_client.o drm_dp_dual_mode_helper.o drm_dp_helper.o  drm_dp_mst_topology.o drm_dsc_helper.o drm_hdcp_helper.o  drm_hdmi_helper.o drm_scdc_helper.o drm_gem_ttm_helper.o  ttm_agp_backend.o ttm_backup.o ttm_bo.o ttm_bo_util.o  ttm_bo_vm.o ttm_device.o ttm_execbuf_util.o ttm_module.o  ttm_pool.o ttm_range_manager.o ttm_resource.o  ttm_sys_manager.o ttm_tt.o sched_entity.o sched_fence.o  sched_main.o dvo_ch7017.o dvo_ch7xxx.o dvo_ivch.o  dvo_ns2501.o dvo_sil164.o dvo_tfp410.o g4x_dp.o g4x_hdmi.o  hsw_ips.o i9xx_display_sr.o i9xx_plane.o i9xx_wm.o icl_dsi.o  intel_alpm.o intel_atomic.o intel_audio.o intel_backlight.o  intel_bios.o intel_bo.o intel_bw.o intel_cdclk.o  intel_cmtg.o intel_color.o intel_combo_phy.o  intel_connector.o intel_crt.o intel_crtc.o  intel_crtc_state_dump.o intel_cursor.o intel_cx0_phy.o  intel_ddi.o intel_ddi_buf_trans.o intel_display.o  intel_display_conversion.o intel_display_device.o  intel_display_driver.o intel_display_irq.o  intel_display_params.o intel_display_power.o  intel_display_power_map.o intel_display_power_well.o  intel_display_reset.o intel_display_rpm.o intel_display_rps.o  intel_display_snapshot.o intel_display_wa.o intel_dkl_phy.o  intel_dmc.o intel_dmc_wl.o intel_dp.o intel_dp_aux.o  intel_dp_aux_backlight.o intel_dp_hdcp.o  intel_dp_link_training.o intel_dp_mst.o intel_dp_test.o  intel_dpio_phy.o intel_dpll.o intel_dpll_mgr.o intel_dpt.o  intel_dpt_common.o intel_drrs.o intel_dsb.o  intel_dsb_buffer.o intel_dsi.o intel_dsi_dcs_backlight.o  intel_dsi_vbt.o intel_dvo.o intel_encoder.o intel_fb.o  intel_fb_bo.o intel_fb_pin.o intel_fbc.o intel_fbdev.o  intel_fbdev_fb.o intel_fdi.o intel_fifo_underrun.o  intel_flipq.o intel_frontbuffer.o intel_global_state.o  intel_gmbus.o intel_hdcp.o intel_hdcp_gsc.o  intel_hdcp_gsc_message.o intel_hdmi.o intel_hotplug.o  intel_hotplug_irq.o intel_hti.o intel_link_bw.o  intel_load_detect.o intel_lpe_audio.o intel_lspcon.o  intel_lvds.o intel_modeset_lock.o intel_modeset_setup.o  intel_modeset_verify.o intel_opregion.o intel_overlay.o  intel_panel.o intel_panic.o intel_pch.o intel_pch_display.o  intel_pch_refclk.o intel_pfit.o intel_plane.o  intel_plane_initial.o intel_pmdemand.o intel_pps.o  intel_psr.o intel_qp_tables.o intel_quirks.o intel_sbi.o  intel_sdvo.o intel_snps_hdmi_pll.o intel_snps_phy.o  intel_sprite.o intel_sprite_uapi.o intel_tc.o intel_tv.o  intel_vblank.o intel_vdsc.o intel_vga.o intel_vrr.o  intel_wm.o skl_scaler.o skl_universal_plane.o skl_watermark.o  vlv_dsi.o vlv_dsi_pll.o vlv_sideband.o i915_gem_busy.o  i915_gem_clflush.o i915_gem_context.o i915_gem_create.o  i915_gem_dmabuf.o i915_gem_domain.o i915_gem_execbuffer.o  i915_gem_internal.o i915_gem_lmem.o i915_gem_mman.o  i915_gem_object.o i915_gem_pages.o i915_gem_phys.o  i915_gem_pm.o i915_gem_region.o i915_gem_shmem.o  i915_gem_shrinker.o i915_gem_stolen.o i915_gem_throttle.o  i915_gem_tiling.o i915_gem_ttm.o i915_gem_ttm_move.o  i915_gem_ttm_pm.o i915_gem_userptr.o i915_gem_wait.o  i915_gemfs.o agp_intel_gtt.o gen2_engine_cs.o  gen6_engine_cs.o gen6_ppgtt.o gen6_renderstate.o  gen7_renderclear.o gen7_renderstate.o gen8_engine_cs.o  gen8_ppgtt.o gen8_renderstate.o gen9_renderstate.o  intel_breadcrumbs.o intel_context.o intel_context_sseu.o  intel_engine_cs.o intel_engine_heartbeat.o intel_engine_pm.o  intel_engine_user.o intel_execlists_submission.o intel_ggtt.o  intel_ggtt_fencing.o intel_ggtt_gmch.o intel_gsc.o intel_gt.o  intel_gt_buffer_pool.o intel_gt_ccs_mode.o  intel_gt_clock_utils.o intel_gt_debugfs.o  intel_gt_engines_debugfs.o intel_gt_irq.o intel_gt_mcr.o  intel_gt_pm.o intel_gt_pm_debugfs.o intel_gt_pm_irq.o  intel_gt_requests.o intel_gt_sysfs.o intel_gt_sysfs_pm.o  intel_gtt.o intel_llc.o intel_lrc.o intel_migrate.o  intel_mocs.o intel_ppgtt.o intel_rc6.o intel_region_lmem.o  intel_renderstate.o intel_reset.o intel_ring.o  intel_ring_submission.o intel_rps.o intel_sa_media.o  intel_sseu.o intel_sseu_debugfs.o intel_timeline.o  intel_tlb.o intel_wopcm.o intel_workarounds.o shmem_utils.o  sysfs_engines.o intel_gsc_fw.o intel_gsc_proxy.o  intel_gsc_uc.o intel_gsc_uc_debugfs.o  intel_gsc_uc_heci_cmd_submit.o intel_guc.o intel_guc_ads.o  intel_guc_capture.o intel_guc_ct.o intel_guc_debugfs.o  intel_guc_fw.o intel_guc_hwconfig.o intel_guc_log.o  intel_guc_log_debugfs.o intel_guc_rc.o intel_guc_slpc.o  intel_guc_submission.o intel_huc.o intel_huc_debugfs.o  intel_huc_fw.o intel_uc.o intel_uc_debugfs.o intel_uc_fw.o  i915_active.o i915_cmd_parser.o i915_config.o i915_deps.o  i915_driver.o i915_drm_client.o i915_gem.o i915_gem_evict.o  i915_gem_gtt.o i915_gem_ww.o i915_getparam.o i915_gpu_error.o  i915_ioctl.o i915_irq.o i915_memcpy.o i915_mitigations.o  i915_mm.o i915_module.o i915_params.o i915_pci.o i915_perf.o  i915_query.o i915_request.o i915_scatterlist.o  i915_scheduler.o i915_sw_fence.o i915_sw_fence_work.o  i915_switcheroo.o i915_syncmap.o i915_sysfs.o  i915_timer_util.o i915_ttm_buddy_manager.o  i915_user_extensions.o i915_utils.o i915_vgpu.o i915_vma.o  i915_vma_resource.o intel_clock_gating.o intel_cpu_info.o  intel_device_info.o intel_memory_region.o intel_pcode.o  intel_region_ttm.o intel_runtime_pm.o intel_step.o  intel_stolen.o intel_uncore.o intel_wakeref.o intel_pxp.o  intel_pxp_huc.o intel_pxp_tee.o intel_dram.o intel_gmch.o  intel_rom.o vlv_iosf_sb.o vlv_suspend.o atom.o  atombios_crtc.o atombios_dp.o atombios_encoders.o  atombios_i2c.o btc_dpm.o ci_dpm.o ci_smc.o cik.o cik_sdma.o  cypress_dpm.o dce3_1_afmt.o dce6_afmt.o evergreen.o  evergreen_cs.o evergreen_dma.o evergreen_hdmi.o kv_dpm.o  kv_smc.o ni.o ni_dma.o ni_dpm.o r100.o r200.o r300.o  r420.o r520.o r600.o r600_cs.o r600_dma.o r600_dpm.o  r600_hdmi.o radeon_acpi.o radeon_agp.o radeon_asic.o  radeon_atombios.o radeon_audio.o radeon_benchmark.o  radeon_bios.o radeon_clocks.o radeon_combios.o  radeon_connectors.o radeon_cs.o radeon_cursor.o  radeon_device.o radeon_display.o radeon_dp_auxch.o  radeon_drv.o radeon_encoders.o radeon_fbdev.o radeon_fence.o  radeon_gart.o radeon_gem.o radeon_i2c.o radeon_ib.o  radeon_irq_kms.o radeon_kms.o radeon_legacy_crtc.o  radeon_legacy_encoders.o radeon_legacy_tv.o radeon_object.o  radeon_pm.o radeon_prime.o radeon_ring.o radeon_sa.o  radeon_semaphore.o radeon_sync.o radeon_test.o radeon_ttm.o  radeon_ucode.o radeon_uvd.o radeon_vce.o radeon_vm.o rs400.o  rs600.o rs690.o rs780_dpm.o rv515.o rv6xx_dpm.o rv730_dpm.o  rv740_dpm.o rv770.o rv770_dma.o rv770_dpm.o rv770_smc.o  si.o si_dma.o si_dpm.o si_smc.o sumo_dpm.o sumo_smc.o  trinity_dpm.o trinity_smc.o uvd_v1_0.o uvd_v2_2.o uvd_v3_1.o  uvd_v4_2.o vce_v1_0.o vce_v2_0.o aldebaran.o  aldebaran_reg_init.o amdgpu_aca.o amdgpu_acpi.o amdgpu_afmt.o  amdgpu_amdkfd.o amdgpu_atom.o amdgpu_atombios.o  amdgpu_atombios_crtc.o amdgpu_atombios_dp.o  amdgpu_atombios_encoders.o amdgpu_atombios_i2c.o  amdgpu_atomfirmware.o amdgpu_benchmark.o amdgpu_bios.o  amdgpu_bo_list.o amdgpu_cgs.o amdgpu_connectors.o  amdgpu_cper.o amdgpu_cs.o amdgpu_csa.o amdgpu_ctx.o  amdgpu_debugfs.o amdgpu_dev_coredump.o amdgpu_device.o  amdgpu_discovery.o amdgpu_display.o amdgpu_dma_buf.o  amdgpu_doorbell_mgr.o amdgpu_drv.o amdgpu_eeprom.o  amdgpu_encoders.o amdgpu_eviction_fence.o amdgpu_fdinfo.o  amdgpu_fence.o amdgpu_fru_eeprom.o amdgpu_fw_attestation.o  amdgpu_gart.o amdgpu_gem.o amdgpu_gfx.o amdgpu_gmc.o  amdgpu_gtt_mgr.o amdgpu_hdp.o amdgpu_i2c.o amdgpu_ib.o  amdgpu_ids.o amdgpu_ih.o amdgpu_ip.o amdgpu_irq.o  amdgpu_job.o amdgpu_jpeg.o amdgpu_kms.o amdgpu_lsdma.o  amdgpu_mca.o amdgpu_mes.o amdgpu_mmhub.o amdgpu_nbio.o  amdgpu_object.o amdgpu_pll.o amdgpu_preempt_mgr.o  amdgpu_psp.o amdgpu_psp_ta.o amdgpu_rap.o amdgpu_ras.o  amdgpu_ras_eeprom.o amdgpu_reset.o amdgpu_ring.o  amdgpu_ring_mux.o amdgpu_rlc.o amdgpu_sa.o amdgpu_sched.o  amdgpu_sdma.o amdgpu_securedisplay.o amdgpu_seq64.o  amdgpu_sync.o amdgpu_trace_points.o amdgpu_ttm.o  amdgpu_ucode.o amdgpu_umc.o amdgpu_umsch_mm.o amdgpu_userq.o  amdgpu_userq_fence.o amdgpu_uvd.o amdgpu_vce.o amdgpu_vcn.o  amdgpu_vf_error.o amdgpu_virt.o amdgpu_vkms.o amdgpu_vm.o  amdgpu_vm_cpu.o amdgpu_vm_pt.o amdgpu_vm_sdma.o  amdgpu_vm_tlb_fence.o amdgpu_vpe.o amdgpu_vram_mgr.o  amdgpu_xcp.o amdgpu_xgmi.o aqua_vanjaram.o arct_reg_init.o  athub_v1_0.o athub_v2_0.o athub_v2_1.o athub_v3_0.o  athub_v4_1_0.o cyan_skillfish_reg_init.o cz_ih.o dce_v10_0.o  df_v1_7.o df_v3_6.o df_v4_15.o df_v4_3.o df_v4_6_2.o  emu_soc.o gfx_v10_0.o gfx_v11_0.o gfx_v11_0_3.o gfx_v12_0.o  gfx_v8_0.o gfx_v9_0.o gfx_v9_4.o gfx_v9_4_2.o gfx_v9_4_3.o  gfxhub_v11_5_0.o gfxhub_v12_0.o gfxhub_v1_0.o gfxhub_v1_1.o  gfxhub_v1_2.o gfxhub_v2_0.o gfxhub_v2_1.o gfxhub_v3_0.o  gfxhub_v3_0_3.o gmc_v10_0.o gmc_v11_0.o gmc_v12_0.o  gmc_v7_0.o gmc_v8_0.o gmc_v9_0.o hdp_v4_0.o hdp_v5_0.o  hdp_v5_2.o hdp_v6_0.o hdp_v7_0.o iceland_ih.o ih_v6_0.o  ih_v6_1.o ih_v7_0.o imu_v11_0.o imu_v11_0_3.o imu_v12_0.o  jpeg_v1_0.o jpeg_v2_0.o jpeg_v2_5.o jpeg_v3_0.o jpeg_v4_0.o  jpeg_v4_0_3.o jpeg_v4_0_5.o jpeg_v5_0_0.o jpeg_v5_0_1.o  lsdma_v6_0.o lsdma_v7_0.o mca_v3_0.o mes_userqueue.o  mes_v11_0.o mes_v12_0.o mmhub_v1_0.o mmhub_v1_7.o  mmhub_v1_8.o mmhub_v2_0.o mmhub_v2_3.o mmhub_v3_0.o  mmhub_v3_0_1.o mmhub_v3_0_2.o mmhub_v3_3.o mmhub_v4_1_0.o  mmhub_v9_4.o mxgpu_ai.o mxgpu_nv.o mxgpu_vi.o navi10_ih.o  nbif_v6_3_1.o nbio_v2_3.o nbio_v4_3.o nbio_v6_1.o  nbio_v7_0.o nbio_v7_11.o nbio_v7_2.o nbio_v7_4.o nbio_v7_7.o  nbio_v7_9.o nv.o psp_v10_0.o psp_v11_0.o psp_v11_0_8.o  psp_v12_0.o psp_v13_0.o psp_v13_0_4.o psp_v14_0.o psp_v3_1.o  sdma_v2_4.o sdma_v3_0.o sdma_v4_0.o sdma_v4_4.o  sdma_v4_4_2.o sdma_v5_0.o sdma_v5_2.o sdma_v6_0.o  sdma_v7_0.o sienna_cichlid.o smu_v11_0_i2c.o smu_v13_0_10.o  smuio_v11_0.o smuio_v11_0_6.o smuio_v13_0.o smuio_v13_0_3.o  smuio_v13_0_6.o smuio_v14_0_2.o smuio_v9_0.o soc15.o soc21.o  soc24.o tonga_ih.o umc_v12_0.o umc_v6_0.o umc_v6_1.o  umc_v6_7.o umc_v8_10.o umc_v8_14.o umc_v8_7.o  umsch_mm_v4_0.o uvd_v5_0.o uvd_v6_0.o uvd_v7_0.o vce_v3_0.o  vce_v4_0.o vcn_sw_ring.o vcn_v1_0.o vcn_v2_0.o vcn_v2_5.o  vcn_v3_0.o vcn_v4_0.o vcn_v4_0_3.o vcn_v4_0_5.o vcn_v5_0_0.o  vcn_v5_0_1.o vega10_ih.o vega10_reg_init.o vega20_ih.o  vega20_reg_init.o vi.o vpe_v6_1.o amdgpu_xcp_drv.o  amdgpu_dm.o amdgpu_dm_color.o amdgpu_dm_crtc.o  amdgpu_dm_hdcp.o amdgpu_dm_helpers.o amdgpu_dm_irq.o  amdgpu_dm_mst_types.o amdgpu_dm_plane.o amdgpu_dm_pp_smu.o  amdgpu_dm_psr.o amdgpu_dm_quirks.o amdgpu_dm_replay.o  amdgpu_dm_services.o amdgpu_dm_wb.o dc_fpu.o amdgpu_vector.o  bw_fixed.o conversion.o custom_float.o dc_common.o  dce_calcs.o fixpt31_32.o bios_parser.o bios_parser2.o  bios_parser_common.o bios_parser_helper.o  bios_parser_interface.o command_table.o command_table2.o  command_table_helper.o command_table_helper2.o  command_table_helper_dce110.o command_table_helper2_dce112.o  command_table_helper_dce112.o command_table_helper_dce80.o  clk_mgr.o dce_clk_mgr.o dce110_clk_mgr.o dce112_clk_mgr.o  dce120_clk_mgr.o rv1_clk_mgr.o rv1_clk_mgr_vbios_smu.o  rv2_clk_mgr.o dcn20_clk_mgr.o dcn201_clk_mgr.o rn_clk_mgr.o  rn_clk_mgr_vbios_smu.o dcn30_clk_mgr.o dcn30_clk_mgr_smu_msg.o  dcn30m_clk_mgr.o dcn30m_clk_mgr_smu_msg.o dcn301_smu.o  vg_clk_mgr.o dcn31_clk_mgr.o dcn31_smu.o dcn314_clk_mgr.o  dcn314_smu.o dcn315_clk_mgr.o dcn315_smu.o dcn316_clk_mgr.o  dcn316_smu.o dcn32_clk_mgr.o dcn32_clk_mgr_smu_msg.o  dcn351_clk_mgr.o dcn35_clk_mgr.o dcn35_smu.o dcn401_clk_mgr.o  dcn401_clk_mgr_smu_msg.o amdgpu_dc.o dc_debug.o  dc_hw_sequencer.o dc_link_enc_cfg.o dc_link_exports.o  dc_resource.o dc_sink.o dc_stat.o dc_state.o dc_stream.o  dc_surface.o dc_vm_helper.o dc_dmub_srv.o dc_edid_parser.o  dc_fused_io.o dc_helper.o dc_spl_translate.o dcn20_dccg.o  dcn201_dccg.o dcn21_dccg.o dcn30_dccg.o dcn301_dccg.o  dcn31_dccg.o dcn314_dccg.o dcn32_dccg.o dcn35_dccg.o  dcn401_dccg.o dce_abm.o dce_audio.o dce_aux.o  dce_clock_source.o dce_dmcu.o dce_i2c.o dce_i2c_hw.o  dce_i2c_sw.o dce_ipp.o dce_link_encoder.o dce_mem_input.o  dce_opp.o dce_panel_cntl.o dce_scl_filters.o  dce_stream_encoder.o dce_transform.o dmub_abm.o  dmub_abm_lcd.o dmub_hw_lock_mgr.o dmub_outbox.o dmub_psr.o  dmub_replay.o dce110_compressor.o dce110_mem_input_v.o  dce110_opp_csc_v.o dce110_opp_regamma_v.o dce110_opp_v.o  dce110_timing_generator.o dce110_timing_generator_v.o  dce110_transform_v.o dce112_compressor.o  dce120_timing_generator.o dce80_timing_generator.o  dcn10_cm_common.o dcn10_hw_sequencer_debug.o dcn10_ipp.o  dcn20_dwb.o dcn20_dwb_scl.o dcn20_vmid.o  dcn201_link_encoder.o dcn201_mpc.o dcn201_opp.o  dcn21_link_encoder.o dcn30_afmt.o dcn30_cm_common.o  dcn30_mmhubbub.o dcn30_vpg.o dcn301_panel_cntl.o dcn31_afmt.o  dcn31_apg.o dcn31_panel_cntl.o dcn31_vpg.o  dcn10_link_encoder.o dcn10_stream_encoder.o  dcn20_link_encoder.o dcn20_stream_encoder.o  dcn30_dio_link_encoder.o dcn30_dio_stream_encoder.o  dcn301_dio_link_encoder.o dcn31_dio_link_encoder.o  dcn314_dio_stream_encoder.o dcn32_dio_link_encoder.o  dcn32_dio_stream_encoder.o dcn321_dio_link_encoder.o  dcn35_dio_link_encoder.o dcn35_dio_stream_encoder.o  dcn401_dio_link_encoder.o dcn401_dio_stream_encoder.o  dcn_calc_auto.o dcn_calc_math.o dcn_calcs.o dcn10_fpu.o  dcn20_fpu.o display_mode_vba_20.o display_mode_vba_20v2.o  display_rq_dlg_calc_20.o display_rq_dlg_calc_20v2.o  display_mode_vba_21.o display_rq_dlg_calc_21.o dcn30_fpu.o  display_mode_vba_30.o display_rq_dlg_calc_30.o dcn301_fpu.o  dcn302_fpu.o dcn303_fpu.o dcn31_fpu.o display_mode_vba_31.o  display_rq_dlg_calc_31.o dcn314_fpu.o display_mode_vba_314.o  display_rq_dlg_calc_314.o dcn32_fpu.o display_mode_vba_32.o  display_mode_vba_util_32.o display_rq_dlg_calc_32.o  dcn321_fpu.o dcn35_fpu.o dcn351_fpu.o display_mode_lib.o  display_mode_vba.o display_rq_dlg_helpers.o  dml1_display_rq_dlg_calc.o rc_calc_fpu.o display_mode_core.o  display_mode_util.o dml21_translation_helper.o dml21_utils.o  dml21_wrapper.o dml2_core_dcn4.o dml2_core_dcn4_calcs.o  dml2_core_factory.o dml2_core_utils.o dml2_dpmm_dcn4.o  dml2_dpmm_factory.o dml2_mcg_dcn4.o dml2_mcg_factory.o  dml2_pmo_dcn3.o dml2_pmo_dcn4_fams2.o dml2_pmo_factory.o  lib_float_math.o dml2_top_interfaces.o dml2_top_soc15.o  dml2_dc_resource_mgmt.o dml2_mall_phantom.o dml2_policy.o  dml2_translation_helper.o dml2_utils.o dml2_wrapper.o  dml_display_rq_dlg_calc.o dcn10_dpp.o dcn10_dpp_cm.o  dcn10_dpp_dscl.o dcn20_dpp.o dcn20_dpp_cm.o dcn201_dpp.o  dcn30_dpp.o dcn30_dpp_cm.o dcn32_dpp.o dcn35_dpp.o  dcn401_dpp.o dcn401_dpp_cm.o dcn401_dpp_dscl.o dc_dsc.o  dcn20_dsc.o dcn35_dsc.o dcn401_dsc.o rc_calc.o rc_calc_dpi.o  dcn30_dwb.o dcn30_dwb_cm.o dcn35_dwb.o hw_factory_dce110.o  hw_translate_dce110.o hw_factory_dce120.o  hw_translate_dce120.o hw_factory_dce80.o hw_translate_dce80.o  hw_factory_dcn10.o hw_translate_dcn10.o hw_factory_dcn20.o  hw_translate_dcn20.o hw_factory_dcn21.o hw_translate_dcn21.o  hw_factory_dcn30.o hw_translate_dcn30.o hw_factory_dcn315.o  hw_translate_dcn315.o hw_factory_dcn32.o hw_translate_dcn32.o  hw_factory_dcn401.o hw_translate_dcn401.o gpio_base.o  gpio_service.o hw_ddc.o hw_factory.o hw_generic.o hw_gpio.o  hw_hpd.o hw_translate.o hdcp_msg.o  dcn31_hpo_dp_link_encoder.o dcn31_hpo_dp_stream_encoder.o  dcn32_hpo_dp_link_encoder.o dcn10_hubbub.o dcn20_hubbub.o  dcn201_hubbub.o dcn21_hubbub.o dcn30_hubbub.o dcn301_hubbub.o  dcn31_hubbub.o dcn32_hubbub.o dcn35_hubbub.o dcn401_hubbub.o  dcn10_hubp.o dcn20_hubp.o dcn201_hubp.o dcn21_hubp.o  dcn30_hubp.o dcn31_hubp.o dcn32_hubp.o dcn35_hubp.o  dcn401_hubp.o dce_hwseq.o dce100_hwseq.o dce110_hwseq.o  dce112_hwseq.o dce120_hwseq.o dce80_hwseq.o dcn10_hwseq.o  dcn10_init.o dcn20_hwseq.o dcn20_init.o dcn201_hwseq.o  dcn201_init.o dcn21_hwseq.o dcn21_init.o dcn30_hwseq.o  dcn30_init.o dcn301_hwseq.o dcn301_init.o dcn302_hwseq.o  dcn302_init.o dcn303_hwseq.o dcn303_init.o dcn31_hwseq.o  dcn31_init.o dcn314_hwseq.o dcn314_init.o dcn32_hwseq.o  dcn32_init.o dcn35_hwseq.o dcn35_init.o dcn351_hwseq.o  dcn351_init.o dcn401_hwseq.o dcn401_init.o  irq_service_dce110.o irq_service_dce120.o irq_service_dce80.o  irq_service_dcn10.o irq_service_dcn20.o irq_service_dcn201.o  irq_service_dcn21.o irq_service_dcn30.o irq_service_dcn302.o  irq_service_dcn303.o irq_service_dcn31.o irq_service_dcn314.o  irq_service_dcn315.o irq_service_dcn32.o irq_service_dcn35.o  irq_service_dcn351.o irq_service_dcn36.o irq_service_dcn401.o  irq_service.o link_dp_cts.o link_dp_trace.o link_hwss_dio.o  link_hwss_dio_fixed_vs_pe_retimer.o link_hwss_dpia.o  link_hwss_hpo_dp.o link_hwss_hpo_fixed_vs_pe_retimer_dp.o  link_detection.o link_dpms.o link_factory.o link_resource.o  link_validation.o link_ddc.o link_dp_capability.o  link_dp_dpia.o link_dp_dpia_bw.o link_dp_irq_handler.o  link_dp_phy.o link_dp_training.o link_dp_training_128b_132b.o  link_dp_training_8b_10b.o link_dp_training_auxless.o  link_dp_training_dpia.o link_dp_training_fixed_vs_pe_retimer.o  link_dpcd.o link_edp_panel_control.o link_hpd.o  dcn20_mmhubbub.o dcn32_mmhubbub.o dcn35_mmhubbub.o  dcn10_mpc.o dcn20_mpc.o dcn30_mpc.o dcn32_mpc.o dcn401_mpc.o  dcn10_opp.o dcn20_opp.o dcn35_opp.o dcn10_optc.o  dcn20_optc.o dcn201_optc.o dcn30_optc.o dcn301_optc.o  dcn31_optc.o dcn314_optc.o dcn32_optc.o dcn35_optc.o  dcn401_optc.o dcn35_pg_cntl.o dce100_resource.o  dce110_resource.o dce112_resource.o dce120_resource.o  dce80_resource.o dcn10_resource.o dcn20_resource.o  dcn201_resource.o dcn21_resource.o dcn30_resource.o  dcn301_resource.o dcn302_resource.o dcn303_resource.o  dcn31_resource.o dcn314_resource.o dcn315_resource.o  dcn316_resource.o dcn32_resource.o dcn32_resource_helpers.o  dcn321_resource.o dcn35_resource.o dcn351_resource.o  dcn36_resource.o dcn401_resource.o  dcn401_soc_and_ip_translator.o soc_and_ip_translator.o  dc_spl.o dc_spl_filters.o dc_spl_isharp_filters.o  dc_spl_scl_easf_filters.o dc_spl_scl_filters.o  spl_custom_float.o spl_fixpt31_32.o virtual_link_encoder.o  virtual_link_hwss.o virtual_stream_encoder.o dmub_dcn20.o  dmub_dcn21.o dmub_dcn30.o dmub_dcn301.o dmub_dcn302.o  dmub_dcn303.o dmub_dcn31.o dmub_dcn314.o dmub_dcn315.o  dmub_dcn316.o dmub_dcn32.o dmub_dcn35.o dmub_dcn351.o  dmub_dcn36.o dmub_dcn401.o dmub_reg.o dmub_srv.o  dmub_srv_stat.o color_gamma.o color_table.o freesync.o  hdcp.o hdcp1_execution.o hdcp1_transition.o hdcp2_execution.o  hdcp2_transition.o hdcp_ddc.o hdcp_log.o hdcp_psp.o  info_packet.o power_helpers.o amdgpu_dpm.o  amdgpu_dpm_internal.o amdgpu_pm.o legacy_dpm.o  amd_powerplay.o ci_baco.o common_baco.o fiji_baco.o  hardwaremanager.o hwmgr.o polaris_baco.o pp_overdriver.o  pp_psm.o ppatomctrl.o ppatomfwctrl.o pppcielanes.o  process_pptables_v1_0.o processpptables.o smu10_hwmgr.o  smu7_baco.o smu7_clockpowergating.o smu7_hwmgr.o  smu7_powertune.o smu7_thermal.o smu8_hwmgr.o smu9_baco.o  smu_helper.o tonga_baco.o vega10_baco.o vega10_hwmgr.o  vega10_powertune.o vega10_processpptables.o vega10_thermal.o  vega12_baco.o vega12_hwmgr.o vega12_processpptables.o  vega12_thermal.o vega20_baco.o vega20_hwmgr.o  vega20_powertune.o vega20_processpptables.o vega20_thermal.o  ci_smumgr.o fiji_smumgr.o iceland_smumgr.o polaris10_smumgr.o  smu10_smumgr.o smu7_smumgr.o smu8_smumgr.o smu9_smumgr.o  smumgr.o tonga_smumgr.o vega10_smumgr.o vega12_smumgr.o  vega20_smumgr.o vegam_smumgr.o amdgpu_smu.o arcturus_ppt.o  cyan_skillfish_ppt.o navi10_ppt.o sienna_cichlid_ppt.o  smu_v11_0.o vangogh_ppt.o renoir_ppt.o smu_v12_0.o  aldebaran_ppt.o smu_v13_0.o smu_v13_0_0_ppt.o  smu_v13_0_12_ppt.o smu_v13_0_4_ppt.o smu_v13_0_5_ppt.o  smu_v13_0_6_ppt.o smu_v13_0_7_ppt.o yellow_carp_ppt.o  smu_v14_0.o smu_v14_0_0_ppt.o smu_v14_0_2_ppt.o smu_cmn.o  pci_machdep.o pciide_machdep.o vga_post.o pchb.o amas.o  agp_machdep.o cardslot.o cardbus.o cardbus_map.o  cardbus_exrom.o rbus.o com_cardbus.o if_xl_cardbus.o  if_dc_cardbus.o if_fxp_cardbus.o if_rl_cardbus.o  if_re_cardbus.o if_ath_cardbus.o if_athn_cardbus.o  if_atw_cardbus.o if_rtw_cardbus.o if_ral_cardbus.o  if_acx_cardbus.o if_pgt_cardbus.o ehci_cardbus.o  ohci_cardbus.o uhci_cardbus.o if_malo_cardbus.o  if_bwi_cardbus.o rbus_machdep.o pcmcia.o pcmcia_cis.o  pcmcia_cis_quirks.o if_ep_pcmcia.o if_ne_pcmcia.o  aic_pcmcia.o com_pcmcia.o wdc_pcmcia.o if_sm_pcmcia.o  if_xe.o if_wi_pcmcia.o if_malo.o if_an_pcmcia.o pcib.o  amdpcib.o tcpcib.o aapic.o hme.o if_hme_pci.o isa.o  isadma.o fdc.o fd.o com_isa.o pckbc_isa.o vga_isa.o  wdc_isa.o mpu401.o mpu_isa.o pcppi.o spkr.o lpt_isa.o  wbsio.o sch311x.o lm78_isa.o it.o uguru.o aps.o  isa_machdep.o wsdisplay.o wsdisplay_compat_usl.o wsevent.o  wskbd.o wskbdutil.o wsmouse.o wstpad.o wsmux.o wsemulconf.o  wsemul_subr.o wsemul_vt100.o wsemul_vt100_subr.o  wsemul_vt100_chars.o wsemul_vt100_keys.o pckbd.o  wskbdmap_mfii.o pms.o wscons_machdep.o skgpio.o pctr.o  nvram.o hid.o hidkbd.o hidms.o hidmt.o hidcc.o usb.o  usbdi.o usbdi_util.o usb_mem.o usb_subr.o usb_quirks.o  uhub.o uaudio.o uvideo.o utvfu.o udl.o umidi.o  umidi_quirks.o ucom.o ugen.o uhidev.o uhid.o fido.o ujoy.o  ukbdmap.o ukbd.o ums.o umt.o uts.o ubcmtp.o ucycom.o  uslhcom.o ulpt.o umass.o umass_quirks.o umass_scsi.o  uthum.o ugold.o utrh.o uoak_subr.o uoakrh.o uoaklux.o  uoakv.o uonerng.o urng.o udcf.o umbg.o uvisor.o udsbr.o  utwitch.o if_aue.o if_axe.o if_axen.o if_smsc.o if_cue.o  if_kue.o if_cdce.o if_urndis.o if_mos.o if_mue.o if_udav.o  if_upl.o if_ugl.o if_url.o if_ure.o if_uaq.o umodem.o  uftdi.o uplcom.o umct.o uvscom.o ubsa.o ukspan.o uslcom.o  uark.o moscom.o umcs.o uscom.o ucrcom.o uxrcom.o uipaq.o  umsm.o uchcom.o uticom.o if_wi_usb.o if_atu.o if_ral.o  if_rum.o if_run.o if_mtw.o if_zyd.o if_upgt.o if_urtw.o  if_urtwn.o if_rsu.o if_otus.o if_umb.o if_uath.o  if_athn_usb.o uow.o uberry.o upd.o uwacom.o if_bwfm_usb.o  umstc.o uhidpp.o ucc.o i2c.o i2c_exec.o i2c_scan.o  i2c_bitbang.o lm75.o lm93.o lm87.o maxim6690.o ad741x.o  adm1021.o adm1024.o adm1025.o adm1030.o adm1031.o ds1631.o  adt7460.o lm78_i2c.o adm1026.o w83793g.o w83795g.o  asc7621.o asc7611.o spdmem_i2c.o sdtemp.o lis331dl.o  ihidev.o ikbd.o ims.o imt.o iatp.o ietp.o bmc150.o icc.o  gpio.o acpi.o acpiutil.o dsdt.o acpidebug.o acpitimer.o  acpiac.o acpibat.o acpibtn.o acpicmos.o acpihpet.o acpiec.o  acpihid.o acpitz.o acpimadt.o acpimcfg.o acpiprt.o  acpidmar.o acpidock.o abl.o asmc.o acpiasus.o  acpithinkpad.o acpitoshiba.o acpisony.o acpivideo.o  acpivout.o acpipwrres.o atk0110.o aplgpio.o bytgpio.o  chvgpio.o glkgpio.o pchgpio.o tipmic.o ccpmic.o com_acpi.o  sdhc_acpi.o dwiic_acpi.o ispi_acpi.o acpicbkbd.o acpials.o  tpm.o acpihve.o acpisbs.o acpisurface.o ipmi_acpi.o  amdgpio.o inthid.o iosf_acpi.o intelpmc.o amdpmc.o  pckbc_acpi.o acpi_machdep.o acpi_wakecode.o acpi_x86.o  acpi_apm.o acpicpu_x86.o acpipci.o efi.o efi_machdep.o  vmm.o vmm_machdep.o vmm_support.o sdmmc.o sdmmc_cis.o  sdmmc_io.o sdmmc_mem.o sdmmc_scsi.o if_bwfm_sdio.o onewire.o  onewire_subr.o owid.o owsbm.o owtemp.o owctr.o param.o ioconf.o vers.o | tr " " "\\n" | sort -R > lorder;  ld -T ld.script -X --warn-common -nopie --no-mmap-output-file -o newbsd locore0.o gap.o `cat lorder` swapgeneric.o
+67149 47800 root      2:54PM  S        2  0.0   0:00.05  0.1  4060  1728 sshd-session: root [postauth] (sshd-session)
+54751 67149 root      2:54PM  S        2  0.0   0:00.01  0.1  3772  2024 sshd-session: root@notty (sshd-session)
+52753 54751 root      2:54PM  Sp      18  0.0   0:00.01  0.0   768  1256 ksh -c sh
+43194 52753 root      2:54PM  Sp      18  0.0   0:00.00  0.0   784  1260 sh
+25478 43194 root      2:54PM  Sp      18  0.0   0:00.00  0.0   768  1252 sh -c tools/capture.sh; tools/clientlog.sh
+48810 25478 root      2:54PM  Sp      18  0.0   0:00.02  0.0   872  1264 /bin/sh tools/clientlog.sh
+31120 48810 root      2:54PM  Sp      18  0.0   0:00.01  0.0   908  1264 sh /home/runner/work/xymon-tool-dialect/xymon-tool-dialect/xymon-client/xymonclient-openbsd.sh
+31660 31120 root      2:54PM  RpU/1   64  0.0   0:00.00  0.0  1296  1648 ps -ax -ww -o pid
+89998     1 root      2:54PM  Sp      18  0.0   0:00.00  0.0   892  1260 /bin/ksh /usr/libexec/reorder_kernel
+85629     1 root      2:54PM  S+pU     3  0.0   0:00.01  0.0  1364   800 /usr/libexec/getty std.9600 ttyC0
+ 1401     1 root      2:54PM  S+pU     3  0.0   0:00.01  0.0  1360   796 /usr/libexec/getty std.9600 ttyC1
+93550     1 root      2:54PM  S+pU     3  0.0   0:00.01  0.0  1336   792 /usr/libexec/getty std.9600 ttyC2
+17892     1 root      2:54PM  S+pU     3  0.0   0:00.00  0.0  1356   796 /usr/libexec/getty std.9600 ttyC3
+80320     1 root      2:54PM  S+pU     3  0.0   0:00.00  0.0  1360   792 /usr/libexec/getty std.9600 ttyC5

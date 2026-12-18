@@ -1,25 +1,25 @@
 [date]
-Thu Dec 17 15:44:04 UTC 2026
+Fri Dec 18 14:54:30 UTC 2026
 [uname]
 FreeBSD freebsd 15.2-RELEASE FreeBSD 15.2-RELEASE releng/15.2-n286809-188a89823921 GENERIC amd64
 [uptime]
- 3:44PM  up 8 secs, 1 user, load averages: 0.07, 0.02, 0.01
+ 2:54PM  up 7 secs, 1 user, load averages: 0.07, 0.02, 0.01
 [who]
-root             ttyv0        Dec 17 15:43 
+root             ttyv0        Dec 18 14:54 
 [df]
 Filesystem           Size    Used   Avail Capacity  Mounted on
 /dev/gpt/rootfs      213G    3.2G    193G     2%    /
 /dev/gpt/efiboot0     34M    668k     33M     2%    /boot/efi
 [inode]
 Filesystem        1K-blocks    Used     Avail Capacity iused    ifree %iused  Mounted on
-/dev/gpt/rootfs   208194984 3135448 188403940     2%   50060 26915954    0%   /
+/dev/gpt/rootfs   208194984 3135932 188403456     2%   50098 26915916    0%   /
 [mount]
 /dev/gpt/rootfs on / (ufs, local, noatime, soft-updates)
 devfs on /dev (devfs)
 /dev/gpt/efiboot0 on /boot/efi (msdosfs, local)
 [meminfo]
 Total:6099
-Free:5716
+Free:5712
 [swapinfo]
 Device          1K-blocks     Used    Avail Capacity
 /dev/gpt/swapfs   1048576        0  1048576     0%
@@ -28,11 +28,11 @@ vm.vmtotal:
 System wide totals computed every five seconds: (values in kilobytes)
 ===============================================
 Processes:		(RUNQ: 1 Disk Wait: 0 Page Wait: 0 Sleep: 30)
-Virtual Memory:		(Total: 4833363844K Active: 4833293504K)
-Real Memory:		(Total: 43384K Active: 40384K)
+Virtual Memory:		(Total: 4833364356K Active: 4833294020K)
+Real Memory:		(Total: 43412K Active: 40416K)
 Shared Virtual Memory:	(Total: 86308K Active: 16724K)
-Shared Real Memory:	(Total: 15088K Active: 12180K)
-Free Memory:	5854844K
+Shared Real Memory:	(Total: 15084K Active: 12180K)
+Free Memory:	5852684K
 [ifconfig]
 vtnet0: flags=1008843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,LOWER_UP> metric 0 mtu 1500
 	options=880028<VLAN_MTU,JUMBO_MTU,LINKSTATE,HWSTATS>
@@ -72,28 +72,28 @@ fe80::1%lo0                       link#2                        UHS             
 ff02::/16                         link#2                        URS             lo0
 [ifstat]
 Name     Mtu Network           Address                           Ipkts Ierrs Idrop     Ibytes    Opkts Oerrs     Obytes  Coll
-vtnet0  1500 <Link#1>          52:54:00:12:34:56                  1420     0     0    1838696      819     0      99447     0
+vtnet0  1500 <Link#1>          52:54:00:12:34:56                  1674     0     0    2193579      946     0     107749     0
 [netstat]
 tcp:
-	794 packets sent
-		153 data packets (54077 bytes)
+	926 packets sent
+		166 data packets (55553 bytes)
 		0 data packets (0 bytes) retransmitted
 		0 data packets unnecessarily retransmitted
 		0 resends initiated by MTU discovery
-		620 ack-only packets (4 delayed)
+		738 ack-only packets (6 delayed)
 		0 URG only packets
 		0 window probe packets
-		16 window update packets
+		17 window update packets
 		5 control packets
-	1397 packets received
-		136 acks (for 54082 bytes)
+	1657 packets received
+		147 acks (for 55558 bytes)
 		0 duplicate acks
 		0 UDP tunneled pkts
 		0 UDP tunneled pkt cnt with errors
 		0 acks for data not yet sent
 		0 acks for data never been sent (ghost acks)
 		0 acks for data being too old
-		1292 packets (1759238 bytes) received in-sequence
+		1534 packets (2100646 bytes) received in-sequence
 		0 completely duplicate packets (0 bytes)
 		0 old duplicate packets
 		0 packets with some dup. data (0 bytes duped)
@@ -115,15 +115,15 @@ tcp:
 	0 listen queue overflows
 	0 ignored RSTs in the windows
 	7 connections established (including accepts)
-		3 times used RTT from hostcache
-		3 times used RTT variance from hostcache
+		2 times used RTT from hostcache
+		2 times used RTT variance from hostcache
 		0 times used slow-start threshold from hostcache
 	9 connections closed (including 1 drop)
 		2 connections updated cached RTT on close
 		2 connections updated cached RTT variance on close
 		0 connections updated cached ssthresh on close
 	0 embryonic connections dropped
-	89 segments updated rtt (of 89 attempts)
+	107 segments updated rtt (of 107 attempts)
 	0 retransmit timeouts
 		0 connections dropped by rexmit timeout
 	0 persist timeouts
@@ -133,8 +133,8 @@ tcp:
 		0 keepalive probes sent
 		0 connections dropped by keepalive
 	0 connections dropped due to exceeding progress time
-	82 correct ACK header predictions
-	1246 correct data packet header predictions
+	101 correct ACK header predictions
+	1496 correct data packet header predictions
 	7 syncache entries added
 		0 retransmitted
 		0 dupsyn
@@ -197,7 +197,7 @@ TCP connection count by state:
 	0 connections in FIN_WAIT_2 state
 	0 connections in TIME_WAIT state
 udp:
-	20 datagrams received
+	13 datagrams received
 	0 with incomplete header
 	0 with bad data length field
 	0 with bad checksum
@@ -206,11 +206,11 @@ udp:
 	2 broadcast/multicast datagrams undelivered
 	0 dropped due to full socket buffers
 	0 not for hashed pcb
-	18 delivered
-	18 datagrams output
+	11 delivered
+	12 datagrams output
 	0 times multicast source filter matched
 ip:
-	1418 total packets received
+	1671 total packets received
 	0 bad header checksums
 	0 with size smaller than minimum
 	0 with data size < data length
@@ -223,13 +223,13 @@ ip:
 	0 fragments dropped (dup or out of space)
 	0 fragments dropped after timeout
 	0 packets reassembled ok
-	1417 packets for this host
+	1670 packets for this host
 	0 packets for unknown/unsupported protocol
 	0 packets forwarded (0 packets fast forwarded)
 	1 packet not forwardable
 	0 packets received for unknown multicast group
 	0 redirects sent
-	812 packets sent from this host
+	938 packets sent from this host
 	0 packets sent with fabricated ip header
 	0 output packets dropped due to no bufs, etc.
 	0 output packets discarded due to no route
@@ -274,7 +274,7 @@ arp:
 	0 ARP replies sent
 	0 ARP requests received
 	2 ARP replies received
-	2 ARP packets received
+	3 ARP packets received
 	0 total packets dropped due to no ARP entry
 	0 ARP entrys timed out
 	0 Duplicate IPs seen
@@ -294,7 +294,7 @@ ip6:
 	0 packets forwarded
 	0 packets not forwardable
 	0 redirects sent
-	4 packets sent from this host
+	5 packets sent from this host
 	0 packets sent with fabricated ip header
 	0 output packets dropped due to no bufs, etc.
 	4 output packets discarded due to no route
@@ -323,7 +323,7 @@ icmp6:
 	0 errors not generated because of rate limitation
 	Output histogram:
 		neighbor solicitation: 1
-		MLDv2 listener report: 3
+		MLDv2 listener report: 4
 	0 messages with bad code fields
 	0 messages < minimum length
 	0 bad checksums
@@ -367,59 +367,59 @@ rip6:
 	0 delivered
 	0 datagrams output
 [ports]
-tcp4           0      0 192.168.122.10.22      192.168.122.2.55208    ESTABLISHED
+tcp4           0      0 192.168.122.10.22      192.168.122.2.33824    ESTABLISHED
 tcp4           0      0 *.22                   *.*                    LISTEN     
 tcp6           0      0 *.22                                          *.*                                           LISTEN     
 [ps]
- PID PPID USER  STARTED STAT PRI   %CPU    TIME %MEM   RSS   VSZ COMMAND
-   0    0 root  15:43   DLs  -15   71.2 0:00.01  0.0  1392     0 [kernel]
-   1    0 root  15:43   SLs   59    0.4 0:00.02  0.0  2340 15220 - /sbin/init
- 746    1 root  15:43   Ss    59    0.6 0:00.00  0.0  2720 14544 |-- dhclient: system.syslog (dhclient)
- 749    1 root  15:43   Ss   -10    0.6 0:00.00  0.0  2908 14544 |-- dhclient: vtnet0 [priv] (dhclient)
- 838    1 _dhcp 15:43   SCs   59    0.7 0:00.00  0.0  2932 14548 |-- dhclient: vtnet0 (dhclient)
- 839    1 root  15:43   Ss     7    0.5 0:00.00  0.1  4152 15916 |-- /sbin/devd
-1133    1 root  15:43   SCs    7    0.5 0:00.00  0.0  3000 14452 |-- /usr/sbin/syslogd -s
-1136    1 root  15:43   S     59    0.4 0:00.00  0.0  2904 14452 |-- syslogd: syslogd.casper (syslogd)
-1137    1 root  15:43   Ss    59    0.4 0:00.00  0.0  2812 14452 |-- syslogd: system.net (syslogd)
-1248    1 ntpd  15:43   Ss     7    1.8 0:00.01  0.1  6020 26500 |-- /usr/sbin/ntpd -p /var/db/ntp/ntpd.pid -c /etc/ntp.conf -f /var/db/ntp/ntpd.drift
-1337    1 root  15:43   Ss    59    0.7 0:00.01  0.2  9808 25380 |-- sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
-1444 1337 root  15:44   Ss    59    0.9 0:00.01  0.2 10836 25876 | `-- sshd-session: root [postauth] (sshd-session)
-1446 1444 root  15:44   S     29    1.0 0:00.00  0.2 11104 25876 |   `-- sshd-session: root@notty (sshd-session)
-1447 1446 root  15:44   Ss    59    1.0 0:00.00  0.1  3200 14772 |     `-- sh
-1450 1447 root  15:44   S     59    1.0 0:00.00  0.1  3184 14772 |       `-- /bin/sh tools/clientlog.sh
-1733 1450 root  15:44   S     59    0.0 0:00.00  0.1  3248 14772 |         `-- sh /home/runner/work/xymon-tool-dialect/xymon-tool-dialect/xymon-client/xymonclient-freebsd.sh
-1768 1733 root  15:44   R     85    0.0 0:00.00  0.1  3172 14892 |           `-- ps -axd -ww -o pid,ppid,user,start,state,pri,pcpu,cputime,pmem,rss,vsz,command
-1345    1 root  15:43   Ss    59    0.6 0:00.00  0.0  2740 14312 |-- /usr/sbin/cron -s
-1392    1 root  15:43   Ss    59    0.5 0:00.00  0.0  2552 14256 |-- logger: system.syslog (logger)
-1385    1 root  15:43   S     59    0.5 0:00.00  0.0  2996 14772 |-- /bin/sh -o verify /etc/rc autoboot
-1387 1385 root  15:43   SC    59    0.5 0:00.00  0.0  2300 14096 | `-- sleep 60
-1386    1 root  15:43   SC    59    0.5 0:00.00  0.0  2568 14256 |-- logger -p daemon.notice -t fsck
-1407    1 root  15:43   Ss+   59    0.4 0:00.00  0.0  2484 14236 |-- /usr/libexec/getty 3wire ttyu0
-1399    1 root  15:43   Ss    59    0.2 0:00.00  0.1  3264 14768 |-- login [pam] (login)
-1408 1399 root  15:43   S+    59    0.2 0:00.00  0.1  3444 14772 | `-- -sh (sh)
-1400    1 root  15:43   Ss+   59    0.2 0:00.00  0.0  2484 14236 |-- /usr/libexec/getty Pc ttyv1
-1401    1 root  15:43   Ss+   59    0.2 0:00.00  0.0  2480 14236 |-- /usr/libexec/getty Pc ttyv2
-1402    1 root  15:43   Ss+   59    0.4 0:00.00  0.0  2476 14236 |-- /usr/libexec/getty Pc ttyv3
-1403    1 root  15:43   Ss+   59    0.4 0:00.00  0.0  2488 14236 |-- /usr/libexec/getty Pc ttyv4
-1404    1 root  15:43   Ss+   59    0.4 0:00.00  0.0  2480 14236 |-- /usr/libexec/getty Pc ttyv5
-1405    1 root  15:43   Ss+   59    0.2 0:00.00  0.0  2480 14236 |-- /usr/libexec/getty Pc ttyv6
-1406    1 root  15:43   Ss+   59    0.4 0:00.00  0.0  2488 14236 `-- /usr/libexec/getty Pc ttyv7
-   2    0 root  15:43   WL   -54    0.0 0:00.01  0.0    64     0 - [clock]
-   3    0 root  15:43   DL   -15    0.0 0:00.00  0.0    80     0 - [crypto]
-   4    0 root  15:43   DL   -15    3.1 0:00.23  0.0    48     0 - [cam]
-   5    0 root  15:43   DL   -54    0.0 0:00.00  0.0    16     0 - [busdma]
-   6    0 root  15:43   DL   -15    0.0 0:00.00  0.0    16     0 - [rand_harvestq]
-   7    0 root  15:43   DL   -15    0.4 0:00.00  0.0    48     0 - [pagedaemon]
-   8    0 root  15:43   DL   -15    0.1 0:00.00  0.0    16     0 - [vmdaemon]
-   9    0 root  15:43   DL   -15    0.7 0:00.00  0.0    80     0 - [bufdaemon]
-  10    0 root  15:43   DL   -15    0.0 0:00.00  0.0    16     0 - [audit]
-  11    0 root  15:43   RNL  199  382.1 0:29.92  0.0    64     0 - [idle]
-  12    0 root  15:43   WL   -54    1.3 0:00.08  0.0   304     0 - [intr]
-  13    0 root  15:43   DL   -13    0.0 0:00.01  0.0    48     0 - [geom]
-  14    0 root  15:43   DL   -54    0.0 0:00.01  0.0    80     0 - [usb]
-  15    0 root  15:43   DL   -15    0.1 0:00.00  0.0    16     0 - [vnlru]
-  16    0 root  15:43   DL    -7    0.1 0:00.00  0.0    16     0 - [syncer]
-1449    0 root  15:44   DL   -13 1482.4 0:00.00  0.0   368     0 - [zfskern]
+ PID PPID USER  STARTED STAT PRI  %CPU    TIME %MEM   RSS   VSZ COMMAND
+   0    0 root  14:54   DLs  -15  60.5 0:00.01  0.0  1392     0 [kernel]
+   1    0 root  14:54   SLs   59   0.3 0:00.03  0.0  2340 15220 - /sbin/init
+ 746    1 root  14:54   Ss    59   0.8 0:00.00  0.0  2724 14544 |-- dhclient: system.syslog (dhclient)
+ 749    1 root  14:54   Ss   -10   0.8 0:00.00  0.0  2912 14544 |-- dhclient: vtnet0 [priv] (dhclient)
+ 838    1 _dhcp 14:54   SCs   59   1.0 0:00.00  0.0  2936 14548 |-- dhclient: vtnet0 (dhclient)
+ 839    1 root  14:54   Ss    11   0.8 0:00.00  0.1  4140 15916 |-- /sbin/devd
+1133    1 root  14:54   SCs   11   1.0 0:00.00  0.0  3012 14452 |-- /usr/sbin/syslogd -s
+1136    1 root  14:54   S     59   0.8 0:00.00  0.0  2916 14452 |-- syslogd: syslogd.casper (syslogd)
+1137    1 root  14:54   Ss    59   0.8 0:00.00  0.0  2820 14452 |-- syslogd: system.net (syslogd)
+1248    1 ntpd  14:54   Ss    11   2.0 0:00.01  0.1  6020 26500 |-- /usr/sbin/ntpd -p /var/db/ntp/ntpd.pid -c /etc/ntp.conf -f /var/db/ntp/ntpd.drift
+1337    1 root  14:54   Ss    59   1.3 0:00.02  0.2  9796 25380 |-- sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
+1436 1337 root  14:54   Ss    59   0.0 0:00.01  0.2 10832 25876 | `-- sshd-session: root [postauth] (sshd-session)
+1438 1436 root  14:54   S     59   0.0 0:00.00  0.2 11100 25876 |   `-- sshd-session: root@notty (sshd-session)
+1439 1438 root  14:54   Ss    59   0.0 0:00.00  0.1  3204 14772 |     `-- sh
+1442 1439 root  14:54   S     59   0.0 0:00.00  0.1  3188 14772 |       `-- /bin/sh tools/clientlog.sh
+1722 1442 root  14:54   S     59   0.0 0:00.00  0.1  3268 14772 |         `-- sh /home/runner/work/xymon-tool-dialect/xymon-tool-dialect/xymon-client/xymonclient-freebsd.sh
+1757 1722 root  14:54   R     85   0.0 0:00.00  0.1  3176 14892 |           `-- ps -axd -ww -o pid,ppid,user,start,state,pri,pcpu,cputime,pmem,rss,vsz,command
+1345    1 root  14:54   Ss    59   0.8 0:00.00  0.0  2736 14312 |-- /usr/sbin/cron -s
+1392    1 root  14:54   Ss    59   0.8 0:00.00  0.0  2544 14256 |-- logger: system.syslog (logger)
+1385    1 root  14:54   S     59   0.8 0:00.00  0.0  2992 14772 |-- /bin/sh -o verify /etc/rc autoboot
+1387 1385 root  14:54   SC    59   0.8 0:00.00  0.0  2300 14096 | `-- sleep 60
+1386    1 root  14:54   SC    59   0.8 0:00.00  0.0  2560 14256 |-- logger -p daemon.notice -t fsck
+1407    1 root  14:54   Ss+   59   0.5 0:00.00  0.0  2480 14236 |-- /usr/libexec/getty 3wire ttyu0
+1399    1 root  14:54   Ss    59   0.5 0:00.01  0.1  3276 14768 |-- login [pam] (login)
+1408 1399 root  14:54   S+    59   0.5 0:00.01  0.1  3452 14772 | `-- -sh (sh)
+1400    1 root  14:54   Ss+   59   0.3 0:00.00  0.0  2488 14236 |-- /usr/libexec/getty Pc ttyv1
+1401    1 root  14:54   Ss+   59   0.3 0:00.00  0.0  2488 14236 |-- /usr/libexec/getty Pc ttyv2
+1402    1 root  14:54   Ss+   59   0.5 0:00.00  0.0  2492 14236 |-- /usr/libexec/getty Pc ttyv3
+1403    1 root  14:54   Ss+   59   0.3 0:00.00  0.0  2488 14236 |-- /usr/libexec/getty Pc ttyv4
+1404    1 root  14:54   Ss+   59   0.3 0:00.00  0.0  2484 14236 |-- /usr/libexec/getty Pc ttyv5
+1405    1 root  14:54   Ss+   59   0.5 0:00.00  0.0  2492 14236 |-- /usr/libexec/getty Pc ttyv6
+1406    1 root  14:54   Ss+   59   0.5 0:00.00  0.0  2488 14236 `-- /usr/libexec/getty Pc ttyv7
+   2    0 root  14:54   WL   -54   0.0 0:00.02  0.0    64     0 - [clock]
+   3    0 root  14:54   DL   -15   0.0 0:00.00  0.0    80     0 - [crypto]
+   4    0 root  14:54   DL   -15   4.1 0:00.24  0.0    48     0 - [cam]
+   5    0 root  14:54   DL   -54   0.0 0:00.00  0.0    16     0 - [busdma]
+   6    0 root  14:54   DL   -15   0.0 0:00.00  0.0    16     0 - [rand_harvestq]
+   7    0 root  14:54   DL   -15   0.4 0:00.00  0.0    48     0 - [pagedaemon]
+   8    0 root  14:54   DL   -15   0.1 0:00.00  0.0    16     0 - [vmdaemon]
+   9    0 root  14:54   DL   -15   0.7 0:00.00  0.0    80     0 - [bufdaemon]
+  10    0 root  14:54   DL   -15   0.0 0:00.00  0.0    16     0 - [audit]
+  11    0 root  14:54   RNL  199 368.5 0:21.04  0.0    64     0 - [idle]
+  12    0 root  14:54   WL   -54   1.8 0:00.10  0.0   304     0 - [intr]
+  13    0 root  14:54   DL   -13   0.0 0:00.01  0.0    48     0 - [geom]
+  14    0 root  14:54   DL   -54   0.1 0:00.01  0.0    80     0 - [usb]
+  15    0 root  14:54   DL   -15   0.1 0:00.00  0.0    16     0 - [vnlru]
+  16    0 root  14:54   DL    -7   0.1 0:00.00  0.0    16     0 - [syncer]
+1441    0 root  14:54   DL   -13   0.0 0:00.00  0.0   368     0 - [zfskern]
 [pkg]
 FreeBSD-acct-15.2
 FreeBSD-acct-dbg-15.2
