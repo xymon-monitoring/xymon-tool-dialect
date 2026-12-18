@@ -1,0 +1,5 @@
+Thank you for this, and for #1090 before it: the formula, the tests on 9.5, 10.2, 11.1 and i386, and the comparison with `vmstat -s` made the problem easy to follow and to check.
+
+I am still working through it. A first attempt is in #1100: it computes the same Actual figure on the server, from the native output of `vmstat -s` and `sysctl hw.physmem64`, with your formula, following #1066. Measured at the same moment against your helper on NetBSD 9.5, 10.2 and 11.1, the Actual figures are identical (286M, 336M, 337M). #1100 is built on #1099, which adds the readers it uses; #1104 does the same for OpenBSD. Its second commit stops the client from sending `[meminfo]` and removes `netbsd-meminfo`, the helper this pull request changes.
+
+It is a bit early to move forward with it, but it can already be tested. I would also value your view on the direction of #1066, the client sending each tool's own output and the server computing the figures, which I would like to apply to all of the client's output.
