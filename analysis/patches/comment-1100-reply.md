@@ -1,6 +1,6 @@
-Thank you for building and running it on four VMs, the i386 one included, and for the file test: the Actual row moving the right way under a 350 MB file is the check I could not make myself.
+Thank you for testing it, on four VMs with the i386 one, and for telling me what could be improved. I am still playing with it, but your suggestion is already implemented.
 
-On your question: yes, that was a gap. With no `[meminfo]` to go back to, a `[vmstat-s]` missing a line gave no memory status and nothing in the log. Now each row comes from its own figures, and what is missing is said, as #994 does for a df column. With your case, `cached file pages` removed, the rows that do not need it are still shown and judged:
+With no `[meminfo]` to go back to, a `[vmstat-s]` missing a line gave no memory status and nothing in the log. Now each row comes from its own figures, and what is missing is said, as #994 does for a df column. With your case, `cached file pages` removed, the rows that do not need it are still shown and judged:
 
 ```
 status host.memory yellow ... - Memory data incomplete
