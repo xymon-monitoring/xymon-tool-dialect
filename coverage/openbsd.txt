@@ -11,3 +11,4 @@ openbsd	ncpu	sysctl	openbsd	8.0	openbsd
 openbsd	memstat	vmstat	openbsd	8.0	openbsd
 openbsd	physmem	sysctl	openbsd	8.0	openbsd
 openbsd	memory-fix	sh	openbsd	8.0	openbsd
+openbsd	diskstats	iostat	openbsd	8.0	openbsd

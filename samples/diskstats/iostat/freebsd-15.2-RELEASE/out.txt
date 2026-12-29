@@ -1,0 +1,5 @@
+                        extended device statistics  
+device           r/i         w/i         kr/i         kw/i qlen   tsvc_t/i      sb/i  
+vtbd0         1409.0        26.0      30928.0        944.0    0        0.2       0.2 
+cd0              0.0         0.0          0.0          0.0    0        0.0       0.0 
+pass0            0.0         0.0          0.0          0.0    0        0.0       0.0 

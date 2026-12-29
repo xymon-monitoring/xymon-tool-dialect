@@ -11,3 +11,4 @@ netbsd	ncpu	sysctl	netbsd	9.5	netbsd-9
 netbsd	memstat	vmstat	netbsd	9.5	netbsd-9
 netbsd	physmem	sysctl	netbsd	9.5	netbsd-9
 netbsd	memcmp	sh	netbsd	9.5	netbsd-9
+netbsd	diskstats	iostat	netbsd	9.5	netbsd-9

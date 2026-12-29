@@ -1,0 +1,4 @@
+extended device statistics
+device,r/s,w/s,kr/s,kw/s,wait,actv,wsvc_t,asvc_t,%w,%b
+extended device statistics
+device,r/s,w/s,kr/s,kw/s,wait,actv,wsvc_t,asvc_t,%w,%b

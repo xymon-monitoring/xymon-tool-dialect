@@ -11,3 +11,4 @@ freebsd	ncpu	sysctl	freebsd	15.2-RELEASE	freebsd
 freebsd	memstat	sysctl	freebsd	15.2-RELEASE	freebsd
 freebsd	disk-k	df	freebsd	15.2-RELEASE	freebsd
 freebsd	vmstat	vmstat	freebsd	15.2-RELEASE	freebsd
+freebsd	diskstats	iostat	freebsd	15.2-RELEASE	freebsd
