@@ -15,3 +15,4 @@ memstat|vmstat|vmstat -s
 physmem|sysctl|sysctl hw.physmem
 # fix check (verification only): openbsd-meminfo.c with the 64-bit physmem fix NetBSD got in 2008
 memory-fix|sh|sh tools/fixcheck-openbsd-meminfo.sh
+diskstats|iostat|iostat -D -I
