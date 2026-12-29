@@ -2,6 +2,7 @@ linux	disk	df	gnu-coreutils	9.4	ubuntu:24.04
 linux	inode	df	gnu-coreutils	9.4	ubuntu:24.04
 linux	procs	ps	procps	4.0.4	ubuntu:24.04
 linux	memory	free	procps	4.0.4	ubuntu:24.04
+linux	memory	cat	gnu-coreutils	9.4	ubuntu:24.04
 linux	ports	netstat	net-tools	2.10	ubuntu:24.04
 linux	routes	netstat	net-tools	2.10	ubuntu:24.04
 linux	ifstat	ifconfig	net-tools	2.10	ubuntu:24.04

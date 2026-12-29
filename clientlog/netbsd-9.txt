@@ -1,18 +1,18 @@
 [date]
-Tue Dec 29 20:24:37 UTC 2026
+Tue Dec 29 22:21:42 UTC 2026
 [uname]
 NetBSD localhost 9.5 NetBSD 9.5 (GENERIC) #0: Mon Aug 31 09:15:02 UTC 2026  mkrepro@mkrepro.NetBSD.org:/usr/src/sys/arch/amd64/compile/GENERIC amd64
 [uptime]
- 8:24PM  up 1 min, 0 users, load averages: 0.08, 0.02, 0.01
+10:21PM  up 1 min, 0 users, load averages: 0.00, 0.00, 0.00
 [who]
 [df]
 Filesystem 512-blocks Used Available Capacity Mounted on
-/dev/dk0 400552424 1991472 378533336 0% /
+/dev/dk0 400552424 1991632 378533176 0% /
 tmpfs 3145456 24 3145432 0% /tmp
 tmpfs 3145456 0 3145456 0% /var/shm
 [inode]
 Filesystem   512-blocks       Used      Avail %Cap    iUsed   iAvail %iCap Mounted on
-/dev/dk0      400552424    1991472  378533336   0%    30180 12490778    0% /
+/dev/dk0      400552424    1991632  378533176   0%    30206 12490752    0% /
 tmpfs           3145456         24    3145432   0%        4  1572729    0% /tmp
 tmpfs           3145456          0    3145456   0%        1  1572732    0% /var/shm
 [mount]
@@ -104,24 +104,24 @@ igmp:
 	0 membership reports received for groups to which we belong
 	0 membership reports sent
 tcp:
-	1226 packets sent
-		258 data packets (63510 bytes)
+	1213 packets sent
+		248 data packets (63318 bytes)
 		0 data packets (0 bytes) retransmitted
-		835 ack-only packets (947 delayed)
+		833 ack-only packets (955 delayed)
 		0 URG only packets
 		0 window probe packets
-		100 window update packets
+		99 window update packets
 		33 control packets
 		0 send attempts resulted in self-quench
-	2007 packets received
-		275 acks (for 63539 bytes)
+	2002 packets received
+		265 acks (for 63347 bytes)
 		19 duplicate acks
 		0 acks for unsent data
-		1750 packets (2319557 bytes) received in-sequence
-		1 completely duplicate packet (0 bytes)
+		1757 packets (2328705 bytes) received in-sequence
+		0 completely duplicate packets (0 bytes)
 		0 old duplicate packets
 		0 packets with some dup. data (0 bytes duped)
-		4 out-of-order packets (0 bytes)
+		3 out-of-order packets (0 bytes)
 		0 packets (0 bytes) of data after window
 		0 window probes
 		0 window update packets
@@ -132,10 +132,10 @@ tcp:
 	13 connection requests
 	9 connection accepts
 	22 connections established (including accepts)
-	41 connections closed (including 1 drop)
+	42 connections closed (including 1 drop)
 	0 embryonic connections dropped
 	0 delayed frees of tcpcb
-	249 segments updated rtt (of 249 attempts)
+	250 segments updated rtt (of 250 attempts)
 	0 retransmit timeouts
 		0 connections dropped by rexmit timeout
 	0 persist timeouts (resulting in 0 dropped connections)
@@ -143,9 +143,9 @@ tcp:
 		0 keepalive probes sent
 		0 connections dropped by keepalive
 	0 correct ACK header predictions
-	1680 correct data packet header predictions
-	34 PCB hash misses
-	8 dropped due to no socket
+	1687 correct data packet header predictions
+	30 PCB hash misses
+	6 dropped due to no socket
 	0 connections drained due to memory shortage
 	0 PMTUD blackholes detected
 	0 bad connection attempts
@@ -179,7 +179,7 @@ udp:
 	16 PCB hash misses
 	46 datagrams output
 ip:
-	2058 total packets received
+	2052 total packets received
 	0 bad header checksums
 	0 with size smaller than minimum
 	0 with data size < data length
@@ -194,14 +194,14 @@ ip:
 	0 malformed fragments dropped
 	0 fragments dropped after timeout
 	0 packets reassembled ok
-	2055 packets for this host
+	2050 packets for this host
 	0 packets for unknown/unsupported protocol
 	0 packets forwarded (0 packets fast forwarded)
-	3 packets not forwardable
+	2 packets not forwardable
 	0 redirects sent
 	0 packets no matching gif found
 	0 packets no matching ipsecif found
-	1280 packets sent from this host
+	1266 packets sent from this host
 	0 packets sent with fabricated ip header
 	0 output packets dropped due to no bufs, etc.
 	0 output packets discarded due to no route
@@ -382,24 +382,24 @@ icmp6:
 	0 bad redirect messages
 	0 path MTU changes
 tcp6:
-	1226 packets sent
-		258 data packets (63510 bytes)
+	1213 packets sent
+		248 data packets (63318 bytes)
 		0 data packets (0 bytes) retransmitted
-		835 ack-only packets (947 delayed)
+		833 ack-only packets (955 delayed)
 		0 URG only packets
 		0 window probe packets
-		100 window update packets
+		99 window update packets
 		33 control packets
 		0 send attempts resulted in self-quench
-	2007 packets received
-		275 acks (for 63539 bytes)
+	2002 packets received
+		265 acks (for 63347 bytes)
 		19 duplicate acks
 		0 acks for unsent data
-		1750 packets (2319557 bytes) received in-sequence
-		1 completely duplicate packet (0 bytes)
+		1757 packets (2328705 bytes) received in-sequence
+		0 completely duplicate packets (0 bytes)
 		0 old duplicate packets
 		0 packets with some dup. data (0 bytes duped)
-		4 out-of-order packets (0 bytes)
+		3 out-of-order packets (0 bytes)
 		0 packets (0 bytes) of data after window
 		0 window probes
 		0 window update packets
@@ -410,10 +410,10 @@ tcp6:
 	13 connection requests
 	9 connection accepts
 	22 connections established (including accepts)
-	41 connections closed (including 1 drop)
+	42 connections closed (including 1 drop)
 	0 embryonic connections dropped
 	0 delayed frees of tcpcb
-	249 segments updated rtt (of 249 attempts)
+	250 segments updated rtt (of 250 attempts)
 	0 retransmit timeouts
 		0 connections dropped by rexmit timeout
 	0 persist timeouts (resulting in 0 dropped connections)
@@ -421,9 +421,9 @@ tcp6:
 		0 keepalive probes sent
 		0 connections dropped by keepalive
 	0 correct ACK header predictions
-	1680 correct data packet header predictions
-	34 PCB hash misses
-	8 dropped due to no socket
+	1687 correct data packet header predictions
+	30 PCB hash misses
+	6 dropped due to no socket
 	0 connections drained due to memory shortage
 	0 PMTUD blackholes detected
 	0 bad connection attempts
@@ -609,34 +609,33 @@ ddp:
 	0 packets dropped due to no socket space 
 [ifstat]
 Name  Mtu   Network       Address               Ibytes     Obytes
-wm0   1500  fe80::/64     fe80::5054:ff:fe1    2436517     135427
-wm0   1500  192.168.122/2 192.168.122.10       2436517     135427
+wm0   1500  fe80::/64     fe80::5054:ff:fe1    2445269     134479
+wm0   1500  192.168.122/2 192.168.122.10       2445269     134479
 [ports]
-tcp        0      0  192.168.122.10.22      192.168.122.2.45854    ESTABLISHED
+tcp        0      0  192.168.122.10.22      192.168.122.2.53524    ESTABLISHED
 tcp        0      0  192.168.122.10.65523   132.227.74.11.80       TIME_WAIT
 tcp        0      0  192.168.122.10.65524   132.227.74.11.80       TIME_WAIT
 tcp        0      0  192.168.122.10.65525   132.227.74.11.80       TIME_WAIT
-tcp        0      0  192.168.122.10.65530   132.227.74.11.80       TIME_WAIT
 tcp        0      0  *.22                   *.*                    LISTEN
 tcp6       0      0  *.22                   *.*                    LISTEN
 [ps]
-PID PPID USER STARTED STAT PRI %CPU    TIME %MEM   RSS   VSZ COMMAND
-  0    0 root  8:24PM OKl    0  0.0 0:00.44  0.2 10908     0 [system]
-  1    0 root  8:24PM Ss    85  0.0 0:00.00  0.0  1632 19864 init 
-240    1 root  8:24PM Ss    85  0.0 0:00.00  0.0  1524 18780 dhcpcd: [master] [ip4] 
-277    1 root  8:24PM Ss    85  0.0 0:00.01  0.0  2308 32580 /usr/sbin/syslogd -s 
-311    1 root  8:24PM Ss    85  0.0 0:00.01  0.3 15980 30696 /usr/sbin/ntpd -p /var/run/ntpd.pid 
-422    1 root  8:24PM Ss    85  0.0 0:00.00  0.0  1372 19704 /usr/sbin/powerd 
-434    1 root  8:24PM Ss    85  0.0 0:00.00  0.1  3252 71688 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
-490    1 root  8:24PM Ss    85  0.0 0:00.00  0.0  1448 23136 /usr/sbin/inetd -l 
-508    1 root  8:24PM Ss    85  0.0 0:00.00  0.0  1624 20048 /usr/sbin/cron 
-536  311 root  8:24PM S     85  0.0 0:00.00  0.0  2484 30828 ntpd: asynchronous dns resolver 
-566  639 root  8:24PM Ss    85  0.0 0:00.00  0.0  1932 22268 sh 
-639  434 root  8:24PM Ss    85  0.0 0:00.01  0.1  7044 86460 sshd: root@notty 
-718  566 root  8:24PM S     85  0.0 0:00.00  0.0  1912 23044 /bin/sh tools/clientlog.sh 
-731  941 root  8:24PM O     43  0.0 0:00.00  0.0  1796 24992 ps -ax -ww -o pid,ppid,user,start,state,pri,pcpu,cputime,pmem,rss,vsz,args 
-941  718 root  8:24PM S     85  0.0 0:00.00  0.0  2044 22620 sh /home/runner/work/xymon-tool-dialect/xymon-tool-dialect/xymon-client/xymonclient-netbsd.sh 
-409    1 root  8:24PM Ss+   85  0.0 0:00.01  0.0  1644 19800 /usr/libexec/getty Pc constty 
-510    1 root  8:24PM Ss+   85  0.0 0:00.00  0.0  1644 19796 /usr/libexec/getty Pc ttyE1 
-515    1 root  8:24PM Ss+   85  0.0 0:00.01  0.0  1640 19840 /usr/libexec/getty Pc ttyE2 
-468    1 root  8:24PM Ss+   85  0.0 0:00.00  0.0  1640 19796 /usr/libexec/getty Pc ttyE3 
+ PID PPID USER STARTED STAT PRI %CPU    TIME %MEM   RSS   VSZ COMMAND
+   0    0 root 10:21PM OKl    0  0.0 0:00.78  0.2 10956     0 [system]
+   1    0 root 10:21PM Ss    85  0.0 0:00.00  0.0  1632 19864 init 
+ 240    1 root 10:21PM Ss    85  0.0 0:00.00  0.0  1516 18780 dhcpcd: [master] [ip4] 
+ 277    1 root 10:21PM Ss    85  0.0 0:00.01  0.0  2304 32576 /usr/sbin/syslogd -s 
+ 422    1 root 10:21PM Ss    85  0.0 0:00.00  0.0  1364 19700 /usr/sbin/powerd 
+ 430    1 root 10:21PM Ss    85  0.0 0:00.01  0.3 15980 30696 /usr/sbin/ntpd -p /var/run/ntpd.pid 
+ 434    1 root 10:21PM Ss    85  0.0 0:00.00  0.1  3240 74252 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
+ 490    1 root 10:21PM Ss    85  0.0 0:00.00  0.0  1448 22880 /usr/sbin/inetd -l 
+ 491  430 root 10:21PM S     85  0.0 0:00.00  0.0  2480 30828 ntpd: asynchronous dns resolver 
+ 508    1 root 10:21PM Ss    85  0.0 0:00.00  0.0  1632 20048 /usr/sbin/cron 
+ 598  730 root 10:21PM Ss    83  0.0 0:00.00  0.0  1928 23860 sh 
+ 709  598 root 10:21PM S     83  0.0 0:00.00  0.0  1904 22288 /bin/sh tools/clientlog.sh 
+ 721 1277 root 10:21PM O     25  0.0 0:00.00  0.0  1784 22124 ps -ax -ww -o pid,ppid,user,start,state,pri,pcpu,cputime,pmem,rss,vsz,args 
+ 730  434 root 10:21PM Ss    84  0.0 0:00.02  0.1  7036 86460 sshd: root@notty 
+1277  709 root 10:21PM S     76  0.0 0:00.00  0.0  2044 22616 sh /home/runner/work/xymon-tool-dialect/xymon-tool-dialect/xymon-client/xymonclient-netbsd.sh 
+ 409    1 root 10:21PM Ss+   85  0.0 0:00.01  0.0  1640 19796 /usr/libexec/getty Pc constty 
+ 510    1 root 10:21PM Ss+   85  0.0 0:00.01  0.0  1644 22324 /usr/libexec/getty Pc ttyE1 
+ 515    1 root 10:21PM Ss+   85  0.0 0:00.00  0.0  1640 19796 /usr/libexec/getty Pc ttyE2 
+ 468    1 root 10:21PM Ss+   85  0.0 0:00.01  0.0  1640 22296 /usr/libexec/getty Pc ttyE3 

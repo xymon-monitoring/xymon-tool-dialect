@@ -1,16 +1,16 @@
 [date]
-Tue Dec 29 20:23:45 UTC 2026
+Tue Dec 29 22:20:49 UTC 2026
 [uname]
-Linux aa4c354f7af4 7.0.0-1024-azure x86_64
+Linux dd7794b241da 7.0.0-1024-azure x86_64
 [osversion]
 [uptime]
- 20:23:45 up 5 min,  0 users,  load average: 0.88, 0.40, 0.18
+ 22:20:49 up 0 min,  0 users,  load average: 1.96, 0.47, 0.15
 [who]
 [df]
 Filesystem 1024-blocks Used Available Capacity Mounted on
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/root            151361008  61330492  90014132  41% /w
+/dev/root            151361008  61330500  90014124  41% /w
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -21,7 +21,7 @@ tmpfs                    65536         0     65536   0% /proc/timer_list
 Filesystem Inodes Used Available Capacity Mounted on
 tmpfs                  2045825        16   2045809   0% /dev
 shm                    2045825         1   2045824   0% /dev/shm
-/dev/root             18690560   1074619  17615941   6% /w
+/dev/root             18690560   1074645  17615915   6% /w
 tmpfs                        1         1         0 100% /proc/acpi
 tmpfs                  2045825        16   2045809   0% /proc/interrupts
 tmpfs                  2045825        16   2045809   0% /proc/kcore
@@ -56,16 +56,16 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16366600     1006324    13607448       45180     1752828    15008308
+Mem:       16366604     1042628    13571472       47144     1752504    14970000
 Swap:       3145724           0     3145724
 [ifconfig]
-eth0      Link encap:Ethernet  HWaddr F2:01:08:19:FC:67  
+eth0      Link encap:Ethernet  HWaddr 36:EA:EB:64:F5:61  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:10 errors:0 dropped:0 overruns:0 frame:0
+          RX packets:11 errors:0 dropped:0 overruns:0 frame:0
           TX packets:3 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:952 (952.0 B)  TX bytes:126 (126.0 B)
+          RX bytes:1042 (1.0 KiB)  TX bytes:126 (126.0 B)
 
 lo        Link encap:Local Loopback  
           inet addr:127.0.0.1  Mask:255.0.0.0
@@ -86,13 +86,13 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address                                       Foreign Address                                     State       
 [ifstat]
-eth0      Link encap:Ethernet  HWaddr F2:01:08:19:FC:67  
+eth0      Link encap:Ethernet  HWaddr 36:EA:EB:64:F5:61  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:10 errors:0 dropped:0 overruns:0 frame:0
+          RX packets:11 errors:0 dropped:0 overruns:0 frame:0
           TX packets:3 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:952 (952.0 B)  TX bytes:126 (126.0 B)
+          RX bytes:1042 (1.0 KiB)  TX bytes:126 (126.0 B)
 
 lo        Link encap:Local Loopback  
           inet addr:127.0.0.1  Mask:255.0.0.0
@@ -109,9 +109,9 @@ unused devices: <none>
 [ps]
 PID   USER     TIME  CMD
     1 root      0:00 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
-  257 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
-  272 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
-  362 root      0:00 ps ww
-  363 root      0:00 sed -e 1s/COMMAND/CMD/
+  276 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
+  291 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
+  381 root      0:00 ps ww
+  382 root      0:00 sed -e 1s/COMMAND/CMD/
 [vmstat]
 sh: vmstat: not found

@@ -1,4 +1,4 @@
-# generated from xymon dc22fa91a0ec2f99df385179962ba788b4e73fa7: unix_ports_report() calls in xymond/client/*.c
+# generated from xymon 18e7e4cb743dba38111e05a57707661f510262fd: unix_ports_report() calls in xymond/client/*.c
 # match = positional 0-based column indices, no header (unix_ports_report)
 # os	localcol	remotecol	statecol
 aix	3	4	5

@@ -2,6 +2,7 @@ linux	disk	df	gnu-coreutils	8.32	rockylinux:9
 linux	inode	df	gnu-coreutils	8.32	rockylinux:9
 linux	procs	ps	procps	3.3.17	rockylinux:9
 linux	memory	free	procps	3.3.17	rockylinux:9
+linux	memory	cat	gnu-coreutils	8.32	rockylinux:9
 linux	ports	netstat	net-tools	2.10-alpha	rockylinux:9
 linux	routes	netstat	net-tools	2.10-alpha	rockylinux:9
 linux	ifstat	ifconfig	unknown	unknown	rockylinux:9
