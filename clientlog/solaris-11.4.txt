@@ -1,54 +1,54 @@
 [date]
-Tue Dec 29 11:10:11 2026
+Tue Dec 29 18:13:38 2026
 [uname]
 SunOS solaris 5.11 11.4.90.212.0 i86pc i386 i86pc kvm
 [uptime]
- 11:10am  up< 1 minute,   0 users,  load average: 0.70, 0.17, 0.06
+  6:13pm  up 1 min(s),  0 users,  load average: 0.70, 0.17, 0.05
 [who]
 [df]
 Filesystem           1024-blocks        Used   Available Capacity  Mounted on
-rpool/ROOT/11.4.90.212.0   206160192     2241073   198217742     2%    /
-rpool                  206160192        8480   198217742     1%    /rpool
-rpool/ROOT/11.4.90.212.0/var   206160192      139924   198217742     1%    /var
-rpool/VARSHARE         206160192        2160   198217742     1%    /var/share
-rpool/VARSHARE/tmp     206160192          31   198217742     1%    /var/tmp
-rpool/VARSHARE/kvol    206160192          31   198217742     1%    /var/share/kvol
-rpool/VARSHARE/zones   206160192          31   198217742     1%    /system/zones
-rpool/VARSHARE/cores   206160192          31   198217742     1%    /var/share/cores
-rpool/VARSHARE/crash   206160192          31   198217742     1%    /var/share/crash
-rpool/export           206160192          32   198217742     1%    /export
-rpool/VARSHARE/sstore   206160192        1550   198217742     1%    /var/share/sstore/repo
-rpool/export/home      206160192          31   198217742     1%    /export/home
-rpool/VARSHARE/pkg     206160192          32   198217742     1%    /var/share/pkg
-rpool/VARSHARE/pkg/repositories   206160192          31   198217742     1%    /var/share/pkg/repositories
+rpool/ROOT/11.4.90.212.0   206160192     2241809   198216773     2%    /
+rpool                  206160192        8480   198216773     1%    /rpool
+rpool/ROOT/11.4.90.212.0/var   206160192      139921   198216773     1%    /var
+rpool/VARSHARE         206160192        2161   198216773     1%    /var/share
+rpool/VARSHARE/tmp     206160192          31   198216773     1%    /var/tmp
+rpool/VARSHARE/kvol    206160192          31   198216773     1%    /var/share/kvol
+rpool/VARSHARE/zones   206160192          31   198216773     1%    /system/zones
+rpool/VARSHARE/cores   206160192          31   198216773     1%    /var/share/cores
+rpool/VARSHARE/crash   206160192          31   198216773     1%    /var/share/crash
+rpool/export           206160192          32   198216773     1%    /export
+rpool/VARSHARE/sstore   206160192        1550   198216773     1%    /var/share/sstore/repo
+rpool/export/home      206160192          31   198216773     1%    /export/home
+rpool/VARSHARE/pkg     206160192          32   198216773     1%    /var/share/pkg
+rpool/VARSHARE/pkg/repositories   206160192          31   198216773     1%    /var/share/pkg/repositories
 /dev                           0           0           0     0%    /dev
 [inode]
 [mount]
 / on rpool/ROOT/11.4.90.212.0 read/write/setuid/devices/rstchown/dev=37d0002 on Thu Jan  1 00:00:00 1970
-/dev on /dev read/write/setuid/devices/rstchown/dev=ffe40000 on Tue Dec 29 11:09:41 2026
-/dev/fd on fd read/write/setuid/devices/rstchown/dev=ffe00001 on Tue Dec 29 11:09:41 2026
-/devices on /devices read/write/setuid/devices/rstchown/dev=ffec0000 on Tue Dec 29 11:09:41 2026
-/etc/dfs/sharetab on sharefs read/write/setuid/devices/rstchown/dev=ffd80001 on Tue Dec 29 11:09:41 2026
-/etc/mnttab on mnttab read/write/setuid/devices/rstchown/dev=ffd40001 on Tue Dec 29 11:09:41 2026
-/proc on proc read/write/setuid/devices/rstchown/dev=fff00000 on Tue Dec 29 11:09:41 2026
-/system/contract on ctfs read/write/setuid/devices/rstchown/dev=ffd00001 on Tue Dec 29 11:09:41 2026
-/system/object on objfs read/write/setuid/devices/rstchown/dev=ffcc0001 on Tue Dec 29 11:09:41 2026
-/system/volatile on swap read/write/setuid/devices/rstchown/xattr/dev=ffc80001 on Tue Dec 29 11:09:41 2026
-/tmp on swap read/write/setuid/devices/rstchown/xattr/dev=ffc80002 on Tue Dec 29 11:09:41 2026
-/rpool on rpool read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d0003 on Tue Dec 29 11:09:41 2026
-/var on rpool/ROOT/11.4.90.212.0/var read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d0004 on Tue Dec 29 11:09:41 2026
-/lib/libc.so.1 on /usr/lib/libc/libc_hwcap2.so.1 read/write/setuid/devices/rstchown/dev=37d0002 on Tue Dec 29 11:09:43 2026
-/var/share on rpool/VARSHARE read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d0005 on Tue Dec 29 11:09:48 2026
-/var/tmp on rpool/VARSHARE/tmp read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d0006 on Tue Dec 29 11:09:48 2026
-/var/share/kvol on rpool/VARSHARE/kvol read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d0007 on Tue Dec 29 11:09:48 2026
-/system/zones on rpool/VARSHARE/zones read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d0008 on Tue Dec 29 11:09:48 2026
-/var/share/cores on rpool/VARSHARE/cores read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d0009 on Tue Dec 29 11:09:48 2026
-/var/share/crash on rpool/VARSHARE/crash read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d000a on Tue Dec 29 11:09:48 2026
-/export on rpool/export read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d000b on Tue Dec 29 11:09:55 2026
-/var/share/sstore/repo on rpool/VARSHARE/sstore read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d000c on Tue Dec 29 11:09:55 2026
-/export/home on rpool/export/home read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d000d on Tue Dec 29 11:09:55 2026
-/var/share/pkg on rpool/VARSHARE/pkg read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d000e on Tue Dec 29 11:09:56 2026
-/var/share/pkg/repositories on rpool/VARSHARE/pkg/repositories read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d000f on Tue Dec 29 11:09:56 2026
+/dev on /dev read/write/setuid/devices/rstchown/dev=ffe40000 on Tue Dec 29 18:13:07 2026
+/dev/fd on fd read/write/setuid/devices/rstchown/dev=ffe00001 on Tue Dec 29 18:13:07 2026
+/devices on /devices read/write/setuid/devices/rstchown/dev=ffec0000 on Tue Dec 29 18:13:07 2026
+/etc/dfs/sharetab on sharefs read/write/setuid/devices/rstchown/dev=ffd80001 on Tue Dec 29 18:13:07 2026
+/etc/mnttab on mnttab read/write/setuid/devices/rstchown/dev=ffd40001 on Tue Dec 29 18:13:07 2026
+/proc on proc read/write/setuid/devices/rstchown/dev=fff00000 on Tue Dec 29 18:13:07 2026
+/system/contract on ctfs read/write/setuid/devices/rstchown/dev=ffd00001 on Tue Dec 29 18:13:07 2026
+/system/object on objfs read/write/setuid/devices/rstchown/dev=ffcc0001 on Tue Dec 29 18:13:07 2026
+/system/volatile on swap read/write/setuid/devices/rstchown/xattr/dev=ffc80001 on Tue Dec 29 18:13:07 2026
+/tmp on swap read/write/setuid/devices/rstchown/xattr/dev=ffc80002 on Tue Dec 29 18:13:07 2026
+/rpool on rpool read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d0003 on Tue Dec 29 18:13:07 2026
+/var on rpool/ROOT/11.4.90.212.0/var read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d0004 on Tue Dec 29 18:13:07 2026
+/lib/libc.so.1 on /usr/lib/libc/libc_hwcap2.so.1 read/write/setuid/devices/rstchown/dev=37d0002 on Tue Dec 29 18:13:09 2026
+/var/share on rpool/VARSHARE read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d0005 on Tue Dec 29 18:13:13 2026
+/var/tmp on rpool/VARSHARE/tmp read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d0006 on Tue Dec 29 18:13:14 2026
+/var/share/kvol on rpool/VARSHARE/kvol read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d0007 on Tue Dec 29 18:13:14 2026
+/system/zones on rpool/VARSHARE/zones read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d0008 on Tue Dec 29 18:13:14 2026
+/var/share/cores on rpool/VARSHARE/cores read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d0009 on Tue Dec 29 18:13:14 2026
+/var/share/crash on rpool/VARSHARE/crash read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d000a on Tue Dec 29 18:13:14 2026
+/export on rpool/export read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d000c on Tue Dec 29 18:13:21 2026
+/var/share/sstore/repo on rpool/VARSHARE/sstore read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d000b on Tue Dec 29 18:13:21 2026
+/export/home on rpool/export/home read/write/setuid/devices/rstchown/nonbmand/exec/xattr/atime/dev=37d000d on Tue Dec 29 18:13:21 2026
+/var/share/pkg on rpool/VARSHARE/pkg read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d000e on Tue Dec 29 18:13:21 2026
+/var/share/pkg/repositories on rpool/VARSHARE/pkg/repositories read/write/nosetuid/devices/rstchown/nonbmand/noexec/noxattr/atime/dev=37d000f on Tue Dec 29 18:13:21 2026
 [prtconf]
 System Configuration:  Oracle Corporation  i86pc
 Memory size: 6144 Megabytes
@@ -92,9 +92,9 @@ i86pc
     xsvc, instance #0
     used-resources (driver not attached)
 [memory]
- 2 0 0 6429500 4486360 12 60 0  0  0  0  0  0  0  0  0  509  180  275  0  0 100
+ 0 0 0 6421284 4478960 12 60 0  0  0  0  0  0  0  0  0  570  168  269  0  0 100
 [swap]
-total: 187432k bytes allocated + 114456k reserved = 301888k used, 6430068k available
+total: 189016k bytes allocated + 115832k reserved = 304848k used, 6431728k available
 [swaplist]
 swapfile                 dev            swaplo      blocks        free encrypted
 /dev/zvol/dsk/rpool/swap 223,1               0     4194304     4194304       yes
@@ -116,7 +116,7 @@ Routing Table: IPv4
 -------------------- -------------------- ----- ----- ---------- --------- 
 default              192.168.122.2        UG        3         38 net0      
 127.0.0.1            127.0.0.1            UH        2        186 lo0       
-192.168.122.0        192.168.122.10       U         4        571 net0      
+192.168.122.0        192.168.122.10       U         4        587 net0      
 
 Routing Table: IPv6
   Destination/Mask            Gateway                   Flags Ref   Use    If   
@@ -136,35 +136,35 @@ TCP	tcpRtoAlgorithm     =     4	tcpRtoMin           =   200
 	tcpRtoMax           = 60000	tcpMaxConn          =    -1
 	tcpActiveOpens      =    15	tcpPassiveOpens     =    27
 	tcpAttemptFails     =     1	tcpEstabResets      =     4
-	tcpCurrEstab        =     1	tcpOutSegs          =   612
-	tcpOutDataSegs      =   316	tcpOutDataBytes     = 75886
+	tcpCurrEstab        =     1	tcpOutSegs          =   628
+	tcpOutDataSegs      =   329	tcpOutDataBytes     = 76282
 	tcpRetransSegs      =     0	tcpRetransBytes     =     0
-	tcpOutAck           =   296	tcpOutAckDelayed    =     6
-	tcpOutUrg           =     0	tcpOutWinUpdate     =     7
+	tcpOutAck           =   299	tcpOutAckDelayed    =     5
+	tcpOutUrg           =     0	tcpOutWinUpdate     =     3
 	tcpOutWinProbe      =     0	tcpOutControl       =    79
 	tcpOutRsts          =     1	tcpOutFastRetrans   =     0
-	tcpInSegs           =  2077
-	tcpInAckSegs        =     0	tcpInAckBytes       = 71027
+	tcpInSegs           =  2124
+	tcpInAckSegs        =     0	tcpInAckBytes       = 71423
 	tcpInDupAck         =    39	tcpInAckUnsent      =     0
-	tcpInInorderSegs    =  1714	tcpInInorderBytes   =2267918
+	tcpInInorderSegs    =  1759	tcpInInorderBytes   =2314450
 	tcpInUnorderSegs    =     0	tcpInUnorderBytes   =     0
 	tcpInDupSegs        =     0	tcpInDupBytes       =     0
 	tcpInPartDupSegs    =     0	tcpInPartDupBytes   =     0
 	tcpInPastWinSegs    =     0	tcpInPastWinBytes   =     0
 	tcpInWinProbe       =     0	tcpInWinUpdate      =     0
 	tcpInClosed         =     0	tcpRttNoUpdate      =     0
-	tcpRttUpdate        =   256	tcpTimRetrans       =     0
+	tcpRttUpdate        =   261	tcpTimRetrans       =     0
 	tcpTimRetransDrop   =     0	tcpTimKeepalive     =     0
 	tcpTimKeepaliveProbe=     0	tcpTimKeepaliveDrop =     0
 	tcpListenDrop       =     0	tcpListenDropQ0     =     0
 	tcpHalfOpenDrop     =     0	tcpOutSackRetrans   =     0
 
 IPv4	ipForwarding        =     2	ipDefaultTTL        =   255
-	ipInReceives        =  2094	ipInHdrErrors       =     0
+	ipInReceives        =  2141	ipInHdrErrors       =     0
 	ipInAddrErrors      =     0	ipInCksumErrs       =     0
 	ipForwDatagrams     =     0	ipForwProhibits     =     1
 	ipInUnknownProtos   =     0	ipInDiscards        =     0
-	ipInDelivers        =  2094	ipOutRequests       =   704
+	ipInDelivers        =  2141	ipOutRequests       =   720
 	ipOutDiscards       =     0	ipOutNoRoutes       =     0
 	ipReasmTimeout      =    15	ipReasmReqds        =     0
 	ipReasmOKs          =     0	ipReasmFails        =     0
@@ -277,103 +277,102 @@ SCTP	sctpRtoAlgorithm    =  vanj	sctpRtoMin          =  1000
       *.*                  *.*                  0      0  256000      0 IDLE
       *.111                *.*                  0      0  256000      0 LISTEN
       *.*                  *.*                  0      0  256000      0 IDLE
-192.168.122.10.47145 169.254.169.254.80     65535      0   64240      0 TIME_WAIT
-192.168.122.10.22    192.168.122.2.51390    65535      0   64240      0 ESTABLISHED
+192.168.122.10.45898 169.254.169.254.80     65535      0   64240      0 TIME_WAIT
+192.168.122.10.22    192.168.122.2.34976    65535      0   64240      0 ESTABLISHED
 ::1.5999                                *.*                               0      0  256000      0 LISTEN      
       *.22                              *.*                               0      0  256000      0 LISTEN      
       *.111                             *.*                               0      0  256000      0 LISTEN      
       *.*                               *.*                               0      0  256000      0 IDLE        
 [ifstat]
-e1000g:0:phys:obytes64	113855
-e1000g:0:phys:rbytes64	2384790
-link:0:net0:obytes64	109485
-link:0:net0:rbytes64	2376786
+e1000g:0:phys:obytes64	115197
+e1000g:0:phys:rbytes64	2434060
+link:0:net0:obytes64	110745
+link:0:net0:rbytes64	2425868
 [ps]
   PID  PPID     USER    STIME S PRI %CPU        TIME %MEM      RSS   VSZ COMMAND
-    0     0     root 11:09:41 T  96  0.2       00:01  0.0        0     0 sched
-    4     0     root 11:09:41 S  99  0.0       00:00  0.0        0     0 zfs_tasks
-    6     0     root 11:09:41 S  99  0.8       00:02  0.0        0     0 zpool-rpool
-    7     0     root 11:09:42 S  99  0.0       00:00  0.0        0     0 kmem_task
-    1     0     root 11:09:42 S  59  0.0       00:00  0.1     2872  4952 /usr/sbin/init
-    2     0     root 11:09:42 S  98  0.0       00:00  0.0        0     0 pageout
-    3     0     root 11:09:42 S  99  0.0       00:00  0.0        0     0 fsflush
-    8     0     root 11:09:42 S  60  0.0       00:00  0.0        0     0 intrd
-    9     0     root 11:09:42 S  60  0.0       00:00  0.0        0     0 vmtasks
-   10     0     root 11:09:42 S  99  0.0       00:00  0.0        0     0 postwaittq
-  831     1     root 11:09:57 S  59  0.0       00:00  0.1     5740 14844 /usr/sbin/syslogd
-   14     1     root 11:09:42 S  59  0.7       00:05  0.4    21068 40856 /lib/svc/bin/svc.startd
-   16     1     root 11:09:42 S  59  3.8       00:10  1.0    62124 67724 /lib/svc/bin/svc.configd
-  801     1     root 11:09:57 S  59  0.0       00:00  0.1     2968 12576 /usr/lib/gss/gssd --ccache_patterns=/tmp/krb5cc_%{uid}
-   74     1    dladm 11:09:44 S  59  0.0       00:00  0.1     5128  7928 /usr/sbin/dlmgmtd
-  134     1     root 11:09:48 S  59  0.3       00:01  0.2     8428 14204 /usr/sbin/sysobjd -d 0 -b 300 -t 300 -n 5
-   71     1   daemon 11:09:44 S  60  0.0       00:00  0.1     1860 11112 /lib/crypto/kcfd
-   70     1   netadm 11:09:44 S  59  0.1       00:00  0.1     4852  7884 /lib/inet/ipmgmtd
-  112     1     root 11:09:46 S  59  0.0       00:00  0.1     1736  3972 /usr/lib/pfexecd
-  333     1     root 11:09:49 S  59  0.0       00:00  0.1     2212  5292 /usr/sbin/vbiosd
-  108     1     root 11:09:45 S  59  0.0       00:00  0.1     4700 13264 /lib/inet/in.mpathd
-  106     1     root 11:09:45 S  59  0.0       00:00  0.1     3348  5776 /lib/inet/in.ndpd
-  188     1     root 11:09:49 S  60  0.0       00:00  0.1     2240  4800 /usr/lib/zones/zonestatd
-  196     1     root 11:09:49 S  59  0.0       00:00  0.1     1676  3832 /usr/lib/hotplugd
-  863    14     root 11:09:57 S  59  0.1       00:00  0.1     2460  4088 /usr/sbin/ttymon -g -d /dev/console -l console -m ldterm,ttcompat -h -p solaris console login: 
-  223     1   daemon 11:09:49 S  59  0.0       00:00  0.1     1240  3592 /usr/lib/utmpd
- 1252  1203     root        - Z   0    -       00:00    -        0     0 <defunct>
-  608     1   netadm 11:09:50 S  59  0.0       00:00  0.1     5996 14048 /usr/sbin/dhcpagent
-  921     1     root 11:09:58 S  59  0.4       00:01  1.0    59944 155156 /usr/lib/fm/fmd/fmd
-  234     1     root 11:09:49 S  59  0.1       00:00  0.1     4328  9196 /lib/svc/bin/svc.periodicd
-  365     1     root 11:09:49 S  59  0.2       00:00  0.3    15092 36784 /usr/lib/devfsadm/devfsadmd
-  603     1   netadm 11:09:50 S  59  0.0       00:00  0.2     7688 17032 /lib/inet/nwamd
-  346     1     root 11:09:49 S  59  0.0       00:00  0.2    10484 18324 /usr/lib/rad/rad -sp
-  785     1     root 11:09:56 S  59  0.0       00:00  0.1     5484 10444 /usr/lib/zones/svc.zones
-  995   994     root 11:10:08 S  59  0.0       00:00  0.1     2992  6224 sh
-  625     1     root 11:09:52 S  59  0.0       00:00  0.1     4824 14576 /usr/lib/labeld
-  619   618     root 11:09:51 S  59  0.1       00:00  0.2     8068 20328 nscd-worker
-  996   995     root 11:10:08 S  59  0.0       00:00  0.1     3224  6428 /bin/sh tools/clientlog.sh
-  994   991     root 11:10:08 S  59  0.0       00:00  0.1     2748 20788 /usr/lib/ssh/sshd-session -R
-  258     1     root 11:09:49 S  59  0.0       00:00  0.3    14932 21808 /usr/lib/sysevent/syseventd
-  618     1     root 11:09:51 S  59  0.0       00:00  0.1     2248 11972 /usr/sbin/nscd
-  300     1     root 11:09:49 S  59  0.0       00:00  0.1     5176 12136 /usr/lib/rcm/rcm_daemon
-  798     1   daemon 11:09:57 S  59  0.0       00:00  0.1     4352  6632 /usr/sbin/rpcbind -w
-  670     1     root 11:09:56 S  59  0.0       00:00  0.2     7808 12720 /usr/lib/picl/picld
-  803     1     root 11:09:57 S  59  0.0       00:00  0.1     4560 12684 /usr/lib/autofs/automountd
-  730     1     root 11:09:56 S  59  0.1       00:00  0.1     2284 14108 /usr/lib/ssh/sshd
-  792     1     root 11:09:57 S  59  0.0       00:00  0.0      532 16972 /usr/lib/ssh/sshd-session -R
-  778     1     root 11:09:56 S  59  0.0       00:00  0.1     4312 11292 /usr/sbin/cron
-  811     1     root 11:09:57 S  59  0.1       00:00  0.1     6180 13824 /usr/lib/inet/inetd start
-  872    14     root 11:09:57 S  59  0.0       00:00  0.2     9560 13712 /usr/bin/sh /lib/svc/method/console-reset
-  857     1     root 11:09:57 S  59  0.0       00:00  0.0      528 16976 /usr/lib/ssh/sshd-session -R
-  884   872     root 11:09:57 S  59  0.0       00:00  0.1     4080 11204 sleep 30
-  861     1     root 11:09:57 S  59  0.0       00:00  0.1     5652 14928 /usr/sbin/auditd
-  935     1     root 11:09:58 S  59  0.0       00:00  0.1     2680  4772 /usr/lib/devchassis/devchassisd
-  938     1     root 11:09:58 S  59  0.0       00:00  0.1     2020 12692 /usr/bin/coremond
-  991   730     root 11:10:08 S  59  0.1       00:00  0.2     8992 20500 /usr/lib/ssh/sshd-session -R
-  965     1     root 11:10:07 S  59  0.0       00:00  0.0      532 16972 /usr/lib/ssh/sshd-session -R
-  957     1     root 11:10:02 S  59  0.0       00:00  0.0      532 16972 /usr/lib/ssh/sshd-session -R
- 1255  1203     root 11:10:13 O  10  0.0       00:00  0.1     4412  8332 /bin/ps -A -o pid,ppid,user,stime,s,pri,pcpu,time,pmem,rss,vsz,args
- 1203   996     root 11:10:11 S  10  0.0       00:00  0.1     3212  6424 sh /home/runner/work/xymon-tool-dialect/xymon-tool-dialect/xymon-client/xymonclient-sunos.sh
+    0     0     root 18:13:07 T  96  0.2       00:01  0.0        0     0 sched
+    4     0     root 18:13:07 S  99  0.0       00:00  0.0        0     0 zfs_tasks
+    6     0     root 18:13:07 S  99  0.8       00:02  0.0        0     0 zpool-rpool
+    7     0     root 18:13:08 S  99  0.0       00:00  0.0        0     0 kmem_task
+    1     0     root 18:13:08 S  59  0.0       00:00  0.1     2872  4952 /usr/sbin/init
+    2     0     root 18:13:08 S  98  0.0       00:00  0.0        0     0 pageout
+    3     0     root 18:13:08 S  99  0.0       00:00  0.0        0     0 fsflush
+    8     0     root 18:13:08 S  60  0.0       00:00  0.0        0     0 intrd
+    9     0     root 18:13:08 S  60  0.0       00:00  0.0        0     0 vmtasks
+   10     0     root 18:13:08 S  99  0.0       00:00  0.0        0     0 postwaittq
+  377     1     root 18:13:15 S  59  0.0       00:00  0.2    10484 18324 /usr/lib/rad/rad -sp
+   14     1     root 18:13:08 S  59  0.7       00:04  0.4    22488 43208 /lib/svc/bin/svc.startd
+   16     1     root 18:13:08 S  59  3.5       00:09  1.0    62456 68040 /lib/svc/bin/svc.configd
+  134     1     root 18:13:14 S  59  0.3       00:01  0.2     8428 14204 /usr/sbin/sysobjd -d 0 -b 300 -t 300 -n 5
+  108     1     root 18:13:11 S  59  0.0       00:00  0.1     4700 13264 /lib/inet/in.mpathd
+  192     1     root 18:13:14 S  60  0.0       00:00  0.1     2204  4800 /usr/lib/zones/zonestatd
+   68     1   daemon 18:13:10 S  60  0.0       00:00  0.1     1888 11108 /lib/crypto/kcfd
+   71     1    dladm 18:13:10 S  59  0.0       00:00  0.1     5132  7936 /usr/sbin/dlmgmtd
+   67     1   netadm 18:13:10 S  59  0.1       00:00  0.1     4852  7884 /lib/inet/ipmgmtd
+  204     1     root 18:13:15 S  59  0.0       00:00  0.1     5184 12140 /usr/lib/rcm/rcm_daemon
+  112     1     root 18:13:12 S  59  0.0       00:00  0.1     1732  3972 /usr/lib/pfexecd
+  185     1     root 18:13:14 S  59  0.0       00:00  0.3    14924 21784 /usr/lib/sysevent/syseventd
+  107     1     root 18:13:11 S  59  0.0       00:00  0.1     3344  5776 /lib/inet/in.ndpd
+  618     1     root 18:13:17 S  59  0.0       00:00  0.1     2216 11976 /usr/sbin/nscd
+  352     1     root 18:13:15 S  59  0.2       00:00  0.3    15116 36784 /usr/lib/devfsadm/devfsadmd
+  213     1     root 18:13:15 S  59  0.1       00:00  0.1     4336  9204 /lib/svc/bin/svc.periodicd
+  619   618     root 18:13:17 S  59  0.1       00:00  0.2     8084 20324 nscd-worker
+  304     1   daemon 18:13:15 S  59  0.0       00:00  0.1     1236  3592 /usr/lib/utmpd
+  860    14     root 18:13:23 S  59  0.1       00:00  0.1     2460  4088 /usr/sbin/ttymon -g -d /dev/console -l console -m ldterm,ttcompat -h -p solaris console login: 
+  744     1     root 18:13:22 S  59  0.1       00:00  0.1     2292 14104 /usr/lib/ssh/sshd
+  765     1     root 18:13:22 S  59  0.0       00:00  0.1     5484 10448 /usr/lib/zones/svc.zones
+  865    14     root 18:13:23 S  59  0.0       00:00  0.2     9564 13716 /usr/bin/sh /lib/svc/method/console-reset
+  801     1     root 18:13:23 S  59  0.0       00:00  0.1     2968 12576 /usr/lib/gss/gssd --ccache_patterns=/tmp/krb5cc_%{uid}
+  769     1     root 18:13:22 S  59  0.0       00:00  0.1     4312 11292 /usr/sbin/cron
+  812     1     root 18:13:23 S  59  0.1       00:00  0.1     6176 13820 /usr/lib/inet/inetd start
+  798     1   daemon 18:13:23 S  59  0.0       00:00  0.1     4364  6632 /usr/sbin/rpcbind -w
+  603     1   netadm 18:13:16 S  59  0.0       00:00  0.2     7688 17036 /lib/inet/nwamd
+  625     1     root 18:13:17 S  59  0.0       00:00  0.1     4856 14576 /usr/lib/labeld
+  231     1     root 18:13:15 S  59  0.0       00:00  0.1     2180  5292 /usr/sbin/vbiosd
+  793     1     root 18:13:23 S  59  0.0       00:00  0.0      532 16972 /usr/lib/ssh/sshd-session -R
+  657     1     root 18:13:21 S  59  0.0       00:00  0.2     7808 12720 /usr/lib/picl/picld
+  855     1     root 18:13:23 S  59  0.0       00:00  0.1     5656 14928 /usr/sbin/auditd
+  317     1     root 18:13:15 S  59  0.0       00:00  0.1     1688  3832 /usr/lib/hotplugd
+  608     1   netadm 18:13:16 S  59  0.0       00:00  0.1     5996 14048 /usr/sbin/dhcpagent
+  837     1     root 18:13:23 S  59  0.0       00:00  0.1     5860 15116 /usr/sbin/syslogd
+  915     1     root 18:13:24 S  59  0.3       00:01  1.0    59980 155104 /usr/lib/fm/fmd/fmd
+  875   865     root 18:13:23 S  59  0.0       00:00  0.1     4076 11204 sleep 30
+  965     1     root 18:13:34 S  59  0.0       00:00  0.0      528 16972 /usr/lib/ssh/sshd-session -R
+  803     1     root 18:13:23 S  59  0.0       00:00  0.1     4564 12684 /usr/lib/autofs/automountd
+  957     1     root 18:13:28 S  59  0.0       00:00  0.0      528 16976 /usr/lib/ssh/sshd-session -R
+  857     1     root 18:13:23 S  59  0.0       00:00  0.0      532 16972 /usr/lib/ssh/sshd-session -R
+  932     1     root 18:13:24 S  59  0.0       00:00  0.1     2012 12688 /usr/bin/coremond
+  991   744     root 18:13:35 S  59  0.1       00:00  0.2     9024 20496 /usr/lib/ssh/sshd-session -R
+ 1252  1200     root 18:13:39 O  15  0.0       00:00  0.1     4408  8332 /bin/ps -A -o pid,ppid,user,stime,s,pri,pcpu,time,pmem,rss,vsz,args
+  995   994     root 18:13:35 S  59  0.0       00:00  0.1     2992  6224 sh
+  994   991     root 18:13:35 S  59  0.0       00:00  0.1     2756 20784 /usr/lib/ssh/sshd-session -R
+ 1200   996     root 18:13:38 S  15  0.0       00:00  0.1     3212  6424 sh /home/runner/work/xymon-tool-dialect/xymon-tool-dialect/xymon-client/xymonclient-sunos.sh
+  935     1     root 18:13:24 S  59  0.0       00:00  0.1     2676  4768 /usr/lib/devchassis/devchassisd
+  996   995     root 18:13:35 S  59  0.0       00:00  0.1     3224  6428 /bin/sh tools/clientlog.sh
 [top]
    PID USERNAME     SIZE      RSS STATE   PRI NICE      TIME    CPU PROCESS/NLWP  
-    16 root       67724K   62124K sleep    59    0   0:00:10 3.723% svc.configd/33
-     6 root           0K       0K sleep    99  -20   0:00:01 0.766% zpool-rpool/158
-    14 root       40856K   21068K sleep    59    0   0:00:04 0.681% svc.startd/16
-   921 root      155156K   59944K sleep    59    0   0:00:00 0.330% fmd/47
-   134 root       14204K    8428K sleep    59    0   0:00:00 0.259% sysobjd/9
-   365 root       36784K   15092K sleep    59    0   0:00:00 0.134% devfsadm/7
-   619 root       20328K    8068K sleep    59    0   0:00:00 0.098% nscd/28
-   863 root        4088K    2460K sleep    59    0   0:00:00 0.046% ttymon/1
-   730 root       14108K    2284K sleep    59    0   0:00:00 0.040% sshd/1
-   991 root       20500K    8992K sleep    59    0   0:00:00 0.021% sshd-session/1
-    70 netadm      7884K    4852K sleep    59    0   0:00:00 0.021% ipmgmtd/7
-   811 root       13824K    6180K sleep    59    0   0:00:00 0.018% inetd/3
-   234 root        9196K    4328K sleep    59    0   0:00:00 0.015% svc.periodicd/5
-  1203 root        6424K    3212K sleep    10    0   0:00:00 0.012% sh/1
-   861 root       14928K    5652K sleep    59   -3   0:00:00 0.012% auditd/7
-   831 root       14844K    5740K sleep    59    0   0:00:00 0.012% syslogd/10
-   258 root       21808K   14932K sleep    59    0   0:00:00 0.009% syseventd/18
-   346 root       18324K   10484K sleep    59    0   0:00:00 0.009% rad/10
-   670 root       12720K    7808K sleep    59    0   0:00:00 0.006% picld/4
-   300 root       12136K    5176K sleep    59    0   0:00:00 0.006% rcm_daemon/4
+    16 root       68040K   62456K sleep    59    0   0:00:09 3.448% svc.configd/34
+     6 root           0K       0K sleep    99  -20   0:00:01 0.772% zpool-rpool/159
+    14 root       43208K   22488K sleep    59    0   0:00:04 0.632% svc.startd/19
+   915 root      155104K   59980K sleep    59    0   0:00:00 0.302% fmd/47
+   134 root       14204K    8428K sleep    59    0   0:00:00 0.256% sysobjd/9
+   352 root       36784K   15116K sleep    59    0   0:00:00 0.125% devfsadm/7
+   619 root       20324K    8084K sleep    59    0   0:00:00 0.095% nscd/28
+   860 root        4088K    2460K sleep    59    0   0:00:00 0.046% ttymon/1
+   744 root       14104K    2292K sleep    59    0   0:00:00 0.034% sshd/1
+   991 root       20496K    9024K sleep    59    0   0:00:00 0.021% sshd-session/1
+    67 netadm      7884K    4852K sleep    59    0   0:00:00 0.021% ipmgmtd/7
+   812 root       13820K    6176K sleep    59    0   0:00:00 0.018% inetd/3
+   213 root        9204K    4336K sleep    59    0   0:00:00 0.018% svc.periodicd/5
+  1200 root        6424K    3212K sleep    15    0   0:00:00 0.012% sh/1
+   837 root       15116K    5860K sleep    59    0   0:00:00 0.012% syslogd/10
+    71 root        7936K    5132K sleep    59    0   0:00:00 0.012% dlmgmtd/9
+   377 root       18324K   10484K sleep    59    0   0:00:00 0.012% rad/10
+   855 root       14928K    5656K sleep    59   -3   0:00:00 0.009% auditd/7
+   185 root       21784K   14924K sleep    59    0   0:00:00 0.009% syseventd/17
+   657 root       12720K    7808K sleep    59    0   0:00:00 0.006% picld/4
  NPROC USERNAME     SWAP      RSS MEMORY      TIME    CPU  
-    50 root      289168K  229304K 3.645%   0:00:15 6.241%
-     3 netadm      6744K   17804K 0.283%   0:00:00 0.031%
-     3 daemon      4096K   13408K 0.213%   0:00:00 0.003%
-Total: 56 processes, 460 lwps, load averages: 0.70, 0.17, 0.06
+    50 root      292032K  231168K 3.675%   0:00:14 5.887%
+     3 netadm      6748K   17808K 0.283%   0:00:00 0.031%
+     3 daemon      4092K   13408K 0.213%   0:00:00 0.003%
+Total: 56 processes, 465 lwps, load averages: 0.69, 0.17, 0.06
