@@ -4,6 +4,8 @@ disk|df|df -P -k
 inode|df|df -P -i
 procs|ps|ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
 memory|free|free
+# raw memory source the server could parse instead of cooked `free` (#1119)
+memory|cat|cat /proc/meminfo
 ports|netstat|netstat -antuW
 routes|netstat|netstat -rn
 ifstat|ifconfig|ifconfig
