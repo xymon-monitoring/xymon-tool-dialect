@@ -1,0 +1,1 @@
+ioreg -rc IOBlockStorageDriver -l -w0 | grep -E '"BSD Name"|"Statistics"'
