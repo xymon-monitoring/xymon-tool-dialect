@@ -1,0 +1,1 @@
+kstat -p -c disk

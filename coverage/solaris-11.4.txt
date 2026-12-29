@@ -9,3 +9,4 @@ sunos	mount	mount	sunos	5.11	solaris-11.4
 sunos	uptime	uptime	sunos	5.11	solaris-11.4
 sunos	memstat	kstat	sunos	5.11	solaris-11.4
 sunos	iostatdisk	iostat	sunos	5.11	solaris-11.4
+sunos	diskstats	kstat	sunos	5.11	solaris-11.4
