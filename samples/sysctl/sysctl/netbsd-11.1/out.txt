@@ -1,0 +1,2 @@
+hw.iostatnames = ld0 fd0 wd0 wd1 sd0 cd0
+hw.disknames = ld0 fd0 wd0 wd1 sd0 cd0

@@ -1,0 +1,1 @@
+{"section":"vmstat","tool":"vmstat","impl":"netbsd","version":"11.1","lane":"qemu:netbsd-11.1-amd64","host_os":"netbsd","host_osver":"11.1","captured":"2026-12-29","note":"hand-captured in a local qemu/KVM VM (no NetBSD CI lane); disks ld0(virtio) wd0/wd1(ide) sd0(scsi)"}

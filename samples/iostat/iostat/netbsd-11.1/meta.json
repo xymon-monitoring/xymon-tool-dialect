@@ -1,0 +1,1 @@
+{"section":"iostat","tool":"iostat","impl":"netbsd","version":"11.1","lane":"qemu:netbsd-11.1-amd64","host_os":"netbsd","host_osver":"11.1","captured":"2026-12-29","note":"captured in a local qemu/KVM VM with ld0(virtio) wd0/wd1(ide) sd0(scsi) disks; per-drive, all drives listed; with -I xfr=cumulative transfers and MB=cumulative megabytes (float)"}
