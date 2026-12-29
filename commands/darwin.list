@@ -14,3 +14,4 @@ memory|vm_stat|vm_stat
 # memstat: native memory counters, proposed for xymon (#1090/#1091); not a xymon section yet
 memstat|sysctl|sysctl kern.memorystatus_vm_pressure_level
 diskstats|iostat|iostat -d -I -n 99
+diskstats|ioreg|ioreg -rc IOBlockStorageDriver -w0
