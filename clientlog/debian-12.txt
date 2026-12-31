@@ -1,26 +1,26 @@
 [date]
-Tue Dec 29 22:20:53 UTC 2026
+Thu Dec 31 07:46:36 UTC 2026
 [uname]
-Linux 44ce6c4b046f 7.0.0-1024-azure x86_64
+Linux fa2a9ba5cbc2 7.0.0-1024-azure x86_64
 [osversion]
 Debian 12.15
 [uptime]
- 22:20:53 up 0 min,  0 user,  load average: 0.60, 0.14, 0.05
+ 07:46:36 up 1 min,  0 user,  load average: 1.08, 0.32, 0.11
 [who]
 [df]
 Filesystem     1024-blocks     Used Available Capacity Mounted on
 tmpfs                65536        0     65536       0% /dev
 shm                  65536        0     65536       0% /dev/shm
-/dev/root        151361008 61542832  89801792      41% /w
+/dev/root        151361008 61547148  89797476      41% /w
 tmpfs                    4        0         4       0% /proc/acpi
 [inode]
 Filesystem       Inodes   IUsed    IFree IUse% Mounted on
 tmpfs           2045825      16  2045809    1% /dev
 shm             2045825       1  2045824    1% /dev/shm
-/dev/root      18690560 1081327 17609233    6% /w
+/dev/root      18690560 1081808 17608752    6% /w
 tmpfs                 1       1        0  100% /proc/acpi
 [mount]
-overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/91/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/work,nouserxattr)
+overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/93/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
 tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666)
@@ -47,15 +47,76 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
                total        used        free      shared  buff/cache   available
-Mem:        16366600     1463068    13283508       47128     1981788    14903532
+Mem:        16366604     1456188    13273740       47308     2000748    14910416
 Swap:        3145724           0     3145724
+[meminfo]
+MemTotal:       16366604 kB
+MemFree:        13273740 kB
+MemAvailable:   14910416 kB
+Buffers:           53524 kB
+Cached:          1850888 kB
+SwapCached:            0 kB
+Active:          1122588 kB
+Inactive:        1451532 kB
+Active(anon):     724284 kB
+Inactive(anon):        0 kB
+Active(file):     398304 kB
+Inactive(file):  1451532 kB
+Unevictable:       12408 kB
+Mlocked:            9336 kB
+SwapTotal:       3145724 kB
+SwapFree:        3145724 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:             39888 kB
+Writeback:             0 kB
+AnonPages:        682024 kB
+Mapped:           383512 kB
+Shmem:             47308 kB
+KReclaimable:      96336 kB
+Slab:             178756 kB
+SReclaimable:      96336 kB
+SUnreclaim:        82420 kB
+KernelStack:        4608 kB
+PageTables:         8988 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    11329024 kB
+Committed_AS:    2827952 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       43568 kB
+VmallocChunk:          0 kB
+Percpu:             2304 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+CmaTotal:              0 kB
+CmaFree:         1464320 kB
+Unaccepted:            0 kB
+Balloon:               0 kB
+GPUActive:             0 kB
+GPUReclaim:            0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      148608 kB
+DirectMap2M:     6137856 kB
+DirectMap1G:    12582912 kB
 [ifconfig]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether 8e:47:2e:45:56:5e  txqueuelen 0  (Ethernet)
-        RX packets 1553  bytes 10964513 (10.4 MiB)
+        ether d2:0d:1b:cc:f7:bd  txqueuelen 0  (Ethernet)
+        RX packets 798  bytes 15366343 (14.6 MiB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 1036  bytes 70404 (68.7 KiB)
+        TX packets 596  bytes 43973 (42.9 KiB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
@@ -75,12 +136,12 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 [netstat]
 Ip:
     Forwarding: 1
-    1542 total packets received
+    786 total packets received
     0 forwarded
     0 incoming packets discarded
-    1542 incoming packets delivered
-    1033 requests sent out
-    OutTransmits: 1033
+    786 incoming packets delivered
+    592 requests sent out
+    OutTransmits: 592
 Icmp:
     0 ICMP messages received
     0 input ICMP message failed
@@ -94,8 +155,8 @@ Tcp:
     0 failed connection attempts
     0 connection resets received
     0 connections established
-    1540 segments received
-    1031 segments sent out
+    784 segments received
+    590 segments sent out
     0 segments retransmitted
     0 bad segments received
     0 resets sent
@@ -109,32 +170,33 @@ Udp:
 UdpLite:
 TcpExt:
     2 TCP sockets finished time wait in fast timer
-    1 delayed acks sent
     Quick ack mode was activated 1 times
-    1 packet headers predicted
-    8 acknowledgments not containing data payload received
-    TCPBacklogCoalesce: 39
+    44 packet headers predicted
+    11 acknowledgments not containing data payload received
+    1 predicted acknowledgments
+    TCPBacklogCoalesce: 3
     TCPDSACKOldSent: 1
-    TCPRcvCoalesce: 768
-    TCPOrigDataSent: 9
-    TCPDelivered: 11
+    TCPRcvCoalesce: 185
+    TCPOFOQueue: 2
+    TCPOrigDataSent: 16
+    TCPDelivered: 18
 IpExt:
-    InOctets: 10941951
-    OutOctets: 55816
-    InNoECTPkts: 7631
+    InOctets: 15354255
+    OutOctets: 35517
+    InNoECTPkts: 10776
 MPTcpExt:
 [ports]
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State      
-tcp        0      0 172.17.0.2:57740        146.75.106.132:80       TIME_WAIT  
-tcp        0      0 172.17.0.2:60732        140.248.146.132:80      TIME_WAIT  
+tcp        0      0 172.17.0.2:37412        151.101.22.132:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:37428        151.101.22.132:80       TIME_WAIT  
 [ifstat]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether 8e:47:2e:45:56:5e  txqueuelen 0  (Ethernet)
-        RX packets 1553  bytes 10964513 (10.4 MiB)
+        ether d2:0d:1b:cc:f7:bd  txqueuelen 0  (Ethernet)
+        RX packets 798  bytes 15366343 (14.6 MiB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 1036  bytes 70404 (68.7 KiB)
+        TX packets 596  bytes 43973 (42.9 KiB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
@@ -151,10 +213,10 @@ Personalities :
 unused devices: <none>
 [ps]
     PID    PPID USER      STARTED S PRI %CPU         TIME %MEM        RSZ        VSZ CMD
-      1       0 root     22:20:50 S  19  0.5     00:00:00  0.0       1728       2588 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
-    429       1 root     22:20:52 S  19  0.0     00:00:00  0.0       1820       2588 /bin/sh tools/clientlog.sh
-    444     429 root     22:20:52 S  19  0.0     00:00:00  0.0       1780       2588  \_ sh /w/xymon-client/xymonclient-linux.sh
-    474     444 root     22:20:52 R  19  0.0     00:00:00  0.0       4272       8100      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
+      1       0 root     07:46:32 S  19  0.2     00:00:00  0.0       1688       2588 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, iproute2 (ip, ss) what replaces net-tools     # (xymon #118), but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps iproute2 >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng iproute >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+    756       1 root     07:46:36 S  19  0.0     00:00:00  0.0       1636       2588 /bin/sh tools/clientlog.sh
+    771     756 root     07:46:36 S  19  0.0     00:00:00  0.0       1684       2588  \_ sh /w/xymon-client/xymonclient-linux.sh
+    802     771 root     07:46:36 R  19  0.0     00:00:00  0.0       4360       8100      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
 [dpkg]
 ii adduser 3.134
 ii apt 2.6.2
@@ -177,21 +239,28 @@ ii grep 3.8-5
 ii gzip 1.12-1
 ii hostname 3.23+nmu1
 ii init-system-helpers 1.65.2+deb12u1
+ii iproute2 6.1.0-3
+ii krb5-locales 1.20.1-2+deb12u5
 ii libacl1:amd64 2.3.1-3
 ii libapt-pkg6.0:amd64 2.6.2
+ii libatm1:amd64 1:2.5.1-4+b2
 ii libattr1:amd64 1:2.5.1-4
 ii libaudit-common 1:3.0.9-1
 ii libaudit1:amd64 1:3.0.9-1
 ii libblkid1:amd64 2.38.1-5+deb12u4
+ii libbpf1:amd64 1:1.1.2-0+deb12u1
+ii libbsd0:amd64 0.11.7-2
 ii libbz2-1.0:amd64 1.0.8-5+b1
 ii libc-bin 2.36-9+deb12u15
 ii libc6:amd64 2.36-9+deb12u15
 ii libcap-ng0:amd64 0.8.3-1+b3
 ii libcap2:amd64 1:2.66-4+deb12u3+b1
+ii libcap2-bin 1:2.66-4+deb12u3+b1
 ii libcom-err2:amd64 1.47.0-2+b2
 ii libcrypt1:amd64 1:4.4.33-2
 ii libdb5.3:amd64 5.3.28+dfsg2-1
 ii libdebconfclient0:amd64 0.270
+ii libelf1:amd64 0.188-2.1
 ii libext2fs2:amd64 1.47.0-2+b2
 ii libffi8:amd64 3.4.4-1
 ii libgcc-s1:amd64 12.2.0-14+deb12u1
@@ -200,15 +269,22 @@ ii libgmp10:amd64 2:6.2.1+dfsg1-1.1
 ii libgnutls30:amd64 3.7.9-2+deb12u7
 ii libgpg-error0:amd64 1.46-1
 ii libgpm2:amd64 1.20.7-10+b1
+ii libgssapi-krb5-2:amd64 1.20.1-2+deb12u5
 ii libhogweed6:amd64 3.8.1-2
 ii libidn2-0:amd64 2.3.3-1+b1
+ii libk5crypto3:amd64 1.20.1-2+deb12u5
+ii libkeyutils1:amd64 1.6.3-2
+ii libkrb5-3:amd64 1.20.1-2+deb12u5
+ii libkrb5support0:amd64 1.20.1-2+deb12u5
 ii liblz4-1:amd64 1.9.4-1
 ii liblzma5:amd64 5.4.1-1+deb12u2
 ii libmd0:amd64 1.0.4-2
+ii libmnl0:amd64 1.0.4-3
 ii libmount1:amd64 2.38.1-5+deb12u4
 ii libncursesw6:amd64 6.4-4
 ii libnettle8:amd64 3.8.1-2
 ii libp11-kit0:amd64 0.24.1-2
+ii libpam-cap:amd64 1:2.66-4+deb12u3+b1
 ii libpam-modules:amd64 1.5.2-6+deb12u3
 ii libpam-modules-bin 1.5.2-6+deb12u3
 ii libpam-runtime 1.5.2-6+deb12u3
@@ -222,13 +298,17 @@ ii libsemanage2:amd64 3.4-1+b5
 ii libsepol2:amd64 3.4-2.1
 ii libsmartcols1:amd64 2.38.1-5+deb12u4
 ii libss2:amd64 1.47.0-2+b2
+ii libssl3:amd64 3.0.22-1~deb12u2
 ii libstdc++6:amd64 12.2.0-14+deb12u1
 ii libsystemd0:amd64 252.39-1~deb12u2
 ii libtasn1-6:amd64 4.19.0-2+deb12u1
 ii libtinfo6:amd64 6.4-4
+ii libtirpc-common 1.3.3+ds-1
+ii libtirpc3:amd64 1.3.3+ds-1
 ii libudev1:amd64 252.39-1~deb12u2
 ii libunistring2:amd64 1.0-2
 ii libuuid1:amd64 2.38.1-5+deb12u4
+ii libxtables12:amd64 1.8.9-2
 ii libxxhash0:amd64 0.8.1-1
 ii libzstd1:amd64 1.5.4+dfsg2-5+deb12u1
 ii login 1:4.13.1+dfsg1-0+deb12u1

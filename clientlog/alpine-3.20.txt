@@ -1,16 +1,16 @@
 [date]
-Tue Dec 29 22:21:08 UTC 2026
+Thu Dec 31 07:46:22 UTC 2026
 [uname]
-Linux 9e99386ecbb3 7.0.0-1021-aws x86_64
+Linux 2cf50a02d4ac 7.0.0-1024-azure x86_64
 [osversion]
 [uptime]
- 22:21:08 up 0 min,  0 users,  load average: 1.63, 0.56, 0.20
+ 07:46:22 up 0 min,  0 users,  load average: 0.45, 0.09, 0.03
 [who]
 [df]
 Filesystem 1024-blocks Used Available Capacity Mounted on
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/mapper/cow-root 151361008  57764976  93579648  38% /w
+/dev/root            151361008  61331280  90013344  41% /w
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -19,17 +19,17 @@ tmpfs                    65536         0     65536   0% /proc/latency_stats
 tmpfs                    65536         0     65536   0% /proc/timer_list
 [inode]
 Filesystem Inodes Used Available Capacity Mounted on
-tmpfs                  2009687        16   2009671   0% /dev
-shm                    2009687         1   2009686   0% /dev/shm
-/dev/mapper/cow-root  18690560   1074730  17615830   6% /w
+tmpfs                  2045698        16   2045682   0% /dev
+shm                    2045698         1   2045697   0% /dev/shm
+/dev/root             18690560   1074686  17615874   6% /w
 tmpfs                        1         1         0 100% /proc/acpi
-tmpfs                  2009687        16   2009671   0% /proc/interrupts
-tmpfs                  2009687        16   2009671   0% /proc/kcore
-tmpfs                  2009687        16   2009671   0% /proc/keys
-tmpfs                  2009687        16   2009671   0% /proc/latency_stats
-tmpfs                  2009687        16   2009671   0% /proc/timer_list
+tmpfs                  2045698        16   2045682   0% /proc/interrupts
+tmpfs                  2045698        16   2045682   0% /proc/kcore
+tmpfs                  2045698        16   2045682   0% /proc/keys
+tmpfs                  2045698        16   2045682   0% /proc/latency_stats
+tmpfs                  2045698        16   2045682   0% /proc/timer_list
 [mount]
-overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/91/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/work,nouserxattr)
+overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/93/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
 tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666)
@@ -37,10 +37,10 @@ sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
 cgroup on /sys/fs/cgroup type cgroup2 (ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting)
 mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
 shm on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime,size=65536k,inode64)
-/dev/mapper/cow-root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/mapper/cow-root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/mapper/cow-root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/mapper/cow-root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
 proc on /proc/bus type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/fs type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/irq type proc (ro,nosuid,nodev,noexec,relatime)
@@ -56,10 +56,71 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16077500      984904    13351412       47224     1741184    14747632
+Mem:       16365588     1061756    13567156       46796     1736676    14950872
 Swap:       3145724           0     3145724
+[meminfo]
+MemTotal:       16365588 kB
+MemFree:        13567156 kB
+MemAvailable:   14950872 kB
+Buffers:           43140 kB
+Cached:          1618128 kB
+SwapCached:            0 kB
+Active:          1124308 kB
+Inactive:        1226976 kB
+Active(anon):     743940 kB
+Inactive(anon):        0 kB
+Active(file):     380368 kB
+Inactive(file):  1226976 kB
+Unevictable:       12408 kB
+Mlocked:            9336 kB
+SwapTotal:       3145724 kB
+SwapFree:        3145724 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:              1276 kB
+Writeback:             0 kB
+AnonPages:        702284 kB
+Mapped:           381408 kB
+Shmem:             46796 kB
+KReclaimable:      75408 kB
+Slab:             153656 kB
+SReclaimable:      75408 kB
+SUnreclaim:        78248 kB
+KernelStack:        4928 kB
+PageTables:        10132 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    11328516 kB
+Committed_AS:    2905592 kB
+VmallocTotal:   13743895347199 kB
+VmallocUsed:       39988 kB
+VmallocChunk:          0 kB
+Percpu:             2304 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+CmaTotal:              0 kB
+CmaFree:         1462272 kB
+Unaccepted:            0 kB
+Balloon:               0 kB
+GPUActive:             0 kB
+GPUReclaim:            0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      130176 kB
+DirectMap2M:     4059136 kB
+DirectMap1G:    14680064 kB
 [ifconfig]
-eth0      Link encap:Ethernet  HWaddr 46:CB:0C:DA:39:16  
+eth0      Link encap:Ethernet  HWaddr 5E:4D:61:B1:35:A4  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:11 errors:0 dropped:0 overruns:0 frame:0
@@ -86,7 +147,7 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address                                       Foreign Address                                     State       
 [ifstat]
-eth0      Link encap:Ethernet  HWaddr 46:CB:0C:DA:39:16  
+eth0      Link encap:Ethernet  HWaddr 5E:4D:61:B1:35:A4  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:11 errors:0 dropped:0 overruns:0 frame:0
@@ -108,10 +169,10 @@ Personalities :
 unused devices: <none>
 [ps]
 PID   USER     TIME  CMD
-    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
-  276 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
-  291 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
-  381 root      0:00 ps ww
-  382 root      0:00 sed -e 1s/COMMAND/CMD/
+    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, iproute2 (ip, ss) what replaces net-tools     # (xymon #118), but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps iproute2 >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng iproute >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+  369 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
+  384 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
+  475 root      0:00 ps ww
+  476 root      0:00 sed -e 1s/COMMAND/CMD/
 [vmstat]
 sh: vmstat: not found

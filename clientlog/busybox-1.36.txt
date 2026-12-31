@@ -1,16 +1,16 @@
 [date]
-Tue Dec 29 22:20:48 UTC 2026
+Thu Dec 31 07:46:22 UTC 2026
 [uname]
-Linux 07cfe73e558d 7.0.0-1024-azure x86_64
+Linux 780f35339bfd 7.0.0-1024-azure x86_64
 [osversion]
 [uptime]
- 22:20:48 up 0 min,  0 users,  load average: 0.78, 0.19, 0.06
+ 07:46:22 up 0 min,  0 users,  load average: 0.53, 0.15, 0.05
 [who]
 [df]
 Filesystem 1024-blocks Used Available Capacity Mounted on
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/root            151361008  61325812  90018812  41% /w
+/dev/root            151361008  61325980  90018644  41% /w
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -19,17 +19,17 @@ tmpfs                    65536         0     65536   0% /proc/latency_stats
 tmpfs                    65536         0     65536   0% /proc/timer_list
 [inode]
 Filesystem Inodes Used Available Capacity Mounted on
-tmpfs                  2045824        16   2045808   0% /dev
-shm                    2045824         1   2045823   0% /dev/shm
-/dev/root             18690560   1074156  17616404   6% /w
+tmpfs                  2045825        16   2045809   0% /dev
+shm                    2045825         1   2045824   0% /dev/shm
+/dev/root             18690560   1074202  17616358   6% /w
 tmpfs                        1         1         0 100% /proc/acpi
-tmpfs                  2045824        16   2045808   0% /proc/interrupts
-tmpfs                  2045824        16   2045808   0% /proc/kcore
-tmpfs                  2045824        16   2045808   0% /proc/keys
-tmpfs                  2045824        16   2045808   0% /proc/latency_stats
-tmpfs                  2045824        16   2045808   0% /proc/timer_list
+tmpfs                  2045825        16   2045809   0% /proc/interrupts
+tmpfs                  2045825        16   2045809   0% /proc/kcore
+tmpfs                  2045825        16   2045809   0% /proc/keys
+tmpfs                  2045825        16   2045809   0% /proc/latency_stats
+tmpfs                  2045825        16   2045809   0% /proc/timer_list
 [mount]
-overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/91/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/work,nouserxattr)
+overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/93/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
 tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666)
@@ -56,8 +56,69 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16366596     1060864    13557232       46680     1748500    14952544
+Mem:       16366604     1034016    13583444       46732     1749144    14979288
 Swap:       3145724           0     3145724
+[meminfo]
+MemTotal:       16366604 kB
+MemFree:        13583444 kB
+MemAvailable:   14979288 kB
+Buffers:           42452 kB
+Cached:          1630476 kB
+SwapCached:            0 kB
+Active:          1132296 kB
+Inactive:        1223120 kB
+Active(anon):     736352 kB
+Inactive(anon):        0 kB
+Active(file):     395944 kB
+Inactive(file):  1223120 kB
+Unevictable:       12408 kB
+Mlocked:            9336 kB
+SwapTotal:       3145724 kB
+SwapFree:        3145724 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:               624 kB
+Writeback:             0 kB
+AnonPages:        694960 kB
+Mapped:           382384 kB
+Shmem:             46732 kB
+KReclaimable:      76216 kB
+Slab:             155896 kB
+SReclaimable:      76216 kB
+SUnreclaim:        79680 kB
+KernelStack:        4892 kB
+PageTables:         9476 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    11329024 kB
+Committed_AS:    2883592 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       43728 kB
+VmallocChunk:          0 kB
+Percpu:             2304 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+CmaTotal:              0 kB
+CmaFree:         1464320 kB
+Unaccepted:            0 kB
+Balloon:               0 kB
+GPUActive:             0 kB
+GPUReclaim:            0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      142464 kB
+DirectMap2M:     5095424 kB
+DirectMap1G:    13631488 kB
 [ifconfig]
 [route]
 Kernel IP routing table
@@ -74,11 +135,11 @@ Personalities :
 unused devices: <none>
 [ps]
 PID   USER     TIME  CMD
-    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
-  276 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
-  291 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
-  379 root      0:00 ps ww
-  380 root      0:00 sed -e 1s/COMMAND/CMD/
+    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, iproute2 (ip, ss) what replaces net-tools     # (xymon #118), but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps iproute2 >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng iproute >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+  369 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
+  384 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
+  473 root      0:00 ps ww
+  474 root      0:00 sed -e 1s/COMMAND/CMD/
 [dpkg]
 [vmstat]
 sh: vmstat: not found

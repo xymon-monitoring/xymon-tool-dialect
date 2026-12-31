@@ -6,6 +6,11 @@ linux	memory	cat	gnu-coreutils	9.5	fedora:41
 linux	ports	netstat	net-tools	2.10-alpha	fedora:41
 linux	routes	netstat	net-tools	2.10-alpha	fedora:41
 linux	ifstat	ifconfig	unknown	unknown	fedora:41
+linux	ifstat	cat	gnu-coreutils	9.5	fedora:41
+linux	addr	ip	iproute2	6.10.0	fedora:41
+linux	routes	ip	iproute2	6.10.0	fedora:41
+linux	sockets	ss	iproute2	6.10.0	fedora:41
+linux	netstat	cat	gnu-coreutils	9.5	fedora:41
 linux	mount	mount	util-linux	2.40.4	fedora:41
 linux	uptime	uptime	procps	4.0.4	fedora:41
 linux	ncpu	nproc	gnu-coreutils	9.5	fedora:41

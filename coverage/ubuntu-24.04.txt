@@ -6,6 +6,11 @@ linux	memory	cat	gnu-coreutils	9.4	ubuntu:24.04
 linux	ports	netstat	net-tools	2.10	ubuntu:24.04
 linux	routes	netstat	net-tools	2.10	ubuntu:24.04
 linux	ifstat	ifconfig	net-tools	2.10	ubuntu:24.04
+linux	ifstat	cat	gnu-coreutils	9.4	ubuntu:24.04
+linux	addr	ip	iproute2	6.1.0	ubuntu:24.04
+linux	routes	ip	iproute2	6.1.0	ubuntu:24.04
+linux	sockets	ss	iproute2	6.1.0	ubuntu:24.04
+linux	netstat	cat	gnu-coreutils	9.4	ubuntu:24.04
 linux	mount	mount	util-linux	2.39.3	ubuntu:24.04
 linux	uptime	uptime	procps	4.0.4	ubuntu:24.04
 linux	ncpu	nproc	gnu-coreutils	9.4	ubuntu:24.04

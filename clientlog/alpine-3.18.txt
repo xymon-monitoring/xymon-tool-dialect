@@ -1,16 +1,16 @@
 [date]
-Tue Dec 29 22:20:49 UTC 2026
+Thu Dec 31 07:46:20 UTC 2026
 [uname]
-Linux dd7794b241da 7.0.0-1024-azure x86_64
+Linux bf85cacc4714 7.0.0-1024-azure x86_64
 [osversion]
 [uptime]
- 22:20:49 up 0 min,  0 users,  load average: 1.96, 0.47, 0.15
+ 07:46:20 up 2 min,  0 users,  load average: 0.64, 0.30, 0.12
 [who]
 [df]
 Filesystem 1024-blocks Used Available Capacity Mounted on
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/root            151361008  61330500  90014124  41% /w
+/dev/root            151361008  61330548  90014076  41% /w
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -19,17 +19,17 @@ tmpfs                    65536         0     65536   0% /proc/latency_stats
 tmpfs                    65536         0     65536   0% /proc/timer_list
 [inode]
 Filesystem Inodes Used Available Capacity Mounted on
-tmpfs                  2045825        16   2045809   0% /dev
-shm                    2045825         1   2045824   0% /dev/shm
-/dev/root             18690560   1074645  17615915   6% /w
+tmpfs                  2045698        16   2045682   0% /dev
+shm                    2045698         1   2045697   0% /dev/shm
+/dev/root             18690560   1074674  17615886   6% /w
 tmpfs                        1         1         0 100% /proc/acpi
-tmpfs                  2045825        16   2045809   0% /proc/interrupts
-tmpfs                  2045825        16   2045809   0% /proc/kcore
-tmpfs                  2045825        16   2045809   0% /proc/keys
-tmpfs                  2045825        16   2045809   0% /proc/latency_stats
-tmpfs                  2045825        16   2045809   0% /proc/timer_list
+tmpfs                  2045698        16   2045682   0% /proc/interrupts
+tmpfs                  2045698        16   2045682   0% /proc/kcore
+tmpfs                  2045698        16   2045682   0% /proc/keys
+tmpfs                  2045698        16   2045682   0% /proc/latency_stats
+tmpfs                  2045698        16   2045682   0% /proc/timer_list
 [mount]
-overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/91/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/92/work,nouserxattr)
+overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/93/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
 tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666)
@@ -56,10 +56,71 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16366604     1042628    13571472       47144     1752504    14970000
+Mem:       16365588     1015776    13595172       47100     1754640    14995812
 Swap:       3145724           0     3145724
+[meminfo]
+MemTotal:       16365588 kB
+MemFree:        13595172 kB
+MemAvailable:   14995812 kB
+Buffers:           42140 kB
+Cached:          1635624 kB
+SwapCached:            0 kB
+Active:          1132776 kB
+Inactive:        1227144 kB
+Active(anon):     736388 kB
+Inactive(anon):        0 kB
+Active(file):     396388 kB
+Inactive(file):  1227144 kB
+Unevictable:       12448 kB
+Mlocked:            9376 kB
+SwapTotal:       3145724 kB
+SwapFree:        3145724 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:               928 kB
+Writeback:             0 kB
+AnonPages:        694692 kB
+Mapped:           381460 kB
+Shmem:             47100 kB
+KReclaimable:      76876 kB
+Slab:             157172 kB
+SReclaimable:      76876 kB
+SUnreclaim:        80296 kB
+KernelStack:        4948 kB
+PageTables:        10036 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    11328516 kB
+Committed_AS:    2913372 kB
+VmallocTotal:   13743895347199 kB
+VmallocUsed:       43812 kB
+VmallocChunk:          0 kB
+Percpu:             2288 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:    210944 kB
+FilePmdMapped:         0 kB
+CmaTotal:              0 kB
+CmaFree:         1464320 kB
+Unaccepted:            0 kB
+Balloon:               0 kB
+GPUActive:             0 kB
+GPUReclaim:            0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      136320 kB
+DirectMap2M:     4052992 kB
+DirectMap1G:    14680064 kB
 [ifconfig]
-eth0      Link encap:Ethernet  HWaddr 36:EA:EB:64:F5:61  
+eth0      Link encap:Ethernet  HWaddr 8E:B2:6E:64:E2:6F  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:11 errors:0 dropped:0 overruns:0 frame:0
@@ -86,7 +147,7 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address                                       Foreign Address                                     State       
 [ifstat]
-eth0      Link encap:Ethernet  HWaddr 36:EA:EB:64:F5:61  
+eth0      Link encap:Ethernet  HWaddr 8E:B2:6E:64:E2:6F  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:11 errors:0 dropped:0 overruns:0 frame:0
@@ -108,10 +169,10 @@ Personalities :
 unused devices: <none>
 [ps]
 PID   USER     TIME  CMD
-    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
-  276 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
-  291 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
-  381 root      0:00 ps ww
-  382 root      0:00 sed -e 1s/COMMAND/CMD/
+    1 root      0:00 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, iproute2 (ip, ss) what replaces net-tools     # (xymon #118), but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps iproute2 >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng iproute >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+  369 root      0:00 {clientlog.sh} /bin/sh tools/clientlog.sh
+  384 root      0:00 sh /w/xymon-client/xymonclient-linux.sh
+  475 root      0:00 ps ww
+  476 root      0:00 sed -e 1s/COMMAND/CMD/
 [vmstat]
 sh: vmstat: not found
