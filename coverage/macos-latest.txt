@@ -11,3 +11,4 @@ darwin	ncpu	sysctl	darwin	25.6.0	macos-latest
 darwin	memory	vm_stat	darwin	25.6.0	macos-latest
 darwin	memstat	sysctl	darwin	25.6.0	macos-latest
 darwin	diskstats	iostat	darwin	25.6.0	macos-latest
+darwin	diskstats	ioreg	darwin	25.6.0	macos-latest
