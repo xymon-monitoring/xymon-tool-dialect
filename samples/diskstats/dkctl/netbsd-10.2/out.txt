@@ -1,0 +1,3 @@
+/dev/rld0: 2 wedges:
+dk0: EFI, 163840 blocks at 32768, type: msdos
+dk1: netbsd-root, 62152704 blocks at 196608, type: ffs

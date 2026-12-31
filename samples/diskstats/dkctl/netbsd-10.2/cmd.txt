@@ -1,0 +1,1 @@
+dkctl ld0 listwedges

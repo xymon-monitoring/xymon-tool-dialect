@@ -1,0 +1,18 @@
+Manual capture, not from a CI lane: real NetBSD 10.2 GPT hardware, contributed in
+xymon issue #546 (juvuori). The weekly capture lanes have no GPT wedges, so this
+case cannot be reproduced automatically.
+
+Companion command, the flat disk+wedge list (non-root):
+
+  $ sysctl hw.disknames
+  hw.disknames = ld0 dk0 dk1 sd0
+
+What this gives the wedge-grouping work (xymon #546 phase 2b):
+- parent -> wedge mapping: the "/dev/rld0:" header names the parent (ld0); the
+  "dkN:" lines are its wedges. "sysctl hw.disknames" alone has no parentage.
+- the GPT label (EFI, netbsd-root) is the stable wedge identifier; the dkN number
+  can renumber.
+- "dkctl listwedges" needs only read access to the raw disk node (O_RDONLY), not
+  root: no credential check on the DIOCLWEDGES path (dkctl.c; subr_disk.c
+  disk_ioctl; dk.c dkwedge_list). The "needs root" default is the node being
+  root:operator 0640 -- the xymon user in the operator group suffices.
