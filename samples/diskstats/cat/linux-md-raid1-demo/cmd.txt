@@ -1,0 +1,1 @@
+cat /proc/diskstats   # on an md RAID1 host (synthetic loop-backed mirror)

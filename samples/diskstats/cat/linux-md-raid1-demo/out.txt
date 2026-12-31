@@ -1,0 +1,9 @@
+# Excerpt: only the synthetic loop-backed md RAID1 stack is kept. The host's
+# real physical disks (sda-sdd) were elided -- private machine data, unrelated.
+# Standard /proc/diskstats layout; the 3rd and 7th numeric cols after the name
+# are read/write sectors (x512 bytes).
+# NOTE: loop0/loop1 write totals are cumulative over an earlier interrupted run;
+# md0 is a fresh array (one lifetime). See NOTES.txt for the amplification.
+   7       0 loop0 1654 0 661268 68 530 0 615569 169 0 192 286 1 0 516096 2 11 45
+   7       1 loop1 856 0 37724 22 329 0 410761 130 0 132 201 1 0 98304 0 11 47
+   9       0 md0 346 0 211080 32 100 0 204800 40 0 64 72 0 0 0 0 0 0

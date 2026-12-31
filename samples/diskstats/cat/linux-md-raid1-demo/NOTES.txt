@@ -1,0 +1,22 @@
+Manual capture, not from a CI lane: a synthetic loop-backed md RAID1 mirror
+(mdadm --create --level=1 over two loop devices) on a dev host, for xymon #546.
+The capture lanes have no RAID, so this cannot be captured automatically.
+
+What it documents (Linux "Structure 2": stacking, with amplification):
+- /proc/diskstats lists the array md0 AND its members loop0, loop1. md0 is a
+  RAID1 mirror (sysblock.txt: level=raid1, slaves=[loop0,loop1]; each loop
+  holders=[md0]).
+- Amplification: md0 wrote 204800 sectors (100 MiB). RAID1 mirrors every write
+  to BOTH members, so each of loop0/loop1 received ~204800 sectors for that one
+  array write -- the hardware wrote ~2x what the array reports. (raid5/6 would
+  add parity instead.) So the members and the array are DIFFERENT measurements:
+  what hit the disks vs what the workload asked. They are not a subset or a
+  clean sum of each other -- which is exactly why a stacked md/dm device belongs
+  in its own namespace (diskiostack), kept, never summed with the physical
+  devices in diskio.
+- Caveat: the raw loop0/loop1 write totals above (615569, 410761) are cumulative
+  over an earlier interrupted run; do not read the 2x ratio off them. md0's
+  204800 (one array lifetime) and the mirror topology are the clean evidence.
+
+Companion: see samples/diskstats/cat/linux-lvm-demo for the LVM (dm) case.
+The host's real physical disks (sda-sdd) were elided from out.txt as private.

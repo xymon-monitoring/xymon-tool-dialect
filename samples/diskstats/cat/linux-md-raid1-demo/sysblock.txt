@@ -1,0 +1,6 @@
+# /sys/block classification for the RAID1 stack. slaves/holders are the stacking
+# edges; md/level gives the RAID level (amplification depends on it: raid1
+# mirrors every write, raid5/6 add parity).
+md0:   part=   dm=   md=yes   level=raid1   slaves=[loop0,loop1]   holders=[]
+loop0: part=   dm=   md=      level=        slaves=[]              holders=[md0]
+loop1: part=   dm=   md=      level=        slaves=[]              holders=[md0]
