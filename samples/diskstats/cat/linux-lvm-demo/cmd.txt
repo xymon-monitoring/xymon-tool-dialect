@@ -1,0 +1,1 @@
+cat /proc/diskstats   # on an LVM host (synthetic loop-backed VG)

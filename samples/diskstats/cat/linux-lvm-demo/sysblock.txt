@@ -1,0 +1,6 @@
+# /sys/block classification for the stack (the client does not send this today;
+# it is the topology source for any future layer grouping -- the Linux analog of
+# "dkctl listwedges" for NetBSD wedges). slaves/holders are the stacking edges.
+dm-0:  part=   dm=xymtest-lv0  uuid=LVM-UhdsCk  slaves=[loop0,loop1]  holders=[]
+loop0: part=   dm=             uuid=            slaves=[]             holders=[dm-0]
+loop1: part=   dm=             uuid=            slaves=[]             holders=[dm-0]

@@ -1,0 +1,21 @@
+Manual capture, not from a CI lane: a synthetic loop-backed LVM volume group
+(two loop PVs, one linear LV) built on a dev host, for xymon #546. The capture
+lanes have no LVM/RAID, so this cannot be captured automatically. RAID (md*) and
+mirror/parity amplification are NOT shown here -- this kernel has no md module;
+a real RAID host is still wanted (see #546).
+
+What it documents (the Linux "Structure 2": stacking, a DAG):
+- /proc/diskstats lists the logical volume dm-0 (xymtest-lv0) AND its backing
+  devices loop0, loop1. The LV's I/O is re-counted on the PVs: dm-0 read 211064
+  sectors, loop0+loop1 read 238200 (dm-0's reads plus LVM metadata on the PVs);
+  write 204808 vs 206482. So summing a dm-/md- device with its members
+  double-counts -- the latent bug in the current feed, which keeps dm-*/md-* in
+  diskio alongside the physical devices.
+- /sys/block (sysblock.txt): dm-0 slaves=[loop0,loop1] (fan-in), each loop
+  holders=[dm-0]. These are the stacking edges a grouping step would read.
+- Unlike a partition (a strict subset of one parent disk -> fold it into the
+  parent), a stacked device is many-to-many and, under RAID, amplified -- a
+  different measurement (what hit the hardware vs what the workload asked), so it
+  belongs in its own namespace, kept, never summed with the physical devices.
+
+The host's real physical disks (sda-sdd) were elided from out.txt as private.

@@ -1,0 +1,7 @@
+# Excerpt: only the synthetic loop-backed LVM stack is kept. The capture host's
+# real physical disks (sda-sdd) were elided -- private machine data, unrelated
+# to the LVM layering this sample documents. Fields are the standard
+# /proc/diskstats layout; cols 6 and 10 are read/write sectors (x512 bytes).
+   7       0 loop0 546 0 221536 20 213 0 205645 41 0 32 62 0 0 0 0 0 0
+   7       1 loop1 370 0 16664 10 12 0 837 0 0 8 10 0 0 0 0 0 0
+ 253       0 dm-0 244 0 211064 12 101 0 204808 20 0 32 32 0 0 0 0 0 0
