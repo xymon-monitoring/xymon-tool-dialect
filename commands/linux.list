@@ -9,6 +9,14 @@ memory|cat|cat /proc/meminfo
 ports|netstat|netstat -antuW
 routes|netstat|netstat -rn
 ifstat|ifconfig|ifconfig
+# What Linux has where net-tools (ifconfig, netstat) is not installed, for xymon #118:
+# not what the client runs yet. ss is a section of its own, since its columns and
+# state names are not those the server's ports parser takes.
+ifstat|cat|cat /proc/net/dev
+addr|ip|ip addr
+routes|ip|ip route
+sockets|ss|ss -antu
+netstat|cat|cat /proc/net/snmp /proc/net/netstat
 mount|mount|mount
 uptime|uptime|uptime
 ncpu|nproc|nproc --all

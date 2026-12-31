@@ -8,6 +8,8 @@
 # LANE identifies the environment for the coverage map. In a container,
 # `uname -r` is the HOST kernel (containers share it), so pass LANE=<image>
 # (e.g. LANE=alpine:3.20). It defaults to uname when unset (real machines).
+#
+# ONLY=<section> captures that section alone, for one that needs a run of its own.
 set -eu
 
 ROOT=${FIXTURES_ROOT:-$(CDPATH= cd "$(dirname "$0")/.." && pwd)}
@@ -29,6 +31,12 @@ detect_build() {
 	# first whole version-like TOKEN in the --version line (portable: tr+sed, no
 	# grep -o; token-based so a 3-part version like 3.3.17 is not truncated).
 	fv=$(printf '%s\n' "$v" | tr ' \t' '\n\n' | sed -n 's/^[vV]//; /^[0-9][0-9]*\.[0-9]/p' | head -n 1)
+	# iproute2: its ip takes -V only, and the version is glued to the name
+	# ("ip utility, iproute2-6.1.0, libbpf 1.1.0").
+	case $tool in ip|ss)
+		ipr=$("$tool" -V 2>/dev/null | sed -n 's/.*iproute2-\([0-9A-Za-z.]*[0-9A-Za-z]\).*/\1/p' | head -n 1)
+		if [ -n "$ipr" ]; then printf 'iproute2\t%s' "$ipr"; return 0; fi;;
+	esac
 	case $v in
 		*coreutils*)   printf 'gnu-coreutils\t%s' "${fv:-unknown}"; return 0;;
 		*procps*)      printf 'procps\t%s'        "${fv:-unknown}"; return 0;;
@@ -58,6 +66,7 @@ detect_build() {
 # read section|tool|command lines (skip comments / unresolved '?')
 grep -v '^[[:space:]]*#' "$LIST" | grep -v '^[[:space:]]*$' | while IFS='|' read -r section tool cmd; do
 	[ "$section" = '?' ] && continue        # not yet curated
+	[ -n "${ONLY:-}" ] && [ "$section" != "$ONLY" ] && continue
 	[ -n "${tool:-}" ] || continue
 	# a tool not installed on this lane is legitimate data (that lane cannot
 	# collect this section) -- record it absent, do NOT fabricate a sample.

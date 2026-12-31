@@ -63,14 +63,23 @@ jobs:
         run: tar xzf _sync/sync.tgz
       - name: capture native tools of ${{ matrix.image }}
         run: |
+          # A container has no sockets of its own to list: sample ss on the runner's network first.
+          # The full run below keeps that sample.
+          docker run --rm --network host -e ONLY=sockets -e LANE="${{ matrix.image }}" -v "$GITHUB_WORKSPACE":/w -w /w "${{ matrix.image }}" \
+            sh -c '
+              (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq iproute2 >/dev/null 2>&1) \
+              || (command -v dnf >/dev/null && dnf install -y -q iproute >/dev/null 2>&1) || true
+              tools/capture.sh
+            ' || true
           docker run --rm -e LANE="${{ matrix.image }}" -v "$GITHUB_WORKSPACE":/w -w /w "${{ matrix.image }}" \
             sh -c '
               # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for
-              # ports/routes/ifstat and procs, but these minimal images do not ship them;
+              # ports/routes/ifstat and procs, iproute2 (ip, ss) what replaces net-tools
+              # (xymon #118), but these minimal images do not ship them;
               # install them on apt/dnf lanes so those sections get sampled. NOT on
               # alpine/busybox -- those must keep their busybox applets.
-              (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps >/dev/null 2>&1) \
-              || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng >/dev/null 2>&1) || true
+              (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps iproute2 >/dev/null 2>&1) \
+              || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng iproute >/dev/null 2>&1) || true
               tools/capture.sh; tools/clientlog.sh
             ' || true
       - name: keep only new/changed samples
