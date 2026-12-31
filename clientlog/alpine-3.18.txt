@@ -1,16 +1,16 @@
 [date]
-Thu Dec 31 09:23:10 UTC 2026
+Thu Dec 31 12:32:59 UTC 2026
 [uname]
-Linux 6379c0f97751 7.0.0-1024-azure x86_64
+Linux a5d4dadd6268 7.0.0-1024-azure x86_64
 [osversion]
 [uptime]
- 09:23:10 up 0 min,  0 users,  load average: 0.43, 0.09, 0.03
+ 12:32:59 up 0 min,  0 users,  load average: 2.27, 0.54, 0.18
 [who]
 [df]
 Filesystem 1024-blocks Used Available Capacity Mounted on
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/root            151361008  61336296  90008328  41% /w
+/dev/root            151361008  61331144  90013480  41% /w
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -19,15 +19,15 @@ tmpfs                    65536         0     65536   0% /proc/latency_stats
 tmpfs                    65536         0     65536   0% /proc/timer_list
 [inode]
 Filesystem Inodes Used Available Capacity Mounted on
-tmpfs                  2045825        16   2045809   0% /dev
-shm                    2045825         1   2045824   0% /dev/shm
-/dev/root             18690560   1074790  17615770   6% /w
+tmpfs                  2045824        16   2045808   0% /dev
+shm                    2045824         1   2045823   0% /dev/shm
+/dev/root             18690560   1074809  17615751   6% /w
 tmpfs                        1         1         0 100% /proc/acpi
-tmpfs                  2045825        16   2045809   0% /proc/interrupts
-tmpfs                  2045825        16   2045809   0% /proc/kcore
-tmpfs                  2045825        16   2045809   0% /proc/keys
-tmpfs                  2045825        16   2045809   0% /proc/latency_stats
-tmpfs                  2045825        16   2045809   0% /proc/timer_list
+tmpfs                  2045824        16   2045808   0% /proc/interrupts
+tmpfs                  2045824        16   2045808   0% /proc/kcore
+tmpfs                  2045824        16   2045808   0% /proc/keys
+tmpfs                  2045824        16   2045808   0% /proc/latency_stats
+tmpfs                  2045824        16   2045808   0% /proc/timer_list
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/93/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
@@ -56,56 +56,56 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16366600     1096640    13512564       46728     1757396    14917008
+Mem:       16366592     1033356    13584272       44376     1748964    14982612
 Swap:       3145724           0     3145724
 [meminfo]
-MemTotal:       16366600 kB
-MemFree:        13512564 kB
-MemAvailable:   14917008 kB
-Buffers:           43636 kB
-Cached:          1638220 kB
+MemTotal:       16366592 kB
+MemFree:        13584272 kB
+MemAvailable:   14982612 kB
+Buffers:           42544 kB
+Cached:          1631236 kB
 SwapCached:            0 kB
-Active:          1124508 kB
-Inactive:        1232332 kB
-Active(anon):     728840 kB
+Active:          1114656 kB
+Inactive:        1225804 kB
+Active(anon):     718180 kB
 Inactive(anon):        0 kB
-Active(file):     395668 kB
-Inactive(file):  1232332 kB
-Unevictable:       12408 kB
-Mlocked:            9336 kB
+Active(file):     396476 kB
+Inactive(file):  1225804 kB
+Unevictable:       12452 kB
+Mlocked:            9380 kB
 SwapTotal:       3145724 kB
 SwapFree:        3145724 kB
 Zswap:                 0 kB
 Zswapped:              0 kB
-Dirty:               604 kB
+Dirty:               836 kB
 Writeback:             0 kB
-AnonPages:        687320 kB
-Mapped:           380348 kB
-Shmem:             46728 kB
-KReclaimable:      75540 kB
-Slab:             153620 kB
-SReclaimable:      75540 kB
-SUnreclaim:        78080 kB
-KernelStack:        4764 kB
-PageTables:        10208 kB
+AnonPages:        679168 kB
+Mapped:           377936 kB
+Shmem:             44376 kB
+KReclaimable:      75184 kB
+Slab:             148832 kB
+SReclaimable:      75184 kB
+SUnreclaim:        73648 kB
+KernelStack:        4820 kB
+PageTables:         9624 kB
 SecPageTables:         0 kB
 NFS_Unstable:          0 kB
 Bounce:                0 kB
 WritebackTmp:          0 kB
-CommitLimit:    11329024 kB
-Committed_AS:    2856596 kB
+CommitLimit:    11329020 kB
+Committed_AS:    2868136 kB
 VmallocTotal:   34359738367 kB
-VmallocUsed:       39884 kB
+VmallocUsed:       39352 kB
 VmallocChunk:          0 kB
-Percpu:             2320 kB
+Percpu:             2288 kB
 HardwareCorrupted:     0 kB
 AnonHugePages:         0 kB
 ShmemHugePages:        0 kB
 ShmemPmdMapped:        0 kB
-FileHugePages:         0 kB
+FileHugePages:    210944 kB
 FilePmdMapped:         0 kB
 CmaTotal:              0 kB
-CmaFree:         1460224 kB
+CmaFree:         1478656 kB
 Unaccepted:            0 kB
 Balloon:               0 kB
 GPUActive:             0 kB
@@ -116,11 +116,11 @@ HugePages_Rsvd:        0
 HugePages_Surp:        0
 Hugepagesize:       2048 kB
 Hugetlb:               0 kB
-DirectMap4k:      124032 kB
-DirectMap2M:     5113856 kB
-DirectMap1G:    13631488 kB
+DirectMap4k:      126080 kB
+DirectMap2M:     4063232 kB
+DirectMap1G:    14680064 kB
 [ifconfig]
-eth0      Link encap:Ethernet  HWaddr 1A:38:63:0B:BC:B9  
+eth0      Link encap:Ethernet  HWaddr 16:F4:CF:CB:F8:74  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:11 errors:0 dropped:0 overruns:0 frame:0
@@ -147,7 +147,7 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address                                       Foreign Address                                     State       
 [ifstat]
-eth0      Link encap:Ethernet  HWaddr 1A:38:63:0B:BC:B9  
+eth0      Link encap:Ethernet  HWaddr 16:F4:CF:CB:F8:74  
           inet addr:172.17.0.2  Bcast:172.17.255.255  Mask:255.255.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:11 errors:0 dropped:0 overruns:0 frame:0

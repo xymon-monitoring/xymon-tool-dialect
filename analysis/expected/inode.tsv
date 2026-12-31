@@ -1,4 +1,4 @@
-# generated from xymon cb364a223e0ecc28f14870c8f52c3d3f0be6ee62: unix_inode_report() calls in xymond/client/*.c
+# generated from xymon 5f4d4a8998c737422527d77d54c8393d9199eec8: unix_inode_report() calls in xymond/client/*.c
 # match = whole-token, case-insensitive, exact-length (lib/misc.c columnmatch); '|'=alternatives
 # os	free	capacity	mount
 aix	avail|ifree	%iused	Mounted

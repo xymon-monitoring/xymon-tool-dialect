@@ -1,16 +1,16 @@
 [date]
-Thu Dec 31 09:23:22 UTC 2026
+Thu Dec 31 12:33:01 UTC 2026
 [uname]
-Linux 91aadb7708b8 7.0.0-1021-aws x86_64
+Linux ed4eeb63aba8 7.0.0-1024-azure x86_64
 [osversion]
 [uptime]
- 09:23:22 up 0 min,  0 users,  load average: 1.77, 0.52, 0.18
+ 12:33:01 up 0 min,  0 users,  load average: 0.78, 0.19, 0.06
 [who]
 [df]
 Filesystem 1024-blocks Used Available Capacity Mounted on
 tmpfs                    65536         0     65536   0% /dev
 shm                      65536         0     65536   0% /dev/shm
-/dev/mapper/cow-root 151361008  57755104  93589520  38% /w
+/dev/root            151361008  61326496  90018128  41% /w
 tmpfs                        4         0         4   0% /proc/acpi
 tmpfs                    65536         0     65536   0% /proc/interrupts
 tmpfs                    65536         0     65536   0% /proc/kcore
@@ -19,15 +19,15 @@ tmpfs                    65536         0     65536   0% /proc/latency_stats
 tmpfs                    65536         0     65536   0% /proc/timer_list
 [inode]
 Filesystem Inodes Used Available Capacity Mounted on
-tmpfs                  2009688        16   2009672   0% /dev
-shm                    2009688         1   2009687   0% /dev/shm
-/dev/mapper/cow-root  18690560   1074391  17616169   6% /w
+tmpfs                  2045698        16   2045682   0% /dev
+shm                    2045698         1   2045697   0% /dev/shm
+/dev/root             18690560   1074320  17616240   6% /w
 tmpfs                        1         1         0 100% /proc/acpi
-tmpfs                  2009688        16   2009672   0% /proc/interrupts
-tmpfs                  2009688        16   2009672   0% /proc/kcore
-tmpfs                  2009688        16   2009672   0% /proc/keys
-tmpfs                  2009688        16   2009672   0% /proc/latency_stats
-tmpfs                  2009688        16   2009672   0% /proc/timer_list
+tmpfs                  2045698        16   2045682   0% /proc/interrupts
+tmpfs                  2045698        16   2045682   0% /proc/kcore
+tmpfs                  2045698        16   2045682   0% /proc/keys
+tmpfs                  2045698        16   2045682   0% /proc/latency_stats
+tmpfs                  2045698        16   2045682   0% /proc/timer_list
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/93/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/work,nouserxattr)
 proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
@@ -37,10 +37,10 @@ sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
 cgroup on /sys/fs/cgroup type cgroup2 (ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting)
 mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
 shm on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime,size=65536k,inode64)
-/dev/mapper/cow-root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/mapper/cow-root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/mapper/cow-root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
-/dev/mapper/cow-root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /w type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /etc/resolv.conf type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /etc/hostname type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
+/dev/root on /etc/hosts type ext4 (rw,relatime,discard,journal_async_commit,nobarrier,errors=remount-ro,commit=30,data=writeback)
 proc on /proc/bus type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/fs type proc (ro,nosuid,nodev,noexec,relatime)
 proc on /proc/irq type proc (ro,nosuid,nodev,noexec,relatime)
@@ -56,48 +56,48 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
               total        used        free      shared  buff/cache   available
-Mem:       16077508     1043956    13304240       46420     1729312    14689732
+Mem:       16365588     1058744    13579896       44572     1726948    14956308
 Swap:       3145724           0     3145724
 [meminfo]
-MemTotal:       16077508 kB
-MemFree:        13304240 kB
-MemAvailable:   14689732 kB
-Buffers:           52408 kB
-Cached:          1600420 kB
+MemTotal:       16365588 kB
+MemFree:        13579896 kB
+MemAvailable:   14956308 kB
+Buffers:           42256 kB
+Cached:          1609680 kB
 SwapCached:            0 kB
-Active:          1093044 kB
-Inactive:        1224296 kB
-Active(anon):     718084 kB
+Active:          1137072 kB
+Inactive:        1221456 kB
+Active(anon):     758292 kB
 Inactive(anon):        0 kB
-Active(file):     374960 kB
-Inactive(file):  1224296 kB
-Unevictable:       11196 kB
-Mlocked:            9320 kB
+Active(file):     378780 kB
+Inactive(file):  1221456 kB
+Unevictable:       12408 kB
+Mlocked:            9336 kB
 SwapTotal:       3145724 kB
 SwapFree:        3145724 kB
 Zswap:                 0 kB
 Zswapped:              0 kB
-Dirty:              1000 kB
+Dirty:              1676 kB
 Writeback:             0 kB
-AnonPages:        675492 kB
-Mapped:           411004 kB
-Shmem:             46420 kB
-KReclaimable:      76484 kB
-Slab:             156468 kB
-SReclaimable:      76484 kB
-SUnreclaim:        79984 kB
-KernelStack:        5324 kB
-PageTables:        10468 kB
+AnonPages:        719040 kB
+Mapped:           379160 kB
+Shmem:             44572 kB
+KReclaimable:      75012 kB
+Slab:             153436 kB
+SReclaimable:      75012 kB
+SUnreclaim:        78424 kB
+KernelStack:        5024 kB
+PageTables:        10276 kB
 SecPageTables:         0 kB
 NFS_Unstable:          0 kB
 Bounce:                0 kB
 WritebackTmp:          0 kB
-CommitLimit:    11184476 kB
-Committed_AS:    3049156 kB
-VmallocTotal:   34359738367 kB
-VmallocUsed:       36752 kB
+CommitLimit:    11328516 kB
+Committed_AS:    2921344 kB
+VmallocTotal:   13743895347199 kB
+VmallocUsed:       40188 kB
 VmallocChunk:          0 kB
-Percpu:             2528 kB
+Percpu:             2320 kB
 HardwareCorrupted:     0 kB
 AnonHugePages:         0 kB
 ShmemHugePages:        0 kB
@@ -105,7 +105,7 @@ ShmemPmdMapped:        0 kB
 FileHugePages:         0 kB
 FilePmdMapped:         0 kB
 CmaTotal:              0 kB
-CmaFree:         1681408 kB
+CmaFree:         1460224 kB
 Unaccepted:            0 kB
 Balloon:               0 kB
 GPUActive:             0 kB
@@ -116,9 +116,9 @@ HugePages_Rsvd:        0
 HugePages_Surp:        0
 Hugepagesize:       2048 kB
 Hugetlb:               0 kB
-DirectMap4k:      156080 kB
-DirectMap2M:     5836800 kB
-DirectMap1G:    10485760 kB
+DirectMap4k:      132224 kB
+DirectMap2M:     5105664 kB
+DirectMap1G:    13631488 kB
 [ifconfig]
 [route]
 Kernel IP routing table
