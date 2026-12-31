@@ -1,23 +1,23 @@
 [date]
-Thu Dec 31 07:46:30 UTC 2026
+Thu Dec 31 09:23:17 UTC 2026
 [uname]
-Linux 6a2132c2c4cf 7.0.0-1024-azure x86_64
+Linux 89d3c575f9e2 7.0.0-1024-azure x86_64
 [osversion]
 Debian trixie/sid
 [uptime]
- 07:46:30 up 0 min,  0 user,  load average: 1.86, 0.52, 0.18
+ 09:23:17 up 3 min,  0 user,  load average: 0.37, 0.22, 0.10
 [who]
 [df]
 Filesystem     1024-blocks     Used Available Capacity Mounted on
 tmpfs                65536        0     65536       0% /dev
 shm                  65536        0     65536       0% /dev/shm
-/dev/root        151361008 61503188  89841436      41% /w
+/dev/root        151361008 61498320  89846304      41% /w
 tmpfs                    4        0         4       0% /proc/acpi
 [inode]
 Filesystem       Inodes   IUsed    IFree IUse% Mounted on
 tmpfs           2045825      16  2045809    1% /dev
 shm             2045825       1  2045824    1% /dev/shm
-/dev/root      18690560 1077847 17612713    6% /w
+/dev/root      18690560 1077911 17612649    6% /w
 tmpfs                 1       1        0  100% /proc/acpi
 [mount]
 overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/93/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/90/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/94/work,nouserxattr)
@@ -47,48 +47,48 @@ tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
 tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
 [free]
                total        used        free      shared  buff/cache   available
-Mem:        16366600     1527988    13253744       44992     1942532    14838612
+Mem:        16366600     1544956    13241808       44700     1937076    14821644
 Swap:        3145724           0     3145724
 [meminfo]
 MemTotal:       16366600 kB
-MemFree:        13253744 kB
-MemAvailable:   14838612 kB
-Buffers:           49536 kB
-Cached:          1804568 kB
+MemFree:        13241808 kB
+MemAvailable:   14821644 kB
+Buffers:           50120 kB
+Cached:          1798860 kB
 SwapCached:            0 kB
-Active:          1119080 kB
-Inactive:        1404716 kB
-Active(anon):     721816 kB
+Active:          1112300 kB
+Inactive:        1400232 kB
+Active(anon):     715416 kB
 Inactive(anon):        0 kB
-Active(file):     397264 kB
-Inactive(file):  1404716 kB
+Active(file):     396884 kB
+Inactive(file):  1400232 kB
 Unevictable:       12452 kB
 Mlocked:            9380 kB
 SwapTotal:       3145724 kB
 SwapFree:        3145724 kB
 Zswap:                 0 kB
 Zswapped:              0 kB
-Dirty:             60628 kB
+Dirty:             60864 kB
 Writeback:             0 kB
-AnonPages:        681988 kB
-Mapped:           379556 kB
-Shmem:             44992 kB
-KReclaimable:      88428 kB
-Slab:             168492 kB
-SReclaimable:      88428 kB
-SUnreclaim:        80064 kB
-KernelStack:        4988 kB
-PageTables:         9172 kB
+AnonPages:        675828 kB
+Mapped:           378744 kB
+Shmem:             44700 kB
+KReclaimable:      88096 kB
+Slab:             167984 kB
+SReclaimable:      88096 kB
+SUnreclaim:        79888 kB
+KernelStack:        4804 kB
+PageTables:         8676 kB
 SecPageTables:         0 kB
 NFS_Unstable:          0 kB
 Bounce:                0 kB
 WritebackTmp:          0 kB
 CommitLimit:    11329024 kB
-Committed_AS:    2890412 kB
+Committed_AS:    2844348 kB
 VmallocTotal:   34359738367 kB
-VmallocUsed:       43908 kB
+VmallocUsed:       43520 kB
 VmallocChunk:          0 kB
-Percpu:             2320 kB
+Percpu:             2288 kB
 HardwareCorrupted:     0 kB
 AnonHugePages:         0 kB
 ShmemHugePages:        0 kB
@@ -96,7 +96,7 @@ ShmemPmdMapped:        0 kB
 FileHugePages:    210944 kB
 FilePmdMapped:         0 kB
 CmaTotal:              0 kB
-CmaFree:         1462272 kB
+CmaFree:         1464320 kB
 Unaccepted:            0 kB
 Balloon:               0 kB
 GPUActive:             0 kB
@@ -107,16 +107,16 @@ HugePages_Rsvd:        0
 HugePages_Surp:        0
 Hugepagesize:       2048 kB
 Hugetlb:               0 kB
-DirectMap4k:      142464 kB
-DirectMap2M:     5095424 kB
+DirectMap4k:      136320 kB
+DirectMap2M:     5101568 kB
 DirectMap1G:    13631488 kB
 [ifconfig]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether 72:c7:ec:2d:54:4e  txqueuelen 0  (Ethernet)
-        RX packets 1970  bytes 36962076 (36.9 MB)
+        ether 26:42:c5:13:93:4a  txqueuelen 0  (Ethernet)
+        RX packets 1942  bytes 36960224 (36.9 MB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 1111  bytes 79092 (79.0 KB)
+        TX packets 1183  bytes 83844 (83.8 KB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
@@ -136,12 +136,12 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 [netstat]
 Ip:
     Forwarding: 1
-    1958 total packets received
+    1930 total packets received
     0 forwarded
     0 incoming packets discarded
-    1958 incoming packets delivered
-    1107 requests sent out
-    OutTransmits: 1107
+    1930 incoming packets delivered
+    1179 requests sent out
+    OutTransmits: 1179
 Icmp:
     0 ICMP messages received
     0 input ICMP message failed
@@ -155,8 +155,8 @@ Tcp:
     0 failed connection attempts
     0 connection resets received
     0 connections established
-    1955 segments received
-    1105 segments sent out
+    1927 segments received
+    1177 segments sent out
     0 segments retransmitted
     0 bad segments received
     0 resets sent
@@ -170,31 +170,32 @@ Udp:
 UdpLite:
 TcpExt:
     3 TCP sockets finished time wait in fast timer
-    215 packet headers predicted
-    4 acknowledgments not containing data payload received
-    4 predicted acknowledgments
-    TCPBacklogCoalesce: 10
-    TCPRcvCoalesce: 581
+    1 delayed acks sent
+    212 packet headers predicted
+    3 acknowledgments not containing data payload received
+    3 predicted acknowledgments
+    TCPBacklogCoalesce: 11
+    TCPRcvCoalesce: 537
     TCPOrigDataSent: 15
     TCPDelivered: 18
 IpExt:
-    InOctets: 36933580
-    OutOctets: 63426
-    InNoECTPkts: 25931
+    InOctets: 36932120
+    OutOctets: 67170
+    InNoECTPkts: 25934
 MPTcpExt:
 [ports]
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State      
-tcp        0      0 172.17.0.2:44496        104.20.28.246:80        TIME_WAIT  
-tcp        0      0 172.17.0.2:36122        172.66.152.176:80       TIME_WAIT  
-tcp        0      0 172.17.0.2:58414        172.66.152.176:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:51936        172.66.152.176:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:51952        172.66.152.176:80       TIME_WAIT  
+tcp        0      0 172.17.0.2:33186        104.20.28.246:80        TIME_WAIT  
 [ifstat]
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.17.0.2  netmask 255.255.0.0  broadcast 172.17.255.255
-        ether 72:c7:ec:2d:54:4e  txqueuelen 0  (Ethernet)
-        RX packets 1970  bytes 36962076 (36.9 MB)
+        ether 26:42:c5:13:93:4a  txqueuelen 0  (Ethernet)
+        RX packets 1942  bytes 36960224 (36.9 MB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 1111  bytes 79092 (79.0 KB)
+        TX packets 1183  bytes 83844 (83.8 KB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
@@ -211,10 +212,10 @@ Personalities :
 unused devices: <none>
 [ps]
     PID    PPID USER      STARTED S PRI %CPU         TIME %MEM        RSZ        VSZ CMD
-      1       0 root     07:46:24 S  19  0.4     00:00:00  0.0       1948       2808 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, iproute2 (ip, ss) what replaces net-tools     # (xymon #118), but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps iproute2 >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng iproute >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
-    588       1 root     07:46:29 S  19  0.0     00:00:00  0.0       1940       2808 /bin/sh tools/clientlog.sh
-    603     588 root     07:46:29 S  19  0.0     00:00:00  0.0       1880       2808  \_ sh /w/xymon-client/xymonclient-linux.sh
-    634     603 root     07:46:29 R  19  0.0     00:00:00  0.0       4052       7900      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
+      1       0 root     09:23:11 S  19  0.4     00:00:00  0.0       1952       2808 sh -c      # net-tools (netstat, ifconfig) and procps (ps) are what the Linux client runs for     # ports/routes/ifstat and procs, iproute2 (ip, ss) what replaces net-tools     # (xymon #118), but these minimal images do not ship them;     # install them on apt/dnf lanes so those sections get sampled. NOT on     # alpine/busybox -- those must keep their busybox applets.     (command -v apt-get >/dev/null && apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq net-tools procps iproute2 >/dev/null 2>&1) \     || (command -v dnf >/dev/null && dnf install -y -q net-tools procps-ng iproute >/dev/null 2>&1) || true     tools/capture.sh; tools/clientlog.sh   
+    573       1 root     09:23:16 S  19  0.0     00:00:00  0.0       1972       2808 /bin/sh tools/clientlog.sh
+    588     573 root     09:23:16 S  19  0.0     00:00:00  0.0       2028       2808  \_ sh /w/xymon-client/xymonclient-linux.sh
+    619     588 root     09:23:16 R  19  0.0     00:00:00  0.0       4132       7900      \_ ps -Aww f -o pid,ppid,user,start,state,pri,pcpu,time:12,pmem,rsz:10,vsz:10,cmd
 [dpkg]
 ii apt 2.8.4ubuntu0.1
 ii base-files 13ubuntu10.5
