@@ -3,6 +3,9 @@ disk|df|df -P
 inode|df|df -i
 procs|ps|ps -ax -ww -o pid,ppid,user,start,state,pri,pcpu,cputime,pmem,rss,vsz,args
 ifstat|ifconfig|ifconfig -a
+# the client's [ifstat] command, before it removes the <Link> rows: one per interface,
+# with or without an address
+ifstat|netstat|netstat -i -b -n
 routes|netstat|netstat -rn
 memory|vmstat|vmstat
 ports|netstat|netstat -an
