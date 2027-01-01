@@ -1,0 +1,19 @@
+   PID USERNAME     SIZE      RSS STATE   PRI NICE      TIME    CPU PROCESS/NLWP/ZONEID
+    16 root       68188K   62468K sleep    59    0   0:00:08 4.092% svc.configd/35/0
+     6 root           0K       0K sleep    99  -20   0:00:01 0.803% zpool-rpool/159/0
+    14 root       44216K   22408K sleep    59    0   0:00:03 0.644% svc.startd/20/0
+   134 root       14204K    8424K sleep    59    0   0:00:00 0.272% sysobjd/9/0
+   926 root      153796K   58628K sleep    59    0   0:00:00 0.266% fmd/46/0
+   389 root       36744K   15064K sleep    59    0   0:00:00 0.143% devfsadm/7/0
+   621 root       19132K    8056K sleep    59    0   0:00:00 0.122% nscd/27/0
+   859 root        4088K    2460K sleep    59    0   0:00:00 0.052% ttymon/1/0
+   753 root       14108K    2288K sleep    32    0   0:00:00 0.034% sshd/1/0
+   816 root       13824K    6176K sleep    59    0   0:00:00 0.027% inetd/3/0
+   249 root        9200K    4328K sleep    59    0   0:00:00 0.024% svc.periodicd/5/0
+    70 netadm      7880K    4840K sleep    59    0   0:00:00 0.021% ipmgmtd/7/0
+   993 root       20500K    9020K sleep    12    0   0:00:00 0.018% sshd-session/1/0
+   227 root       21800K   14924K sleep    59    0   0:00:00 0.012% syseventd/17/0
+   818 root       15036K    5852K sleep    59    0   0:00:00 0.012% syslogd/10/0
+ZONEID    NPROC     SWAP      RSS MEMORY      TIME    CPU ZONE  
+     0       55  300080K  237952K 3.782%   0:00:12 6.628% global                      
+Total: 55 processes, 463 lwps, load averages: 0.65, 0.15, 0.05

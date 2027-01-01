@@ -1,0 +1,1 @@
+zonestat -p -r physical-memory 1 1

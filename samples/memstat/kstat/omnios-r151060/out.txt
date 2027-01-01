@@ -1,0 +1,15 @@
+memory_cap:0:global:anon_alloc_fail	0
+memory_cap:0:global:anonpgin	0
+memory_cap:0:global:class	zone_memory_cap
+memory_cap:0:global:crtime	9.290143494
+memory_cap:0:global:execpgin	0
+memory_cap:0:global:fspgin	60
+memory_cap:0:global:nover	0
+memory_cap:0:global:pagedout	0
+memory_cap:0:global:pgpgin	60
+memory_cap:0:global:physcap	17592186040320
+memory_cap:0:global:rss	108847104
+memory_cap:0:global:snaptime	57.449054984
+memory_cap:0:global:swap	105787392
+memory_cap:0:global:swapcap	18446744073709551615
+memory_cap:0:global:zonename	global

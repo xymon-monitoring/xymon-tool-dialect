@@ -1,0 +1,6 @@
+interval:header:since-last-interval:20270101T234723Z:1:1
+interval:physical-memory:mem_default:[resource]:6290920K
+interval:physical-memory:mem_default:[total]:1426747K:22.67%:-:-
+interval:physical-memory:mem_default:[system]:1186007K:18.85%:-:-
+interval:physical-memory:mem_default:global:240740K:3.82%:-:-
+interval:footer:20270101T234723Z1:1

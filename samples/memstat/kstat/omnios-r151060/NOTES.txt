@@ -1,0 +1,7 @@
+Manual capture on OmniOS r151060 (illumos), run in CI via vmactions/omnios-vm.
+
+illumos exposes a de-duplicated per-zone "memory_cap:::rss" kstat (108847104 for
+the global zone here) plus physcap/nover/pagedout. This is illumos-specific:
+real Oracle Solaris 11.4 has NO memory_cap kstat at all (its "caps::" module
+carries only project_caps/zone_caps limits, not a physical RSS), so this counter
+is not a portable Solaris source. Recorded for the #1102 memory discussion.

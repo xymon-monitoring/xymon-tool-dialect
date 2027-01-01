@@ -1,0 +1,8 @@
+Manual capture on real Oracle Solaris 11.4 (11.4.90 CBE), run in CI via
+vmactions/solaris-vm.
+
+"zonestat -p -r physical-memory" gives de-duplicated per-zone physical memory
+used and %, parseable, and the svc:/system/zones-monitoring service is online by
+default on 11.4 (no extra setup). A cleaner per-zone source than prstat -Z for
+Solaris 11; it cross-checks with it here (global 240740K ~= prstat's 237952K).
+Solaris 11 only. Noted for the #1102 follow-up as the preferred Solaris-11 path.

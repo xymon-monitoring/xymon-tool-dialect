@@ -1,0 +1,9 @@
+Manual capture on real Oracle Solaris 11.4 (11.4.90 CBE), run in CI via
+vmactions/solaris-vm (global zone).
+
+"prstat -Z" is the per-zone RSS source the Solaris client uses for non-global
+-zone memory (xymon #1102: free = physical_total - zone RSS). The key finding:
+on 11.4 it DE-DUPLICATES shared pages -- the global zone's RSS here is 237952K,
+whereas summing per-process RSS from "ps -eo rss" on the same box gives 358128K.
+The ~120M gap is shared pages counted once (getvmusage), so prstat -Z does NOT
+double-count on modern Oracle Solaris. Settles the #546/#1102 concern for 11.4.
