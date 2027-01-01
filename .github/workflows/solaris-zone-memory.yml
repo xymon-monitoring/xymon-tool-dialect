@@ -1,0 +1,70 @@
+name: solaris-zone-memory-check
+
+# Manual diagnostic for the #546/#1066/#1102 question: on real Oracle Solaris
+# 11.4, does per-zone physical memory have an accurate, parseable, unprivileged
+# source? Settles three disputes the docs couldn't:
+#   Q1  does `prstat -Z` de-duplicate shared pages, or sum per-process RSS?
+#   Q2  does the `memory_cap` kstat expose an `rss` field on Oracle Solaris?
+#   Q3  is `zonestat -r physical-memory` usable, and what does it need?
+# Runs in the GLOBAL zone (answers Q1/Q2/Q3 as facts); an OmniOS job checks the
+# illumos `memory_cap:::rss` the Oracle build is said to lack.
+# Boots Solaris via vmactions/solaris-vm (QEMU on a Linux runner). Trigger from
+# the Actions tab; read the answers in the job log.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  solaris:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Oracle Solaris 11.4 zone-memory checks
+        uses: vmactions/solaris-vm@v1
+        with:
+          release: "11.4"
+          usesh: true
+          run: |
+            echo "========== uname / release =========="
+            uname -a; head -1 /etc/release 2>/dev/null
+
+            echo "========== physical RAM (prtconf) =========="
+            /usr/sbin/prtconf 2>/dev/null | grep -i "Memory size" || true
+
+            echo "========== Q1: prstat -Z zone RSS vs summed per-process RSS =========="
+            echo "--- prstat -Z (zone summary RSS) ---"
+            prstat -Z 1 1 2>&1 | sed -n '1,25p' || true
+            echo "--- sum of per-process RSS via ps (KB, then MB) ---"
+            ps -eo rss= 2>/dev/null | awk '{s+=$1} END{printf "summed process RSS = %d KB = %d MB\n", s, s/1024}'
+            echo "  (if prstat -Z zone RSS ~= this sum -> it sums/double-counts; if much less -> it de-dups)"
+
+            echo "========== Q2: does kstat memory_cap expose rss on Oracle Solaris? =========="
+            echo "--- memory_cap module ---"
+            kstat -p 'memory_cap::*' 2>&1 | sed -n '1,40p' || echo "(no memory_cap records)"
+            echo "--- caps:: module (Oracle monitoring kstats) ---"
+            kstat -p 'caps::*' 2>&1 | sed -n '1,20p' || echo "(no caps records)"
+
+            echo "========== Q3: zonestat -r physical-memory =========="
+            svcs -a 2>/dev/null | grep -i zones-monitoring || echo "(no zones-monitoring service)"
+            zonestat -p -r physical-memory 1 1 2>&1 | sed -n '1,20p' || echo "(zonestat failed/unavailable)"
+
+            echo "========== rcapstat (needs a cap) =========="
+            rcapstat -z 1 1 2>&1 | sed -n '1,8p' || echo "(rcapstat unavailable)"
+
+            echo "========== done =========="
+
+  omnios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: OmniOS (illumos) memory_cap rss check
+        uses: vmactions/omnios-vm@v1
+        with:
+          usesh: true
+          run: |
+            echo "========== uname =========="
+            uname -a
+            echo "========== illumos memory_cap:::rss (expected to EXIST here, unlike Oracle) =========="
+            kstat -p 'memory_cap:::rss' 2>&1 | sed -n '1,20p' || echo "(no memory_cap rss)"
+            kstat -p 'memory_cap::*' 2>&1 | sed -n '1,20p' || true
+            echo "========== done =========="
