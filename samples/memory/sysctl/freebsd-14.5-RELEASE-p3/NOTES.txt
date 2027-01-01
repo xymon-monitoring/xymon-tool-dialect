@@ -1,0 +1,7 @@
+Manual capture from a real FreeBSD 14.5 VM (not a CI lane).
+
+"sysctl vm.vmtotal": the native memory report takes free memory from the
+"Free Memory:" line (#1101). On 14.5 the line is "Free Memory:\t<KB>"; the
+parser's primary match "Free Memory Pages:" does not appear on 14.5 or on the
+15.x lane samples, so the "Free Memory:" fallback is what actually matches.
+A 14.5 data point beside the 15.1/15.2 lane captures.

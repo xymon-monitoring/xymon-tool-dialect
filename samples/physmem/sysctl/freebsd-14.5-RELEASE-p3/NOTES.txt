@@ -1,0 +1,5 @@
+Manual capture from a real FreeBSD 14.5 VM (not a CI lane).
+
+"sysctl hw.physmem" is the physical-memory total the native FreeBSD memory
+report reads (#1066/#1101), sent by the client in [sysctl]. NetBSD and OpenBSD
+already have a physmem/sysctl sample; this adds FreeBSD. The value is in bytes.

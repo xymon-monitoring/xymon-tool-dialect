@@ -1,0 +1,7 @@
+Manual capture from a real FreeBSD 14.5 VM (not a CI lane).
+
+"swapinfo -k", sent by the client in [swapinfo]; the native FreeBSD memory
+report reads the swap totals from it (#1101). No swapinfo sample existed in the
+corpus for any OS before this. One swap device here, so swapinfo prints no
+trailing "Total" line; with more than one device it does, and #1101 skips that
+trailer so swap is not double-counted.

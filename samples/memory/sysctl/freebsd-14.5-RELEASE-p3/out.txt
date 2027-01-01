@@ -1,0 +1,9 @@
+vm.vmtotal: 
+System wide totals computed every five seconds: (values in kilobytes)
+===============================================
+Processes:		(RUNQ: 1 Disk Wait: 0 Page Wait: 0 Sleep: 18)
+Virtual Memory:		(Total: 305260K Active: 270732K)
+Real Memory:		(Total: 24672K Active: 22956K)
+Shared Virtual Memory:	(Total: 47476K Active: 12980K)
+Shared Real Memory:	(Total: 12204K Active: 10516K)
+Free Memory:	2786908K
