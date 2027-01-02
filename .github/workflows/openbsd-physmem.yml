@@ -1,0 +1,37 @@
+name: openbsd-physmem-check
+
+# Manual diagnostic for xymon #1104: OpenBSD's old openbsd-meminfo helper read
+# the memory size into 32 bits, so >4 GiB hosts showed 6 GiB as 2 GiB. #1104
+# sends "sysctl hw.physmem" instead and computes on the server. But HW_PHYSMEM
+# is classically a 32-bit int (deprecated; hw.physmem64 is the 64-bit one), so
+# the question is: does the *sysctl name* hw.physmem wrap above 4 GiB on current
+# OpenBSD, or map to the 64-bit value? Boot a >4 GiB OpenBSD and read both.
+# workflow_dispatch only; read the answer in the job log.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  openbsd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: OpenBSD >4 GiB hw.physmem check
+        uses: vmactions/openbsd-vm@v1
+        with:
+          mem: 6144
+          usesh: true
+          run: |
+            echo "========== uname =========="
+            uname -a
+            echo "========== real memory (dmesg) — expect ~6 GiB =========="
+            dmesg | grep -i "real mem" | head -1 || true
+            echo "========== THE QUESTION: does sysctl hw.physmem wrap above 4 GiB? =========="
+            echo "--- sysctl hw.physmem (what #1104 sends) ---"
+            sysctl hw.physmem 2>&1
+            echo "--- sysctl hw.physmem64 (the 64-bit one) ---"
+            sysctl hw.physmem64 2>&1
+            echo "  6144 MB box: CORRECT = ~6442450944 ; WRAPPED 32-bit = ~2147483648"
+            echo "========== vmstat -s (the lines the reader parses) =========="
+            vmstat -s 2>&1 | grep -iE 'bytes per page|pages free|pages active|swap pages' || true
+            echo "========== done =========="
